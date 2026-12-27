@@ -1,0 +1,107 @@
+
+### MM Siegel Zeros, Twin Primes, Goldbach¡¯s Conjecture, and Primes in Short Intervals total 38 got 37
+2026 | The exceptional set of the Goldbach problem | https://doi.org/10.1007/s10476-026-00191-z
+2026 | Fourth moments of prime exponential sums and exceptional sets for sums and differences of primes | https://doi.org/10.48550/arxiv.2610.26756
+2026 | Numerical computations concerning Landau?Siegel zeros | https://doi.org/10.1090/mcom/4268
+2026 | Primes in arithmetic progressions and Siegel zeroes | https://doi.org/10.48550/arxiv.2609.35950
+2026 | Primes in arithmetic progressions under the presence of Landau?Siegel zeroes | https://doi.org/10.1112/jlms.70741
+2026 | Prime Numbers of the Form $24m+1$ and Erd?s-Straus Conjecture | https://doi.org/10.48550/arxiv.2610.32302
+2026 | Arithmetic Poisson summation formulas | https://doi.org/10.48550/arxiv.2610.36606
+2022 | The Hardy?Littlewood?Chowla conjecture in the presence of a Siegel zero | https://doi.org/10.1112/jlms.12663
+2025 | Primes in Arithmetic Progressions to Large Moduli and Siegel Zeroes | https://doi.org/10.48550/arxiv.2507.10780
+2025 | The Chowla conjecture and Landau?Siegel zeroes | https://doi.org/10.1017/s0305004125000271
+2025 | On a rigidity property for quadratic gauss sums | https://doi.org/10.1112/mtk.70061
+2022 | The Symmetric Series of Multiples of Primes | https://doi.org/10.4236/apm.2022.123014
+2023 | Solved and unsolved problems | https://doi.org/10.4171/mag/127
+2023 | Prime Distribution and Siegel Zeroes | https://doi.org/10.48550/arxiv.2311.12470
+2024 | The Feit-Thompson Conjecture: An Example for Mathematical Research Based on Contradictory Sources | https://doi.org/10.20944/preprints202403.1214.v1
+2026 | Diophantine approximation by primes and Landau--Siegel zeros | https://doi.org/10.48550/arxiv.2609.30207
+2026 | Sign changes of Kloosterman sums | https://doi.org/10.48550/arxiv.2612.24239
+
+### Maynard Small gaps between primes total 902 got 300
+2026 | The exceptional set of the Goldbach problem | https://doi.org/10.1007/s10476-026-00191-z
+2026 | Theorem $(1+1.9)$ on the Goldbach Conjecture | https://doi.org/10.48550/arxiv.2606.05224
+2025 | Quantitative correlations and some problems on prime factors of consecutive integers | https://doi.org/10.48550/arxiv.2512.01739
+2026 | Small gaps between Goldbach primes | https://doi.org/10.4064/aa251203-27-9
+2026 | The Poisson Tail Conjecture for primes in short intervals | https://doi.org/10.48550/arxiv.2605.23014
+2026 | Biases in the distribution of primes in short intervals | https://doi.org/10.48550/arxiv.2609.33692
+2026 | From Almost-All to All But Finitely Many: Shifted Primes, Restricted Goldbach Sums, and a Spectral Bridge over Riemann Zeros | https://doi.org/10.20944/preprints202603.0717.v10
+2026 | Structural Failure Mode Analysis of the Binary Goldbach Conjecture | https://doi.org/10.11648/j.mcs.20261102.11
+2026 | Short intervals for the Romanoff-type sumset | https://doi.org/10.1016/j.jnt.2026.04.002
+2026 | Conjectura de Goldbach: Proposta de Uma Abordagem Geom?trica com Buracos e Sombras em N?meros ?mpares | https://doi.org/10.22541/au.177516558.86022317/v1
+2026 | Almost additive complements and cancellation between divisor sums of adjacent dimensions | https://doi.org/10.48550/arxiv.2612.11137
+2021 | On the Connection Between the Goldbach Conjecture and the Elliott-Halberstam Conjecture | https://doi.org/10.1007/978-3-030-67996-5_17
+2021 | Primes in Short Intervals: Heuristics and Calculations | https://doi.org/10.1080/10586458.2021.1927256
+2025 | Equivalence between the pair correlation functions of primes and the four-point correlation functions of spins in a two-dimensional Ising model with randomly distributed competing interactions | https://doi.org/10.48550/arxiv.2508.14938
+2022 | Correlations of almost primes | https://doi.org/10.1017/s0305004122000251
+2022 | New Spectrally Constrained Sequence Sets With Optimal Periodic Cross-Correlation | https://doi.org/10.1109/tit.2022.3205380
+2024 | Twisted correlations of the divisor function via discrete averages of $\operatorname{SL}_2(\mathbb{R})$ Poincar? series | https://doi.org/10.48550/arxiv.2404.08502
+2021 | A variation of the prime k-tuples conjecture with applications to quantum limits | https://doi.org/10.1007/s00208-021-02321-4
+2025 | Quantum Chaos and Anderson-like Localization in a Prime Number Hamiltonian | https://doi.org/10.2139/ssrn.5196277
+2025 | The Superiority of Hilbert Arithmetic for Prime Number Theory: I Goldbach's conjecture proved in Hilbert arithmetic | https://doi.org/10.33774/coe-2025-0ctx8
+2023 | Prime tuples and Siegel zeros | https://doi.org/10.1112/blms.12956
+
+### Helfgott The ternary Goldbach conjecture is true total 326 got 293
+2026 | The Goldbach Conjecture: Unconditional Proof of the Form by Theorem, the Value by the Act | https://doi.org/10.2139/ssrn.7661139
+2026 | A Goldbach-Type Problem for the Unitary M?bius Function | https://doi.org/10.48550/arxiv.2611.10499
+2026 | From Almost-All to All But Finitely Many: Shifted Primes, Restricted Goldbach Sums, and a Spectral Bridge over Riemann Zeros | https://doi.org/10.20944/preprints202603.0717.v10
+2026 | On the Goldbach problem with restricted primes | https://doi.org/10.48550/arxiv.2605.19566
+2026 | Goldbach Sums in Progressions Modulo 2^k: Almost-All Theorems and Shifted Primes | https://doi.org/10.20944/preprints202604.0599.v15
+2026 | Bounds for the binary quartic Weyl sum | https://doi.org/10.48550/arxiv.2611.03583
+2025 | New Identities Arising from the Circle Method with Applications to the Goldbach Conjecture | 
+2022 | A Proof of Goldbach Conjecture by Mirror Prime Decomposition | https://doi.org/10.37394/23206.2022.21.63
+2020 | Goldbach's Conjecture | 
+2025 | The Superiority of Hilbert Arithmetic for Prime Number Theory: I Goldbach's conjecture proved in Hilbert arithmetic | https://doi.org/10.33774/coe-2025-0ctx8
+2023 | Some discussions on the Goldbach conjecture | https://doi.org/10.48550/arxiv.2306.17769
+2024 | On the Binary Goldbach Conjecture: Analysis and Alternate Formulations Using Projection, Optimization, Hybrid Factorization, Prime Symmetry and Analytic Approximation | https://doi.org/10.11648/j.mcs.20240905.12
+2024 | Analyzing twin primes, Goldbach's strong conjecture and Polignac's conjecture | https://doi.org/10.17352/amp.000110
+2023 | Ternary Goldbach Conjecture implies ABC Conjecture | https://doi.org/10.32388/jk3fli
+2023 | Empirical verification of a new generalisation of Goldbach's conjecture up to $10^{12}$ (or $10^{13}$) for all coefficients $\leq 40$ | https://doi.org/10.48550/arxiv.2304.00024
+2022 | Deep Learning Architectures for Approximating Goldbach?s Function in New Regions | https://doi.org/10.1109/mis.2022.3168973
+2022 | Construction of the Goldbach Polynomial | https://doi.org/10.31219/osf.io/pysdm
+2023 | Ternary Goldbach Conjecture implies Strong Goldbach Conjecture | https://doi.org/10.32388/wr16j8
+2023 | Computers As a Novel Mathematical Reality: IV. The Goldbach Problem | https://doi.org/10.1134/s1064562423700795
+2023 | A logical approach to validate the Goldbach conjecture: Part I | https://doi.org/10.59400/jam.v1i4.192
+2023 | Sur les conjectures de Goldbach forte et faible (quelques remarques historico-?pist?mologiques) | https://doi.org/10.13140/rg.2.2.28672.00001
+2021 | The Binary Goldbach Conjecture and Circles of Partition | 
+2020 | (VBGC - 2020 latex version in short - 11.02.2020 - 5 A4 pages without references) A "Vertical" Generalization of the binary Goldbach's Conjecture (VBGC) as applied on primes with prime indexes of any order i ("i-primes") (VBGC is a meta-conjecture defined here as a new set/class containing an infinite number of Goldbach-like conjectures stronger than the BGC) | https://doi.org/10.13140/rg.2.2.29775.02725
+2020 | Identification of Composite Combinations: Key to Validate Goldbach Conjecture | https://doi.org/10.20944/preprints202011.0593.v2
+2021 | 105.03 Almost Goldbach theorems | https://doi.org/10.1017/mag.2021.16
+2021 | Goldbach's 2 Conjectures with Proof | https://doi.org/10.13140/rg.2.2.32893.69600
+2021 | Proof of the Goldbach's Conjecture | https://doi.org/10.31219/osf.io/xqfn5
+2020 | An Algebraic Approach to the Goldbach and Polignac Conjectures | https://doi.org/10.31219/osf.io/terdc
+2020 | An approach attack to the strong Goldbach's conjecture | 
+2022 | Complex Circles of Partition and the Asymptotic Binary Goldbach Conjecture | https://doi.org/10.14293/111.000/000047.v1
+2023 | Is it possible that the Goldbach's and Twins primes conjectures are true with an algebraic approach? | https://doi.org/10.48550/arxiv.2305.08821
+2023 | On the Existence of Prime Pairs for Every Even Natural Number Greater Than Two: An Elaborate and Rigorous Resolution of the Binary Goldbach Conjecture Through Parity Analysis and Prime Decomposition | https://doi.org/10.31219/osf.io/cqp3u
+2024 | The Generating Functions and Goldbach Conjecture | https://doi.org/10.20944/preprints202403.0732.v1
+2024 | Os teoremas de incompletude de G?del e a conjectura de Goldbach | https://doi.org/10.54033/cadpedv21n7-056
+2024 | A busca pela prova da conjectura de Goldbach: explorando suas conquistas | https://doi.org/10.54033/cadpedv21n7-134
+2024 | The search for Goldbach's conjecture proof: Exploring your achievements | https://doi.org/10.56238/sevened2024.026-018
+2024 | The Goldbach Conjecture Is True | https://doi.org/10.4236/ojdm.2024.143004
+2024 | Proof of the Binary Goldbach Conjecture | https://doi.org/10.20944/preprints202410.1262.v10
+2022 | The Strong Goldbach Conjecture is True | https://doi.org/10.21275/sr22928142034
+2025 | A Structural Proof of the Goldbach Conjecture via Factor Elimination and Prime Complement Analysis | https://doi.org/10.31219/osf.io/hqkm4_v3
+2025 | A Path to the Proof of the Goldbach Conjecture | https://doi.org/10.2139/ssrn.5222127
+2025 | A conjectura forte de goldbach e a fun??o g(n): An?lise da distribui??o dos primos | https://doi.org/10.33448/rsd-v14i6.48924
+2025 | The Goldbach Conjecture Proven Using Exponential Phase Contradiction | https://doi.org/10.20944/preprints202507.0016.v2
+2025 | Algebraic Fractal Structure, the Principle of Least Effort, and the Strong Goldbach Conjecture | https://doi.org/10.20944/preprints202507.1642.v1
+2025 | A simple proof for Goldbach's conjecture | https://doi.org/10.33774/coe-2025-mqjht-v3
+2026 | The Goldbach?Riemann bridge for shifted primes: Analytic structure, the singular-factor constant S_?, explicit formula for ?^* (x), and extensive computational verification to p<6.79?10^7, p?10^38, p?10^154, and RSA scales up to ?10^617 . | https://doi.org/10.13140/rg.2.2.16635.68641
+2026 | A density version of the quaternary Goldbach problem | https://doi.org/10.1016/j.jnt.2026.09.008
+2026 | A SYMMETRIC TWO-BALL DYNAMICAL FRAMEWORK FOR GOLDBACHS CONJECTURE FROM STATIC ADDITIVITY TO DETERMINISTIC NON-AVOIDANCE | https://doi.org/10.21474/jnhst01/118
+2026 | Empirical Verification of the Weak Goldbach Conjecture for Odd Integers up to 4300 Digits(? 5.075??10?^4299 ): A Novel Computational Approach | https://doi.org/10.54286/ikjm.1659107
+2026 | A EVOLU??O DAS PESQUISAS SOBRE A CONJECTURA DE GOLDBACH (1966-2013): DOS RESULTADOS DE CHEN ? DEMONSTRA??O DE HELFGOTT | https://doi.org/10.70773/revistatopicos/787629901
+2026 | Numerical Verification of the Semi-Noble Prime Conjectures: Strengthened Variants of the Even and Ternary Goldbach Conjectures | https://doi.org/10.2139/ssrn.7532314
+2026 | Analytic Identities Leading to Equivalent Conjectures of Linear Waring-Goldbach Problem and Prime 2-tuple Conjecture | 
+2026 | From Almost-All to Effective: An Unconditional Constants Theorem for Restricted Goldbach Sums | 
+2026 | The Current Candidate Proof Chain for Binary Goldbach: Exact Signed Reassembly, Finite HB6 Closure, Hybrid Rational Dispersion, and Variable-Cusp Spectral Transfer | https://doi.org/10.2139/ssrn.7614779
+2026 | A Candidate Proof Architecture for Binary Goldbach: Quartic Sieve Reassembly, the Liouville Parity Obstruction, Quantitative Dual Reserve, and the Remaining Signed Prime-Correlation Theorem (PIHR-Goldbach-XLI) | https://doi.org/10.2139/ssrn.7643039
+2026 | Goldbach Representations in Quantum Optics and Metrology | https://doi.org/10.48550/arxiv.2610.38675
+2026 | A Computational Analysis of Goldbach Representations: Frequency, Normalization, and Empirical Patterns | https://doi.org/10.35629/0743-12110118
+2026 | Is every even number the sum of two primes? What remains of Goldbach's conjecture after the Generalised Riemann Hypothesis | https://doi.org/10.21203/rs.3.rs-12017958/v1
+2022 | The Circle Method and Ternary Goldbach | https://doi.org/10.83842/algebranumthe.a000262
+2026 | One-Sided Goldbach Bounds and the Zeros of the Riemann Zeta Function | https://doi.org/10.83249/909m-1s40
+
+### Akeno_small Small gaps between Goldbach primes total 6 got 6
+2026 | On the level of distribution of Goldbach primes and its applications | https://doi.org/10.48550/arxiv.2606.29559

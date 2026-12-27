@@ -1,0 +1,2 @@
+# h23scan violations: kind 1=5m>2n 2=5m<n 3=H2.3U(5S+3n+5W<0) 4=H2.3L(n-5S-5W<0) 5=Thm4-mismatch
+# kind N n m mv C S B T1 T0 D0 ties W D maxgap du dl slackU slackL eqA eqB

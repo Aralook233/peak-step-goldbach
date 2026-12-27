@@ -1,0 +1,349 @@
+{
+ "12": {
+  "n": 12,
+  "total": 729,
+  "by_verdict": {
+   "ADMISSIBLE": 3,
+   "PINNED": 1,
+   "IMPOSSIBLE": 725
+  },
+  "cert_q": {
+   "3": 664,
+   "5": 54,
+   "7": 7
+  },
+  "valid0": 0,
+  "valid0_by_v": {
+   "ADMISSIBLE": 0,
+   "PINNED": 0,
+   "IMPOSSIBLE": 0
+  },
+  "pat_union": {
+   "d22": 0,
+   "d44": 0,
+   "d242": 0,
+   "d262": 0,
+   "d464": 0,
+   "any": 0
+  },
+  "secs": 0.0
+ },
+ "14": {
+  "n": 14,
+  "total": 2187,
+  "by_verdict": {
+   "ADMISSIBLE": 2,
+   "PINNED": 0,
+   "IMPOSSIBLE": 2185
+  },
+  "cert_q": {
+   "3": 2058,
+   "5": 115,
+   "7": 12
+  },
+  "valid0": 0,
+  "valid0_by_v": {
+   "ADMISSIBLE": 0,
+   "PINNED": 0,
+   "IMPOSSIBLE": 0
+  },
+  "pat_union": {
+   "d22": 0,
+   "d44": 0,
+   "d242": 0,
+   "d262": 0,
+   "d464": 0,
+   "any": 0
+  },
+  "secs": 0.0
+ },
+ "16": {
+  "n": 16,
+  "total": 6561,
+  "by_verdict": {
+   "ADMISSIBLE": 0,
+   "PINNED": 2,
+   "IMPOSSIBLE": 6559
+  },
+  "cert_q": {
+   "3": 6304,
+   "5": 238,
+   "7": 17
+  },
+  "valid0": 0,
+  "valid0_by_v": {
+   "ADMISSIBLE": 0,
+   "PINNED": 0,
+   "IMPOSSIBLE": 0
+  },
+  "pat_union": {
+   "d22": 0,
+   "d44": 0,
+   "d242": 0,
+   "d262": 0,
+   "d464": 0,
+   "any": 0
+  },
+  "secs": 0.1
+ },
+ "18": {
+  "n": 18,
+  "total": 19683,
+  "by_verdict": {
+   "ADMISSIBLE": 0,
+   "PINNED": 1,
+   "IMPOSSIBLE": 19682
+  },
+  "cert_q": {
+   "3": 19170,
+   "5": 487,
+   "7": 25
+  },
+  "valid0": 0,
+  "valid0_by_v": {
+   "ADMISSIBLE": 0,
+   "PINNED": 0,
+   "IMPOSSIBLE": 0
+  },
+  "pat_union": {
+   "d22": 0,
+   "d44": 0,
+   "d242": 0,
+   "d262": 0,
+   "d464": 0,
+   "any": 0
+  },
+  "secs": 0.3
+ },
+ "20": {
+  "n": 20,
+  "total": 59049,
+  "by_verdict": {
+   "ADMISSIBLE": 0,
+   "PINNED": 0,
+   "IMPOSSIBLE": 59049
+  },
+  "cert_q": {
+   "3": 58024,
+   "5": 988,
+   "7": 37
+  },
+  "valid0": 0,
+  "valid0_by_v": {
+   "ADMISSIBLE": 0,
+   "PINNED": 0,
+   "IMPOSSIBLE": 0
+  },
+  "pat_union": {
+   "d22": 0,
+   "d44": 0,
+   "d242": 0,
+   "d262": 0,
+   "d464": 0,
+   "any": 0
+  },
+  "secs": 1.0
+ },
+ "22": {
+  "n": 22,
+  "total": 177147,
+  "by_verdict": {
+   "ADMISSIBLE": 0,
+   "PINNED": 0,
+   "IMPOSSIBLE": 177147
+  },
+  "cert_q": {
+   "3": 175098,
+   "5": 1994,
+   "7": 55
+  },
+  "valid0": 0,
+  "valid0_by_v": {
+   "ADMISSIBLE": 0,
+   "PINNED": 0,
+   "IMPOSSIBLE": 0
+  },
+  "pat_union": {
+   "d22": 0,
+   "d44": 0,
+   "d242": 0,
+   "d262": 0,
+   "d464": 0,
+   "any": 0
+  },
+  "secs": 2.7
+ },
+ "24": {
+  "n": 24,
+  "total": 531441,
+  "by_verdict": {
+   "ADMISSIBLE": 0,
+   "PINNED": 0,
+   "IMPOSSIBLE": 531441
+  },
+  "cert_q": {
+   "3": 527344,
+   "5": 4022,
+   "7": 75
+  },
+  "valid0": 0,
+  "valid0_by_v": {
+   "ADMISSIBLE": 0,
+   "PINNED": 0,
+   "IMPOSSIBLE": 0
+  },
+  "pat_union": {
+   "d22": 0,
+   "d44": 0,
+   "d242": 0,
+   "d262": 0,
+   "d464": 0,
+   "any": 0
+  },
+  "secs": 6.9
+ },
+ "26": {
+  "n": 26,
+  "total": 1594323,
+  "by_verdict": {
+   "ADMISSIBLE": 0,
+   "PINNED": 0,
+   "IMPOSSIBLE": 1594323
+  },
+  "cert_q": {
+   "3": 1586130,
+   "5": 8098,
+   "7": 95
+  },
+  "valid0": 0,
+  "valid0_by_v": {
+   "ADMISSIBLE": 0,
+   "PINNED": 0,
+   "IMPOSSIBLE": 0
+  },
+  "pat_union": {
+   "d22": 0,
+   "d44": 0,
+   "d242": 0,
+   "d262": 0,
+   "d464": 0,
+   "any": 0
+  },
+  "secs": 20.2
+ },
+ "28": {
+  "n": 28,
+  "total": 4782969,
+  "by_verdict": {
+   "ADMISSIBLE": 0,
+   "PINNED": 0,
+   "IMPOSSIBLE": 4782969
+  },
+  "cert_q": {
+   "3": 4766584,
+   "5": 16261,
+   "7": 124
+  },
+  "valid0": 0,
+  "valid0_by_v": {
+   "ADMISSIBLE": 0,
+   "PINNED": 0,
+   "IMPOSSIBLE": 0
+  },
+  "pat_union": {
+   "d22": 0,
+   "d44": 0,
+   "d242": 0,
+   "d262": 0,
+   "d464": 0,
+   "any": 0
+  },
+  "secs": 84.1
+ },
+ "30": {
+  "n": 30,
+  "total": 14348907,
+  "by_verdict": {
+   "ADMISSIBLE": 0,
+   "PINNED": 0,
+   "IMPOSSIBLE": 14348907
+  },
+  "cert_q": {
+   "3": 14316138,
+   "5": 32601,
+   "7": 168
+  },
+  "valid0": 353788,
+  "valid0_by_v": {
+   "ADMISSIBLE": 0,
+   "PINNED": 0,
+   "IMPOSSIBLE": 353788
+  },
+  "pat_union": {
+   "d22": 303079,
+   "d44": 241840,
+   "d242": 220449,
+   "d262": 220449,
+   "d464": 242832,
+   "any": 353744
+  },
+  "secs": 298.6
+ },
+ "32": {
+  "n": 32,
+  "total": 43046721,
+  "by_verdict": {
+   "ADMISSIBLE": 0,
+   "PINNED": 0,
+   "IMPOSSIBLE": 43046721
+  },
+  "cert_q": {
+   "3": 42981184,
+   "5": 65303,
+   "7": 234
+  },
+  "valid0": 787742,
+  "valid0_by_v": {
+   "ADMISSIBLE": 0,
+   "PINNED": 0,
+   "IMPOSSIBLE": 787742
+  },
+  "pat_union": {
+   "d22": 689473,
+   "d44": 559037,
+   "d242": 506095,
+   "d262": 506095,
+   "d464": 556966,
+   "any": 787691
+  },
+  "secs": 671.8
+ },
+ "33": {
+  "n": 33,
+  "total": 43046721,
+  "by_verdict": {
+   "ADMISSIBLE": 0,
+   "PINNED": 0,
+   "IMPOSSIBLE": 43046721
+  },
+  "cert_q": {
+   "3": 43046720,
+   "5": 1
+  },
+  "valid0": 341075,
+  "valid0_by_v": {
+   "ADMISSIBLE": 0,
+   "PINNED": 0,
+   "IMPOSSIBLE": 341075
+  },
+  "pat_union": {
+   "d22": 318268,
+   "d44": 272813,
+   "d242": 210507,
+   "d262": 210507,
+   "d464": 225276,
+   "any": 341075
+  },
+  "secs": 546.0
+ }
+}

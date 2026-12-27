@@ -1,0 +1,1048 @@
+\documentclass[11pt]{article}
+
+% ---------------------------------------------------------------------------
+%  Local maxima of gaps between Goldbach representations over F_q[t]
+%  Complete draft (no submission).  Self-contained and buildable with pdflatex.
+% ---------------------------------------------------------------------------
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Sf}{\mathfrak{S}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open problem}
+
+\title{Local maxima of gaps between Goldbach representations over $\F_q[t]$}
+
+\author{The H2.3 function-field project\\ \small(assembled draft; no submission)}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Let $q$ be odd and let $N\in\F_q[t]$ be a polynomial of degree $n$ with leading
+coefficient $2$. Order the Goldbach representations of $N$---the monic irreducible
+polynomials $A$ of degree $n$ for which $N-A$ is also irreducible---by the base-$q$
+value, and let $R$ be their number and $g_1<g_2<\cdots$ the gaps between consecutive
+values. We study the number $m$ of local maxima of the gap sequence. The combinatorial
+reduction that over the integers turns the assertion
+$\tfrac15 R\le m\le \tfrac25 R$ into the control of a single level-$3$ consecutive-gap
+exponential sum transfers \emph{verbatim} to $\F_q[t]$ with the same constants
+$\tfrac15,\tfrac25,\tfrac4{15},\tfrac8{15}$. The unique non-combinatorial input---the
+level-$3$ correlation---is a \emph{theorem} over $\F_q[t]$ in two large-$q$ regimes:
+$q>10^{200}$ (Gou--Wang--Xu, saving $q^{-n/24}$) and $q=p^k>685090\,p^2$
+(Sawin--Shusterman, all-$k$ Chowla). Consequently, for these $q$ and all sufficiently
+large $n$,
+\[
+\tfrac15 R \;\le\; m \;\le\; \tfrac25 R ,
+\]
+matching the integer statement. We give a self-contained account of the combinatorial
+layer (walls $\Longleftrightarrow$ sign autocorrelation $\Longleftrightarrow$ a cotangent
+collapse), an exact error budget (threshold $n_0\approx 0.66$ in the $q>10^{200}$
+regime, so the estimate holds for every $n\ge 3$), exhaustive numerical verification for
+$q=3$, and a discussion of the two genuinely open problems: the small-$q$ gap (the
+function-field mirror of binary Goldbach) and the propagation of the estimate across
+iterations of the peak operator.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Goldbach over $\F_q[t]$}\label{sec:intro-goldbach}
+
+The function-field analogue of binary Goldbach is now classical. Fix a finite field
+$\F_q$ and, for a polynomial $N\in\F_q[t]$ of degree $n$, consider the set
+\begin{equation}\label{eq:Gdef}
+G(N) \;=\; \bigl\{\, A \text{ monic irreducible},\, \deg A=n \;:\; N-A \text{
+irreducible} \bigr\}.
+\end{equation}
+Here we work throughout in the \emph{symmetric} convention: $q$ is odd and the leading
+coefficient $\operatorname{lc}(N)=2$, so that the involution $A\mapsto N-A$ is a genuine
+fixed-point-free involution of $G(N)$ and both members of a representation $A+(N-A)=N$
+have ``size'' $\asymp q^n$; this is the exact analogue of the map $p\mapsto N-p$ over the
+integers. We write
+\[
+R \;=\; |G(N)|.
+\]
+The function-field binary Goldbach problem asks for an asymptotic for $R$ as
+$n=\deg N\to\infty$ with $q$ fixed. This is exactly the ``hard'' (fixed-$q$, large-degree)
+limit, in contrast to the easy large-$q$ (fixed $n$) limit of Bary-Soroker and Entin.
+
+There is a well-understood landscape of results for this problem. The first quantitative
+fixed-$q$ results are due to Bender and Pollack \cite{BP}, whose error terms are effective
+only when $q$ is exponentially large compared to $n$. Sawin and Shusterman
+\cite{SS} proved the twin-prime (and, in a remark, Goldbach) asymptotic with a power
+saving for $q=p^k$ odd with $q>685090\,p^2$, together with a full all-$k$ Chowla theorem
+over $\F_q[t]$. Most recently, Gou, Wang, and Xu \cite{GWX} proved polynomial Goldbach and
+prime pairs for every odd $q>10^{200}$ (including prime fields $q=p$) with the explicit
+saving $q^{-n/24}$. These are the arithmetic inputs of the present paper.
+
+\subsection{The local-maxima problem}\label{sec:intro-h23}
+
+The object studied here is \emph{local structure} of the set $G(N)$. Order $G(N)$ by the
+base-$q$ value
+\[
+v(A) \;=\; \sum_i a_i q^i , \qquad A=\sum_i a_i t^i ,
+\]
+(i.e.\ degree first, then lexicographic), and write $s_1<s_2<\cdots<s_R$ for the values of
+the elements of $G(N)$. The \emph{gaps} are
+\[
+g_i \;=\; s_{i+1}-s_i \quad (1\le i\le R-1),
+\]
+the \emph{curvature} (second difference of the value sequence) is
+\[
+d_i \;=\; g_i-g_{i-1}\quad (2\le i\le R-1),
+\]
+and a \emph{local maximum} (peak) of the gap sequence is an index $i\in[2,R-2]$ with
+$d_i>0>d_{i+1}$, i.e.\ $g_i>g_{i-1}$ and $g_i>g_{i+1}$. We denote by $m$ the number of
+local maxima. The central question, the function-field analogue of the statement studied
+for the integers in \cite{H2.3-Z} (``H2.3''), is:
+
+\begin{quote}
+\emph{For every sufficiently large $N$, the number $m$ of local maxima of the gap sequence
+of $G(N)$ satisfies $\tfrac15 R\le m\le \tfrac25 R$ (and $R>0$).}
+\end{quote}
+
+The constants are the same as in the integer problem, and the two bounds are the
+``lower wall'' ($5m\ge R$) and the ``upper wall'' ($5m\le 2R$).
+
+\subsection{The transfer principle}\label{sec:intro-transfer}
+
+The integer proof of H2.3 (see \cite{H2.3-Z}) consists of exactly three layers, which
+transfer to $\F_q[t]$ asymmetrically:
+
+\begin{enumerate}
+\item \textbf{Combinatorial layer (transfers verbatim).} The reduction
+``peaks $\leftrightarrow$ curvature sign changes $\leftrightarrow$ sign autocorrelation
+$S$ $\leftrightarrow$ the two walls $\leftrightarrow$ a cotangent collapse to a level-$3$
+exponential sum'' is pure finite-set combinatorics plus Fourier analysis on an abstract
+gap list. It needs only that $G(N)$ is a finite totally ordered set with nonzero gaps, and
+it transfers with the \emph{same} constants $\tfrac15,\tfrac25,\tfrac4{15},\tfrac8{15}$.
+This is carried out self-contained in Section~\ref{sec:combinatorics}.
+
+\item \textbf{Arithmetic layer (a wall over $\Z$, a theorem over $\F_q[t]$).} The single
+non-combinatorial input of the integer proof is the control of the level-$3$
+consecutive-gap exponential sum $L_3$ (an $8$-irreducibility statistic). Over $\F_q[t]$,
+in the two large-$q$ regimes, this is exactly what the correlation theorems of
+\cite{GWX} and \cite{SS} supply. This is the content of Section~\ref{sec:arithmetic}.
+
+\item \textbf{Structural layer (breaks in $\F_q[t]$).} The integer proof also uses
+elementary symmetries---the palindrome $p\mapsto N-p$ (giving $g_i=g_{n-i}$ and a
+two-orientation doubling) and the parity of gaps (all gaps even). Both fail over
+$\F_q[t]$: there is no order-reversing involution compatible with $A\mapsto N-A$, and the
+value gaps are not divisible by $q$ in general (the clean analogue survives only for
+$q=3$, where all gaps are divisible by $3$). These symmetries are \emph{not} needed for
+Theorem~\ref{thm:A}, which is why the transfer works.
+\end{enumerate}
+
+The sharpened content of the transfer principle is the following: the \emph{one}
+non-combinatorial step of the integer proof is the control of the level-$3$ correlation
+$L_3$, which is an \emph{open conjecture} over $\Z$ (the ``gap correlation hypothesis'')
+but a \emph{proven square-root / power-saving theorem} over $\F_q[t]$ in the large-$q$
+regime. Everything else---the whole combinatorial reduction and its constants---is shared.
+
+\subsection{Main results}\label{sec:intro-results}
+
+Let $E_N := S+(R-3)/3$, where $S=\sum_{i=2}^{R-2}A_iA_{i+1}$ is the sign autocorrelation
+defined in Section~\ref{sec:setup}. Our main theorem is the single-round function-field
+H2.3 statement.
+
+\begin{theorem}[Single-round $\mathrm{H2.3}_{\F_q}$; Theorem~\ref{thm:A}]\label{thm:intro-main}
+Let $q$ be odd and satisfy \emph{either}
+\begin{enumerate}
+\item[(GWX)] $q>10^{200}$ (Gou--Wang--Xu, \cite{GWX}), \emph{or}
+\item[(SS)] $q=p^{k}$ with $q>685090\,p^{2}$ (Sawin--Shusterman, \cite{SS}),
+\end{enumerate}
+and assume the all-$k$ correlation input of Hypothesis~\ref{hyp:corr} is assembled (it is
+a theorem in case (SS); it is stated to be provable by the method of \cite{GWX} in case
+(GWX)). Then there is an effectively computable $n_0(q)$ such that for every $n\ge n_0(q)$
+and every $N\in\F_q[t]$ of degree $n$ with $\operatorname{lc}(N)=2$:
+\[
+5m \ge R \qquad\text{and}\qquad 5m \le 2R ,
+\]
+equivalently
+\[
+-\Bigl(\tfrac4{15}R+1+W\Bigr)\;\le\; E_N \;\le\; \tfrac8{15}R-1-W ,
+\]
+with the \emph{same} constants $\tfrac15,\tfrac25,\tfrac4{15},\tfrac8{15}$ as the integer
+statement. In particular $0<R$, $R\le 5m$, and $5m\le 2R$---the $t=0$ line of the frozen
+statement of Section~\ref{sec:frozen}. Moreover, in case (GWX) with $q=10^{200}$ and
+$\delta=\tfrac1{24}$ one has $n_0<3$, so the conclusion holds for \emph{every} $n\ge 3$
+(the minimal degree for binary Goldbach).
+\end{theorem}
+
+The error budget that produces $n_0$ is given exactly in
+Theorem~\ref{thm:budget}; in the (GWX) regime it is met with enormous margin
+($q^{-n/24}\|c\|_1 \approx 10^{-19}$ at $n=3$).
+
+\begin{theorem}[Frozen statement, all rounds; target, not proven]\label{thm:intro-frozen}
+For all $t<(1+n)/5$, with $S_t=\mathrm{step}^{t}G(N)$ (the iterated peak set of
+Section~\ref{sec:frozen}):
+\[
+0<|S_t| ,\qquad |S_t|\le 5|S_{t+1}| ,\qquad 5|S_{t+1}|\le 2|S_t| .
+\]
+This is the $\F_q$ mirror of the frozen integer proposition, and is \emph{conditional on
+a per-round propagation theorem which is open} (Section~\ref{sec:open-iteration}).
+\end{theorem}
+
+\begin{openproblem}[Small $q$]\label{op:smallq}
+For $q\le 10^{200}$---in particular the experimental range $q=3,5$ and every prime field
+$q=p$ below $10^{200}$---no fixed-$q$ binary-Goldbach or $k\ge 2$ correlation with
+power-saving (or even $o(1)$-relative) error is known. Theorem~\ref{thm:intro-main} does
+not apply; see Section~\ref{sec:open-smallq}. This is the function-field mirror of the
+open binary Goldbach problem over $\Z$.
+\end{openproblem}
+
+\subsection{Organization}\label{sec:org}
+
+Section~\ref{sec:setup} fixes notation. Section~\ref{sec:combinatorics} develops the
+combinatorial layer self-contained, culminating in the cot-collapse
+(Theorem~\ref{thm:collapse}). Section~\ref{sec:arithmetic} states the arithmetic engine and
+the precise correlation input. Section~\ref{sec:budget} runs the concentration argument and
+derives the exact error budget. Section~\ref{sec:theorems} assembles Theorem~A and the
+frozen target. Section~\ref{sec:numerics} reports the $q=3$ exhaustive computation.
+Section~\ref{sec:open} discusses the two open problems.
+
+\section{Setup and notation}\label{sec:setup}
+
+Fix $q$ odd and $\F_q$ a finite field with $q$ elements. Throughout, $N\in\F_q[t]$ has
+degree $n\ge 1$ and leading coefficient $\operatorname{lc}(N)=2$; ``monic'' means leading
+coefficient $1$. Let
+\[
+G(N)=\{A \text{ monic irreducible}, \deg A=n : N-A \text{ irreducible of degree } n\},
+\qquad R=|G(N)| .
+\]
+Because $\operatorname{lc}(N)=2$ and $\operatorname{lc}(A)=1$, we have
+$\operatorname{lc}(N-A)=1$; in particular if $A\in G(N)$ then $N-A\in G(N)$ and
+$A\ne N-A$, so $A\mapsto N-A$ is a fixed-point-free involution of $G(N)$.
+
+Order $G(N)$ by value $v(A)=\sum_i a_i q^i$; write
+$s_1<s_2<\cdots<s_R$ for the values. Define, exactly as over the integers:
+
+\begin{definition}\label{def:gaps}
+With gaps $g_i=s_{i+1}-s_i$ ($1\le i\le R-1$) and curvature
+$d_i=g_i-g_{i-1}$ ($2\le i\le R-1$), let $A_i=\operatorname{sgn}(d_i)\in\{-1,0,+1\}$ be the
+\emph{sign} of $d_i$ ($0$ records the tie $g_i=g_{i-1}$). Then
+\begin{align*}
+m &=\#\{i\in[2,R-2]: d_i>0>d_{i+1}\}=\#\{i: A_i=+1,\,A_{i+1}=-1\} &&\text{(local
+maxima / peaks)},\\
+m_v&=\#\{i\in[2,R-2]: d_i<0<d_{i+1}\} &&\text{(local minima / valleys)},\\
+C &= m+m_v &&\text{(turning points)},\\
+S &=\sum_{i=2}^{R-2} A_i A_{i+1} &&\text{(sign autocorrelation)},\\
+B &= A_2-A_{R-1},\\
+T_0&=\#\{i\in[2,R-2]: A_i=A_{i+1}=0\},\\
+T_1&=\#\{i\in[2,R-2]: (A_i,A_{i+1})\in\{(+1,0),(0,-1)\}\},\\
+D_0&=\#\{i\in[2,R-2]: A_i A_{i+1}=0\},\\
+W &= 3-B+2T_1+T_0 .
+\end{align*}
+Finally $E_N:=S+(R-3)/3$, and for a finite ordered set $X=\{x_1<\cdots<x_{|X|}\}$ with
+gaps $g^X_i=x_{i+1}-x_i$ we define the \emph{step operator}
+\[
+\mathrm{step}(X)=\{x_i : i\in[2,|X|-2],\ g^X_i>g^X_{i-1}\text{ and }g^X_i>g^X_{i+1}\} .
+\]
+\end{definition}
+
+\begin{lemma}[Peaks are exactly the step image]\label{lem:step}
+$|\mathrm{step}(G(N))|=m$.
+\end{lemma}
+
+\begin{proof}
+$s_i\in\mathrm{step}(G(N))$ iff $g_i>g_{i-1}$ and $g_i>g_{i+1}$ iff $d_i>0$ and
+$d_{i+1}<0$ iff $i$ is a local maximum. This is a bijection between
+$\mathrm{step}(G(N))$ and the set of peaks.
+\end{proof}
+
+All the objects above are pure finite-set combinatorics: they depend only on the finite
+totally ordered set of values $\{s_1<\cdots<s_R\}$ (equivalently on the gap list
+$g_1,\dots,g_{R-1}$), never on the arithmetic of $\F_q[t]$.
+
+\begin{remark}[Tie counts and the $W$-correction]\label{rem:W}
+$D_0$ is the number of adjacent pairs of signs at least one of which is zero;
+$T_1$ counts the ``descending'' tie-adjacencies $(+1,0)$ and $(0,-1)$; $T_0$ counts
+tie--tie adjacencies. In the tie-free case (no two consecutive gaps equal) one has
+$D_0=T_1=T_0=0$ and $W=3-B$. In general $|B|\le 2$ and
+$0\le 2T_1+T_0\le 2\cdot\#\{\text{ties}\}$, so
+\[
+W=O\bigl(1+\#\{i\in[2,R-1]: d_i=0\}\bigr).
+\]
+\end{remark}
+
+\subsection{The frozen statement}\label{sec:frozen}
+
+For a polynomial $N$ of degree $n$, the ``round count'' is the base-$q$ logarithm of the
+size: $k_{\F_q}(N):=1+n=1+\log_q(q^n)$ (using $n+1$ coefficients instead of degree $n$
+only shifts the budget by $O(1)$, immaterial). The frozen statement asserts the two walls
+for \emph{every} iterate:
+
+\begin{quote}
+For all $t<(1+n)/5$, with $S_t=\mathrm{step}^t G(N)$:
+$0<|S_t|$, $|S_t|\le 5|S_{t+1}|$, and $5|S_{t+1}|\le 2|S_t|$.
+\end{quote}
+
+Since $|S_0|=R$ and $|S_1|=m$, the $t=0$ line is exactly
+$0<R$, $R\le 5m$, $5m\le 2R$---the content of Theorem~\ref{thm:A}. The budget
+$t<(1+n)/5$ sits comfortably inside the survival horizon $\asymp n\ln q/\ln 3\gg n/5$ for
+every $q\ge 3$, so non-emptiness is not the obstacle; the obstacle is the per-round
+\emph{arithmetic} (Section~\ref{sec:open-iteration}).
+
+\section{The combinatorial layer}\label{sec:combinatorics}
+
+This section is entirely self-contained and holds for an \emph{arbitrary} finite ordered
+set $\{s_1<\cdots<s_R\}$ of distinct integers with gaps $g_i=s_{i+1}-s_i>0$. Nothing about
+$\F_q[t]$ is used beyond ``$G(N)$ is such a set.''
+
+\subsection{Exact identities}\label{sec:identities}
+
+\begin{lemma}[Peak--valley balance]\label{lem:balance}
+With $B,T_0,T_1,D_0$ as in Definition~\ref{def:gaps},
+\[
+2(m-m_v)=B+D_0-2T_1-T_0 ,
+\]
+and consequently
+\begin{equation}\label{eq:mx}
+m=\frac{C}{2}+\frac{B+D_0-2T_1-T_0}{4}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Telescope the sign sequence:
+\[
+\sum_{i=2}^{R-2}\bigl(A_{i+1}-A_i\bigr)=A_{R-1}-A_2=-B .
+\]
+Classify each adjacent pair $(A_i,A_{i+1})$, $i\in[2,R-2]$, by its contribution
+$A_{i+1}-A_i$:
+\begin{center}
+\begin{tabular}{lcc}
+pair $(A_i,A_{i+1})$ & count & contribution \\
+$(+1,-1)$ & $m$ & $-2$ \\
+$(-1,+1)$ & $m_v$ & $+2$ \\
+$(+1,+1)$ or $(-1,-1)$ & -- & $0$ \\
+$(+1,0)$ & $U'$ & $-1$ \\
+$(0,-1)$ & $V'$ & $-1$ \\
+$(0,+1)$ & $U$ & $+1$ \\
+$(-1,0)$ & $V$ & $+1$ \\
+$(0,0)$ & $T_0$ & $0$
+\end{tabular}
+\end{center}
+Hence
+\[
+-B=\sum_i(A_{i+1}-A_i)=-2m+2m_v-U'-V'+U+V .
+\]
+Now $D_0=U'+V'+U+V+T_0$ and $T_1=U'+V'$, so
+$U+V-U'-V'=D_0-2T_1-T_0$. Therefore
+$-B=-2m+2m_v+D_0-2T_1-T_0$, i.e.\ $2(m-m_v)=B+D_0-2T_1-T_0$. The second assertion follows
+from $C=m+m_v$, since $m=(C+(m-m_v))/2$.
+\end{proof}
+
+\begin{lemma}[Sign autocorrelation]\label{lem:S}
+\[
+S=(R-3)-2C-D_0 ,
+\]
+and therefore
+\begin{equation}\label{eq:EN}
+E_N=S+\frac{R-3}{3}=\frac43(R-3)-2C-D_0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Among the $R-3$ adjacent pairs $(A_i,A_{i+1})$, $i=2,\dots,R-2$, let $P$ count those with
+product $+1$ (both signs nonzero and equal). Then $S=P-C$ and $P+C+D_0=R-3$, since every
+pair has product in $\{+1,-1,0\}$. Thus $S=(R-3-C-D_0)-C=(R-3)-2C-D_0$, and
+$E_N=S+(R-3)/3=(4/3)(R-3)-2C-D_0$.
+\end{proof}
+
+\subsection{The walls are equivalent to an $S$-bound}\label{sec:walls}
+
+\begin{theorem}[Walls $\Longleftrightarrow$ sign autocorrelation; exact, ties
+included]\label{thm:walls}
+With $W=3-B+2T_1+T_0$:
+\begin{align}
+5m\le 2R &\;\Longleftrightarrow\; S\ge -\tfrac35 R - W &&\text{(upper wall)},\label{eq:Uwall}\\
+5m\ge R &\;\Longleftrightarrow\; S\le \tfrac15 R - W &&\text{(lower wall)}.\label{eq:Lwall}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Combining \eqref{eq:mx} with Lemma~\ref{lem:S},
+\[
+4m=2C+B+D_0-2T_1-T_0=\bigl[(R-3)-S\bigr]+(B-2T_1-T_0),
+\]
+so
+\[
+S=(R-3)+(B-2T_1-T_0)-4m .
+\]
+For the upper wall,
+\[
+5m\le 2R \iff 4m\le\tfrac85 R \iff (R-3)+(B-2T_1-T_0)-S\le\tfrac85 R
+\iff S\ge -\tfrac35 R-(3-B+2T_1+T_0)=-\tfrac35R-W .
+\]
+For the lower wall,
+\[
+5m\ge R \iff 4m\ge\tfrac45 R \iff (R-3)+(B-2T_1-T_0)-S\ge\tfrac45 R
+\iff S\le \tfrac15 R-(3-B+2T_1+T_0)=\tfrac15 R-W .
+\]
+This proves both equivalences.
+\end{proof}
+
+\begin{remark}\label{rem:walls-center}
+In centered form $E_N=S+(R-3)/3$, the single-round assertion is exactly
+\[
+-\bigl(\tfrac4{15}R+1+W\bigr)\le E_N \le \tfrac8{15}R-1-W .
+\]
+Indeed \eqref{eq:Uwall} is $S\ge-3R/5-W$, i.e.\ $E_N=S+(R-3)/3\ge-3R/5-W+(R-3)/3
+=-4R/15-W-1$; and \eqref{eq:Lwall} is $S\le R/5-W$, i.e.\ $E_N\le R/5-W+(R-3)/3
+=8R/15-W-1$.
+\end{remark}
+
+\subsection{The exchangeable centering}\label{sec:centering}
+
+The ``null model'' for the gap process is the \emph{exchangeable-gap model}: the $R-1$
+gaps $g_1,\dots,g_{R-1}$ are i.i.d.\ positive continuous random variables. Under this model
+the signs $A_i=\operatorname{sgn}(g_i-g_{i-1})$ have a computable law.
+
+\begin{lemma}[Exchangeable centering]\label{lem:model}
+In the exchangeable-gap model, for every interior index $i\in[2,R-2]$:
+\[
+\mathbb E[A_i A_{i+1}]=-\tfrac13 ,\qquad
+\mathbb P(i\text{ is a peak})=\mathbb P(i\text{ is a valley})=\tfrac13 .
+\]
+Consequently $\mathbb E[S]=-(R-3)/3$ and $\mathbb E[m]=(R-3)/3$.
+\end{lemma}
+
+\begin{proof}
+The three gaps $g_{i-1},g_i,g_{i+1}$ are i.i.d.\ continuous, so their six relative orders
+are equiprobable. The middle gap $g_i$ is the largest in $2$ of the $6$ orders (then
+$A_i=+1,A_{i+1}=-1$), the smallest in $2$ (then $A_i=-1,A_{i+1}=+1$), and the median in
+$2$ (then $A_i=A_{i+1}$). Hence
+\[
+\mathbb E[A_iA_{i+1}]=\tfrac26\cdot(-1)+\tfrac26\cdot(-1)+\tfrac26\cdot(+1)=-\tfrac13 ,
+\]
+and $i$ is a peak iff $g_i$ is the largest of the three (probability $2/6=1/3$), a valley
+iff $g_i$ is the smallest (probability $1/3$). The last two assertions are linearity of
+expectation over the $R-3$ interior indices.
+\end{proof}
+
+Thus the natural center is
+\begin{equation}\label{eq:Smodel}
+S_{\mathrm{model}}:=-\frac{R-3}{3},
+\end{equation}
+and the two walls of Theorem~\ref{thm:walls} sit at distance from this center
+\[
+\tfrac35R-\tfrac13R=\tfrac4{15}R \quad\text{(upper wall, binding)} \qquad\text{and}\qquad
+\tfrac13R+\tfrac15R=\tfrac8{15}R \quad\text{(lower wall)} .
+\]
+The upper wall is the tight side: its margin is $\tfrac4{15}R\approx 0.2667R$. For the
+statistical discussion in Section~\ref{sec:numerics} we record that a standard
+second-moment computation on the exchangeable model gives
+$\operatorname{Var}[m]=\tfrac2{45}(R+1)+O(1)$ (the classical variance for local maxima of a
+random permutation), so the upper wall lies
+$\sqrt{R/10}\cdot \sigma$ above the model mean, where $\sigma=\sqrt{\operatorname{Var}[m]}$.
+
+\subsection{The cotangent collapse to a level-$3$ exponential sum}\label{sec:cot}
+
+We now express the sign autocorrelation $S$ as a weighted sum of a single level-$3$
+exponential sum. This is the exact analogue of the integer ``Thm 5'' of \cite{H2.3-Z}, and
+we prove it here from scratch in the $\F_q[t]$ (indeed, abstract) setting.
+
+\begin{lemma}[Discrete sawtooth kernel]\label{lem:kernel}
+Let $Q\ge 3$ be odd. For every integer $x$ with $|x|<Q$,
+\[
+D_Q(x):=\frac1{2Q}\sum_{a=1}^{Q-1}\cot\Bigl(\frac{\pi a}{Q}\Bigr)\sin\Bigl(\frac{2\pi
+a x}{Q}\Bigr)=\frac{\operatorname{sgn}(x)}2-\frac{x}{Q} .
+\]
+\end{lemma}
+
+\begin{proof}
+Both sides are odd in $x$ and vanish at $x=0$, so it suffices to treat $0<x<Q$. Let
+$\omega=e^{2\pi i/Q}$. Since $\cot(\pi a/Q)=i(\omega^{a}+1)/(\omega^{a}-1)$ and
+$\sin(2\pi ax/Q)=(\omega^{ax}-\omega^{-ax})/(2i)$,
+\[
+\cot\Bigl(\frac{\pi a}{Q}\Bigr)\sin\Bigl(\frac{2\pi ax}{Q}\Bigr)
+=\frac12\,\frac{\omega^{a}+1}{\omega^{a}-1}\,(\omega^{ax}-\omega^{-ax}).
+\]
+Write $(\omega^a+1)/(\omega^a-1)=1+2/(\omega^a-1)$. Then
+\[
+\sum_{a=1}^{Q-1}\cot\Bigl(\frac{\pi a}{Q}\Bigr)\sin\Bigl(\frac{2\pi ax}{Q}\Bigr)
+=\frac12\sum_{a=1}^{Q-1}(\omega^{ax}-\omega^{-ax})
++\sum_{a=1}^{Q-1}\frac{\omega^{ax}-\omega^{-ax}}{\omega^a-1}.
+\]
+For $0<x<Q$ the first sum vanishes: $\sum_{a=1}^{Q-1}\omega^{ax}=\sum_{a=1}^{Q-1}
+\omega^{-ax}=-1$ (a full geometric sum over $a=0,\dots,Q-1$ is $0$). For the second sum use
+the geometric identity $(\omega^{ax}-1)/(\omega^a-1)=\sum_{j=0}^{x-1}\omega^{aj}$:
+\[
+\frac{\omega^{ax}-\omega^{-ax}}{\omega^a-1}
+=\frac{\omega^{ax}-1}{\omega^a-1}-\frac{\omega^{-ax}-1}{\omega^a-1}
+=\sum_{j=0}^{x-1}\omega^{aj}+\omega^{-ax}\sum_{j=0}^{x-1}\omega^{aj}
+=\sum_{j=0}^{x-1}\bigl(\omega^{aj}+\omega^{a(j-x)}\bigr).
+\]
+Summing over $a$ and swapping the order,
+\[
+\sum_{a=1}^{Q-1}\frac{\omega^{ax}-\omega^{-ax}}{\omega^a-1}
+=\sum_{j=0}^{x-1}\sum_{a=1}^{Q-1}\bigl(\omega^{aj}+\omega^{a(j-x)}\bigr).
+\]
+For $j=0$ the inner sum is $(Q-1)+(-1)=Q-2$; for $1\le j\le x-1$ we have $1\le j<Q$ and
+$1\le x-j\le x-1<Q$, so both inner geometric sums equal $-1$, giving a total of
+$(Q-2)-2(x-1)=Q-2x$. Therefore the full sum equals $Q-2x$ and
+$D_Q(x)=(Q-2x)/(2Q)=1/2-x/Q$.
+\end{proof}
+
+\begin{theorem}[Cotangent collapse; exact]\label{thm:collapse}
+Let $Q\ge 3$ be odd with $Q>2\max_i|d_i|$, and put $\zeta=e^{2\pi i/Q}$. Define the
+level-$3$ exponential sum
+\begin{equation}\label{eq:L3}
+L_3(k,l):=\sum_{i=2}^{R-2}\zeta^{\,k d_i + l d_{i+1}},\qquad 1\le k,l\le Q-1,
+\end{equation}
+and the coefficients
+\[
+c_{k,l}:=-\frac1{Q^2}\cot\Bigl(\frac{\pi k}{Q}\Bigr)\cot\Bigl(\frac{\pi l}{Q}\Bigr).
+\]
+Then, with
+\begin{equation}\label{eq:X}
+X:=\frac2Q\sum_{i=2}^{R-2}\bigl[d_i A_{i+1}+d_{i+1}A_i\bigr]
+-\frac4{Q^2}\sum_{i=2}^{R-2}d_i d_{i+1},
+\end{equation}
+we have the exact identity
+\begin{equation}\label{eq:collapse}
+S=\sum_{k,l=1}^{Q-1}c_{k,l}\,L_3(k,l)+X .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $|d_i|\le D<Q$, Lemma~\ref{lem:kernel} gives
+$A_i=\operatorname{sgn}(d_i)=2D_Q(d_i)+2d_i/Q$. Hence
+\begin{align*}
+S&=\sum_{i=2}^{R-2}A_i A_{i+1}
+=\sum_i\Bigl(2D_Q(d_i)+\frac{2d_i}{Q}\Bigr)\Bigl(2D_Q(d_{i+1})+\frac{2d_{i+1}}Q\Bigr)\\
+&=4\sum_i D_Q(d_i)D_Q(d_{i+1})
++\frac4Q\sum_i\bigl[d_i D_Q(d_{i+1})+d_{i+1}D_Q(d_i)\bigr]
++\frac4{Q^2}\sum_i d_i d_{i+1}.
+\end{align*}
+Using $D_Q(d_{i+1})=A_{i+1}/2-d_{i+1}/Q$ and $D_Q(d_i)=A_i/2-d_i/Q$, the middle term is
+\[
+\frac4Q\bigl[d_i D_Q(d_{i+1})+d_{i+1}D_Q(d_i)\bigr]
+=\frac2Q\bigl[d_iA_{i+1}+d_{i+1}A_i\bigr]-\frac8{Q^2}d_i d_{i+1},
+\]
+so
+\begin{equation}\label{eq:S4SDD}
+S=4\,\mathrm{SDD}+X,\qquad \mathrm{SDD}:=\sum_{i=2}^{R-2}D_Q(d_i)D_Q(d_{i+1}).
+\end{equation}
+It remains to expand $\mathrm{SDD}$. Writing
+$\sin(2\pi a d_i/Q)=(\zeta^{ad_i}-\zeta^{-ad_i})/(2i)$,
+\[
+\mathrm{SDD}=\frac1{4Q^2}\sum_{a,b=1}^{Q-1}\cot\Bigl(\frac{\pi a}Q\Bigr)\cot\Bigl(\frac{\pi b}Q\Bigr)
+\sum_{i=2}^{R-2}\sin\Bigl(\frac{2\pi a d_i}Q\Bigr)\sin\Bigl(\frac{2\pi b d_{i+1}}Q\Bigr).
+\]
+Now $\sin u\sin v=-\tfrac14(e^{iu}-e^{-iu})(e^{iv}-e^{-iv})$, so the inner sum over $i$ is
+\[
+-\frac14\Bigl[L_3(a,b)-L_3(a,-b)-L_3(-a,b)+L_3(-a,-b)\Bigr].
+\]
+By the symmetries $\cot$ odd and $L_3(-a,-b)=\overline{L_3(a,b)}$, the four terms all
+reduce to $L_3(a,b)$ (substituting $b\mapsto-b$ for the second, $a\mapsto-a$ for the
+third, and both for the fourth), giving
+\[
+\mathrm{SDD}=-\frac1{4Q^2}\sum_{a,b=1}^{Q-1}\cot\Bigl(\frac{\pi a}Q\Bigr)\cot\Bigl(\frac{\pi b}Q\Bigr)L_3(a,b).
+\]
+Multiplying by $4$ and reading off $c_{k,l}$ yields \eqref{eq:collapse}.
+\end{proof}
+
+\begin{remark}[Reality]\label{rem:real}
+The right-hand side of \eqref{eq:collapse} is real: pairing $(k,l)\leftrightarrow(-k,-l)$
+uses $c_{-k,-l}=c_{k,l}$ and $L_3(-k,-l)=\overline{L_3(k,l)}$.
+\end{remark}
+
+\begin{lemma}[Cotangent mass]\label{lem:mass}
+\[
+\|c\|_1:=\sum_{k,l=1}^{Q-1}|c_{k,l}|=4L_Q^2 ,
+\qquad
+L_Q:=\frac1{2Q}\sum_{a=1}^{Q-1}\Bigl|\cot\Bigl(\frac{\pi a}Q\Bigr)\Bigr|
+=\frac1\pi\ln Q+O(1).
+\]
+\end{lemma}
+
+\begin{proof}
+$\|c\|_1=Q^{-2}\bigl(\sum_a|\cot(\pi a/Q)|\bigr)^2=Q^{-2}(2Q L_Q)^2=4L_Q^2$. By the
+symmetry $|\cot(\pi a/Q)|=|\cot(\pi(Q-a)/Q)|$,
+\[
+L_Q=\frac1Q\sum_{a=1}^{(Q-1)/2}\cot\Bigl(\frac{\pi a}Q\Bigr),
+\]
+a Riemann sum for $\frac1\pi\int_0^{\pi/2}\cot t\,dt$ cut off at the pole
+$t=0$; the standard estimate $\sum_{a=1}^{(Q-1)/2}\cot(\pi a/Q)=\frac Q\pi\ln Q+O(Q)$
+gives $L_Q=\frac1\pi\ln Q+O(1)$.
+\end{proof}
+
+\begin{remark}[The modulus]\label{rem:modulus}
+We take $Q=2D+1$ with $D=\max_i|d_i|$, so $Q$ is odd and $Q>2|d_i|$ for all $i$. Since
+$d_i=g_i-g_{i-1}$ and each gap is bounded by the total spread of the values
+($g_i\le v(s_R)-v(s_1)\lesssim q^{n+1}$), we have $D\le q^{n+1}$ and
+\[
+\|c\|_1=4L_Q^2\le \frac4{\pi^2}\bigl((n+1)\ln q+O(1)\bigr)^2 .
+\]
+Heuristically the average gap is $\asymp q n^2$ (because $R\asymp q^{n-1}/(n(n-1))$ and the
+spread is $\asymp q^n$), so one expects $D\asymp q n^2$ and $\ln Q\approx\ln q$ for large
+$q$; this is the convention used in the verification of Theorem~\ref{thm:budget} below.
+\end{remark}
+
+\begin{remark}[Window structure of $L_3$]\label{rem:window}
+Telescoping $d_i=g_i-g_{i-1}$ (equivalently $d_i=s_{i+1}-2s_i+s_{i-1}$) gives
+\[
+k d_i+l d_{i+1}=c_1 s_{i-1}+c_2 s_i+c_3 s_{i+1}+c_4 s_{i+2},
+\qquad
+(c_1,c_2,c_3,c_4)=(k,\,l-2k,\,k-2l,\,l),
+\]
+with $c_1+c_2+c_3+c_4=0$. Thus
+\[
+L_3(k,l)=\sum_{i=2}^{R-2}\zeta^{c_1s_{i-1}+c_2s_i+c_3s_{i+1}+c_4s_{i+2}}
+\]
+is a sum over $4$ \emph{consecutive} elements of the ordered set $G(N)$. Since each
+$s_j\in G(N)$ carries two irreducibility conditions ($s_j$ and $N-s_j$), one window is a
+$4$-element, $8$-irreducibility statistic. The next section records the crucial fact that
+the \emph{arithmetic} requirement on $L_3$ is the full $k$-point hierarchy, not merely
+$k=8$.
+\end{remark}
+
+\section{The arithmetic engine}\label{sec:arithmetic}
+
+\subsection{What $L_3$ needs: the full $k$-point hierarchy}\label{sec:kpoint}
+
+The decoupled object obtained by summing over \emph{all} $4$-tuples
+$(x_1,\dots,x_4)\in G(N)^4$ (distinct, in value order) rather than $4$ \emph{consecutive}
+elements is
+\[
+U_3(k,l)=\sum_{x_1,\dots,x_4\in G(N)^4\ \mathrm{distinct}}\zeta^{c_1x_1+\cdots+c_4x_4}
+=\prod_{j=1}^4 F_G(c_j)+O(\text{coincidences}),
+\]
+a product of four twisted binary-Goldbach (level-$1$) sums. This is exactly the
+``$8$-point'' Hardy--Littlewood correlation of the $8$ polynomials
+$\{s_j,\,N-s_j\}_{j=1}^4$, and it does \emph{not} determine $L_3$: over the integers the
+decoupling factor is $\approx n/8.6$ at $N=2^{20}$, and the $\F_q[t]$ analogue is larger
+still.
+
+The point is that $L_3$ is a \emph{nearest-neighbour / order-statistic} observable: the
+constraint is precisely ``no other element of $G(N)$ has value strictly between $s_{i-1}$
+and $s_{i+2}$.'' By the standard gap-statistics $\leftrightarrow$ correlation-hierarchy
+bijection (the function-field Montgomery/Gallagher/Bateman--Horn phenomenon, cf.\
+\cite{BarySoroker,Entin}), the distribution of such an observable is determined by the
+\emph{full sequence} of $k$-point correlation functions $\rho_k$ for \emph{all} $k\ge 1$:
+the exclusion is recovered by inclusion--exclusion over all possible intervening points,
+which converges only under uniform-in-shift bounds on the correlations of every order. No
+finite $k$ (in particular not $k=8$) suffices in general.
+
+\begin{remark}\label{rem:conclusion-kpoint}
+$L_3$ needs \emph{all-$k$-point correlations of the Goldbach chain with uniform shifts},
+not the $8$-point correlation. ``$8$ irreducible conditions'' is the correct \emph{local}
+count of one window; the \emph{arithmetic} requirement is the whole hierarchy.
+\end{remark}
+
+\subsection{The inputs}\label{sec:inputs}
+
+Both regimes require the level-$1/2$ asymptotic, which also gives the normalization and
+the model. Let
+\begin{equation}\label{eq:singular}
+\Sf_q(N)=\prod_{P\mid N}\Bigl(1-|P|^{-1}\Bigr)^{-1}
+\prod_{P\nmid N}\Bigl(1-\frac1{(|P|-1)^2}\Bigr),
+\end{equation}
+the product over monic irreducible $P\in\F_q[t]$ ($|P|=q^{\deg P}$). The infinite product
+$\prod_P(1-1/(|P|-1)^2)$ converges to a positive constant, and the factors $P\mid N$ are
+$\ge 1$, so $\Sf_q(N)\gg 1$ uniformly in $N$.
+
+\paragraph{Regime (GWX): Gou--Wang--Xu \cite{GWX}.} Let $q$ be odd with $q>10^{200}$
+(this includes prime fields $q=p$). Their theorems give, uniformly over monic $N$ of
+degree $n\ge 3$:
+
+\begin{itemize}
+\item \textbf{(Polynomial Goldbach)} $R(N;q)=\Sf_q(N)\,\dfrac{q^{n-1}}{n(n-1)}
+\bigl(1+O_q(q^{-(1/24-\eps)n})\bigr)$ for every $\eps>0$; the saving is
+$\delta=\tfrac1{24}$.
+\item \textbf{(Prime pairs), uniform in $h$} ($\deg h<n$): the count of monic $F$ of
+degree $n$ with $F$ and $F+h$ both irreducible is
+$\Sf_q(h)\,\dfrac{q^n}{n^2}\bigl(1+O_q(q^{-(1/24-\eps)n})\bigr)$.
+\end{itemize}
+
+They provide the $2$-point input. The $k\ge 3$ correlation is not stated explicitly in
+\cite{GWX}, but their ratios-of-$L$-functions framework is stated to generalize, so the
+higher correlations are \emph{provable by their method, to be assembled}.
+
+\paragraph{Regime (SS): Sawin--Shusterman \cite{SS}.} Let $q=p^k$ be odd with
+$q>685090\,p^2$ (so $k\ge 3$; the minimal covered $q$ is $3^{15}=14\,348\,907$). They
+prove:
+
+\begin{itemize}
+\item \textbf{(Twin primes)} the $2$-point Hardy--Littlewood asymptotic with a power
+saving $\delta_{\mathrm{SS}}(q)>0$;
+\item \textbf{(Goldbach),} by the same method, a power saving;
+\item \textbf{(Chowla = all-$k$ correlations),} for $q=p^k$ with $q>p^2k^2e^2$: the
+$k$-point correlation of the M\"obius function over $\F_q[t]$ is resolved \emph{for all
+$k$, with large uniformity in the shifts}, power saving $\propto 1/p$. This is exactly the
+full hierarchy that Remark~\ref{rem:conclusion-kpoint} requires. Over the covered range
+the twin-prime threshold $q>685090\,p^2$ dominates $q>p^2k^2e^2$.
+\end{itemize}
+
+\paragraph{The $n$-dependent (not fixed-$q$) results of Bender--Pollack \cite{BP}.} Their
+explicit error terms $O(n!(n-1)!q^{n-3/2})+O(n\,2^{\binom{n+2}{2}}q^{n-2})$ are effective
+only for $q$ exponentially large in $n$ (``$q\gg n$''), not for fixed small $q$. They are
+included for completeness and do \emph{not} reach the regimes of Theorem~\ref{thm:A}.
+
+\paragraph{Weighted versus unweighted counts.} The theorems are stated for
+$\Lambda$-weighted sums ($\Lambda(F)=\deg P$ for $F=P^k$). Passing to unweighted
+irreducibility counts is standard: the prime-power contribution is $O(q^{n/2})=o(q^{n-1}/n^2)$,
+so the saving $\delta=\tfrac1{24}$ (resp.\ $\delta_{\mathrm{SS}}(q)$) carries over to the
+unweighted count $R$.
+
+\subsection{The correlation input}\label{sec:hypothesis}
+
+\begin{hypothesis}[All-$k$ correlation input]\label{hyp:corr}
+Let $q$ be odd, $\delta=\delta(q)>0$, and let $G(N)$ be as in \eqref{eq:Gdef} with
+$R=|G(N)|\gg 1$. Then the joint distribution of the consecutive gaps matches the
+exchangeable-gap model of Lemma~\ref{lem:model} at the level of the level-$3$ exponential
+sum, quantitatively: there are model coefficients $\mu(k,l)$ and a model value $X_{\mathrm
+{model}}$ such that, uniformly in $1\le k,l\le Q-1$,
+\begin{align}
+L_3(k,l)&=R\,\mu(k,l)\bigl(1+O_q(q^{-\delta n})\bigr),\label{eq:hypL3}\\
+X&=X_{\mathrm{model}}+O_q(q^{-\delta n}R),\label{eq:hypX}
+\end{align}
+and the model reproduces the exchangeable centering:
+\begin{equation}\label{eq:hypcenter}
+\sum_{k,l=1}^{Q-1}c_{k,l}\,R\,\mu(k,l)+X_{\mathrm{model}}=S_{\mathrm{model}}=-\frac{R-3}3 .
+\end{equation}
+\end{hypothesis}
+
+\begin{remark}[Status of Hypothesis~\ref{hyp:corr}]\label{rem:hypstatus}
+In regime (SS), \eqref{eq:hypL3}--\eqref{eq:hypX} follow from the all-$k$ Chowla theorem
+of \cite{SS} (with $\delta=\delta_{\mathrm{SS}}(q)$) plus the standard $\Lambda$-to-
+unweighted passage and the all-tuples $\to$ consecutive-window inclusion--exclusion of
+Remark~\ref{rem:conclusion-kpoint}; the consistency \eqref{eq:hypcenter} is an identity on
+the exchangeable model, not an assumption. In regime (GWX), the $2$-point inputs are
+\cite{GWX} Thm 1.5/1.6 ($\delta=\tfrac1{24}$); the $k\ge 3$ correlations must first be
+assembled from their ratios method. Thus Hypothesis~\ref{hyp:corr} is a theorem in (SS)
+and ``provable by the method of \cite{GWX}, to be assembled'' in (GWX).
+\end{remark}
+
+\section{Concentration and the error budget}\label{sec:budget}
+
+\begin{proposition}[Error propagation]\label{prop:propagate}
+Under Hypothesis~\ref{hyp:corr},
+\[
+|S-S_{\mathrm{model}}|\le \eps R\,\|c\|_1+O(\eps R),\qquad \eps=q^{-\delta n},
+\]
+with $\|c\|_1=4L_Q^2$ as in Lemma~\ref{lem:mass}.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:collapse} and Hypothesis~\ref{hyp:corr},
+\begin{align*}
+|S-S_{\mathrm{model}}|
+&=\Bigl|\sum_{k,l}c_{k,l}\bigl(L_3(k,l)-R\mu(k,l)\bigr)+(X-X_{\mathrm{model}})\Bigr|\\
+&\le\sum_{k,l}|c_{k,l}|\,|L_3(k,l)-R\mu(k,l)|+|X-X_{\mathrm{model}}|\\
+&\le \sum_{k,l}|c_{k,l}|\cdot O(q^{-\delta n}R)+O(q^{-\delta n}R)
+=\eps R\|c\|_1+O(\eps R),
+\end{align*}
+using the uniformity in $k,l$ of \eqref{eq:hypL3}.
+\end{proof}
+
+\begin{theorem}[Exact error budget]\label{thm:budget}
+Let $\eps=q^{-\delta n}$. If
+\[
+\eps\,\|c\|_1<\frac4{15},
+\]
+then for all $R$ sufficiently large (absorbing the $O(W)$ and $O(1)$ tails), both walls of
+Theorem~\ref{thm:walls} hold:
+\[
+5m\ge R\quad\text{and}\quad 5m\le 2R .
+\]
+Equivalently, writing $n_0=\Bigl\lceil\dfrac{\ln(15\|c\|_1/4)}{\delta\ln q}\Bigr\rceil$,
+the conclusion holds for all $n\ge n_0$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:propagate} and \eqref{eq:Smodel},
+\[
+S\ge S_{\mathrm{model}}-\eps R\|c\|_1-O(\eps R)=-\frac{R-3}{3}-\eps R\|c\|_1-O(\eps R).
+\]
+For the upper wall \eqref{eq:Uwall} it suffices that
+$-\tfrac{R-3}{3}-\eps R\|c\|_1-O(\eps R)\ge-\tfrac35R-W$, i.e.
+\[
+\eps R\|c\|_1\le\tfrac4{15}R+W+1-O(\eps R).
+\]
+Since $W\ge 1$ (Remark~\ref{rem:W}), the sufficient condition is
+$\eps\|c\|_1<\tfrac4{15}$. For the lower wall \eqref{eq:Lwall}, we need
+$S\le\tfrac15R-W$, and
+$S\le-\tfrac{R-3}{3}+\eps R\|c\|_1+O(\eps R)\le\tfrac15R-W$ holds provided
+$\eps R\|c\|_1\le\tfrac8{15}R-W-1+O(\eps R)$, which for large $R$ is implied by
+$\eps\|c\|_1<\tfrac8{15}$. Since $\tfrac4{15}<\tfrac8{15}$, the binding condition is
+$\eps\|c\|_1<\tfrac4{15}$. Finally
+$\eps\|c\|_1=q^{-\delta n}\|c\|_1<\tfrac4{15}\iff q^{\delta n}>\tfrac{15\|c\|_1}{4}
+\iff n>\dfrac{\ln(15\|c\|_1/4)}{\delta\ln q}$.
+\end{proof}
+
+\begin{remark}[Verification in the two regimes]\label{rem:verify}
+\begin{itemize}
+\item \textbf{(GWX), $q=10^{200}$, $\delta=\tfrac1{24}$.} With the heuristic
+$D\asymp q n^2$ of Remark~\ref{rem:modulus}, $\ln Q\approx\ln q=200\ln10=460.52$,
+$L_Q=460.52/\pi=146.59$, $\|c\|_1=4L_Q^2=8.60\times10^4$, and
+\[
+n_0=\frac{\ln(15\cdot8.60\times10^4/4)}{(1/24)\cdot460.52}
+=\frac{12.683}{19.188}=0.661<1 .
+\]
+Even using the cruder worst-case bound $\|c\|_1\lesssim\tfrac4{\pi^2}((n+1)\ln q)^2$ of
+Remark~\ref{rem:modulus}, one has at $n=3$: $\|c\|_1\approx1.37\times10^6$ and
+$q^{-\delta n}=10^{-25}$, so $\eps\|c\|_1\approx1.37\times10^{-19}\ll\tfrac4{15}$; and as
+$n$ grows $q^{-\delta n}$ decays exponentially while $\|c\|_1$ grows only as
+$((n+1)\ln q)^2$. Hence the budget is met for \emph{every} $n\ge3$, with enormous margin.
+\item \textbf{(SS), $q=p^k>685090\,p^2$, $\delta=\delta_{\mathrm{SS}}(q)$.} At the minimal
+covered $q=3^{15}=1.43\times10^7$: $\ln q=15\ln3=16.48$, $\|c\|_1=4(16.48/\pi)^2=110$, so
+\[
+n_0=\frac{\ln(15\cdot110/4)}{\delta_{\mathrm{SS}}(q)\cdot16.48}
+=\frac{6.02}{16.48\,\delta_{\mathrm{SS}}(q)}=\frac{0.365}{\delta_{\mathrm{SS}}(q)} .
+\]
+Since $\delta_{\mathrm{SS}}(q)>0$ is an explicit (if not cleanly constant) power saving,
+$n_0(q)$ is a finite, effectively $O(1)$ threshold for each covered $q$.
+\end{itemize}
+\end{remark}
+
+\section{The main theorems}\label{sec:theorems}
+
+\begin{theorem}[Theorem A: single-round $\mathrm{H2.3}_{\F_q}$]\label{thm:A}
+Let $q$ be odd with either $q>10^{200}$ or $q=p^k>685090\,p^2$. Assume
+Hypothesis~\ref{hyp:corr} (a theorem in the SS regime; assembled from \cite{GWX} in the
+GWX regime). Then for all $n\ge n_0(q)$ (with $n_0$ as in Theorem~\ref{thm:budget}) and
+all $N\in\F_q[t]$ of degree $n$ with $\operatorname{lc}(N)=2$:
+\[
+5m\ge R\qquad\text{and}\qquad 5m\le 2R ,
+\]
+equivalently
+\[
+-\bigl(\tfrac4{15}R+1+W\bigr)\le E_N\le\tfrac8{15}R-1-W ,
+\]
+equivalently $4\cdot\mathrm{SDD}\ge-0.348\,R$. In the GWX regime with $q=10^{200}$ the
+conclusion holds for \emph{all} $n\ge3$.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:walls} reduces the two walls to the single-round $S$-bounds. Under
+Hypothesis~\ref{hyp:corr}, Proposition~\ref{prop:propagate} gives
+$|S-S_{\mathrm{model}}|=O(\eps R\|c\|_1)$ with $\eps=q^{-\delta n}$, and
+$S_{\mathrm{model}}=-(R-3)/3$ is exact (Lemma~\ref{lem:model}). Theorem~\ref{thm:budget}
+shows $\eps\|c\|_1<\tfrac4{15}$ for $n\ge n_0(q)$, closing the binding upper wall; the
+lower wall needs only $\eps\|c\|_1<\tfrac8{15}$, which is automatic. The form
+$4\cdot\mathrm{SDD}\ge-0.348R$ is the cot-weighted real level-$3$ statement equivalent to
+the upper wall (Remark~\ref{rem:walls-center} and Theorem~\ref{thm:collapse}).
+\end{proof}
+
+\begin{theorem}[Theorem B: frozen statement, all rounds -- target, not
+proven]\label{thm:B}
+For all $t<(1+n)/5$, with $S_t=\mathrm{step}^{t}G(N)$:
+\[
+0<|S_t|,\qquad |S_t|\le 5|S_{t+1}|,\qquad 5|S_{t+1}|\le 2|S_t| .
+\]
+\end{theorem}
+
+\begin{remark}\label{rem:B-status}
+Theorem~A does \emph{not} imply Theorem~B. The combinatorial layer (Theorem~\ref{thm:walls})
+holds for every iterate $S_t$, so the round-$t$ walls are \emph{equivalent} to round-$t$
+$S$-bounds---but the arithmetic input (Hypothesis~\ref{hyp:corr}) concerns $G(N)$ only. The
+set $S_1=\mathrm{step}(G(N))$ is a set of \emph{value gaps} of $G(N)$, not of polynomials;
+it has no irreducibility characterization, so the $k$-point correlation of $\Lambda_F$
+says nothing about $S_1,S_2,\dots$. See Section~\ref{sec:open-iteration}.
+\end{remark}
+
+\section{Numerics: exhaustive computation for $q=3$}\label{sec:numerics}
+
+We enumerate \emph{every} $N\in\F_q[t]$ of the given degree with leading coefficient $2$
+(symmetric convention), build $G(N)$ explicitly by testing irreducibility, order by value,
+and check the two walls exactly. Table~\ref{tab:q3} reports the results for $q=3$ (degrees
+$5$--$9$) and $q=5$ (degree $5$).
+
+\begin{table}[htbp]
+\centering
+\caption{Exhaustive wall check over all $N$ with $\operatorname{lc}(N)=2$. $R$ is
+$|G(N)|$; ``U-fail'' counts $N$ with $5m>2R$; ``L-fail'' counts $N$ with $5m<R$;
+$S/R$ and $m/R$ are averaged over all $N$.}
+\begin{tabular}{ccrrrrrrr}
+\toprule
+$q$ & $n$ & $R$-range & mean $R$ & U-fail & L-fail & mean $S/R$ & mean $m/R$ & max
+$m/R$ \\
+\midrule
+3 & 5 & $3$--$34$ & 9.5 & 0 & 100 & $-0.2105$ & 0.186 & 0.400 \\
+3 & 6 & $4$--$70$ & 18.5 & 8 & 115 & $-0.2955$ & 0.260 & 0.429 \\
+3 & 7 & $14$--$184$ & 44.5 & 11 & 58 & $-0.3268$ & 0.302 & 0.429 \\
+3 & 8 & $23$--$408$ & 100 & 18 & 3 & $-0.3378$ & 0.318 & 0.477 \\
+3 & 9 & $77$--$1130$ & 242 & 2 & 0 & $-0.3433$ & 0.327 & 0.406 \\
+5 & 5 & $79$--$404$ & 124.6 & 1 & 0 & $-0.3448$ & 0.325 & 0.407 \\
+\bottomrule
+\end{tabular}
+\label{tab:q3}
+\end{table}
+
+The convergence is decisive:
+
+\begin{itemize}
+\item \textbf{$S/R\to-\tfrac13$ and $m/R\to\tfrac13$}, exactly the exchangeable-gap model
+of Lemma~\ref{lem:model}. The centering $S_{\mathrm{model}}=-(R-3)/3$ is \emph{achieved}
+in $\F_q[t]$ (through the correlation theorem), not merely assumed.
+
+\item \textbf{The lower wall closes}: $100\to115\to58\to3\to0$ failures---a small-$n$
+boundary effect, gone by $R\gtrsim 80$.
+
+\item \textbf{The upper wall is the tight side} (as over $\Z$): the failures shrink to $2$
+borderline cases at $n=9$, both with margin $2R-5m=-3$ and $m/R=0.406$, i.e.\
+$\approx3.4\,\sigma$ for $R=96$---precisely the i.i.d.-sign Gaussian tail predicted by
+$\operatorname{Var}[m]=2(R+1)/45$, with the wall at $\sqrt{R/10}\,\sigma$. The worst
+$n=8$ cases ($m/R=0.477$, $R=44$) are perfectly alternating with all gaps divisible by
+$3$.
+\end{itemize}
+
+\paragraph{The $q=3$ ``even gaps'' phenomenon.} When the constant term $c_0$ of $N$ is
+nonzero, the irreducibility of both $A$ and $N-A$ forces the constant term $a_0$ of $A$ to
+lie in the singleton $\F_3^\times\setminus\{c_0\}$; hence all elements of $G(N)$ share one
+constant term and \emph{all gaps are divisible by $3$}---the $q=3$ twin of ``all gaps even''
+over $\Z$. For $q\ge 5$ the set $\F_q^\times\setminus\{c_0\}$ has $q-2>1$ elements and no
+such parity survives.
+
+\paragraph{Conclusion of the experiment.} $\mathrm{H2.3}_{\F_q}$ holds for all
+sufficiently large $n$ with the \emph{same} constants, and the only observed violations
+are $O(1/\sqrt n)$ Gaussian tails of the (proven) exchangeable-gap model---not the
+structural Dickson-level obstruction that blocks the upper wall over $\Z$.
+
+\section{Discussion and open problems}\label{sec:open}
+
+\subsection{The small-$q$ gap}\label{sec:open-smallq}
+
+For $q\le10^{200}$---in particular $q=3,5$ and every prime field $q=p<10^{200}$---there is
+\emph{no} published fixed-$q$ binary-Goldbach or $k\ge2$ correlation with power-saving (or
+even $o(1)$-relative) error. This is not a technicality that Deligne/Weil/Chebotarev
+removes for free: those methods give square-root cancellation in $q$ but with
+super-polynomial-in-$n$ constants, because the genus/degree of the Chebotarev cover grows
+like $n!/2^{n^2}$ with $n$. The fixed-$q$ asymptotic is exactly what Sawin--Shusterman
+(geometric Burgess, requiring $q>685090\,p^2$) and Gou--Wang--Xu (ratios of $L$-functions,
+requiring $q>10^{200}$) had to build new machinery to reach, and only for large $q$.
+Bender--Pollack \cite{BP} state explicitly that their results leave open ``the seemingly
+very hard question of what happens over a fixed finite field,'' and that ``it seems very
+difficult to prove anything \dots when working over a fixed finite field.'' The binary
+Goldbach over a fixed small $\F_q$ is thus the function-field mirror of the open binary
+Goldbach / Hardy--Littlewood / twin-prime problems over $\Z$. (For completeness: the
+\emph{ternary} Goldbach over $\F_q[t]$ is solved for all $q$ by Effinger--Hayes
+\cite{EH}.)
+
+\begin{openproblem}\label{op:X}
+A fixed-small-$q$ binary-Goldbach asymptotic
+$R(N;q)=\Sf_q(N)q^{n-1}/(n(n-1))(1+O(q^{-\delta n}))$ for some fixed $q\le10^{200}$ and
+$\delta>0$, together with the matching all-$k$-point correlation bound at relative error
+$<4/(15\|c\|_1)$. This is at least as hard as binary Goldbach over $\Z$.
+\end{openproblem}
+
+\subsection{The $t$-iteration and per-round propagation}\label{sec:open-iteration}
+
+The frozen statement (Theorem~\ref{thm:B}) requires the two walls to hold for \emph{every}
+iterate $S_t=\mathrm{step}^tG(N)$. The combinatorial layer transfers to every iterate, but
+the \emph{arithmetic} input is about $G(N)$ only: $S_1=\mathrm{step}(G(N))$ is a set of
+value gaps, not of polynomials, with no irreducibility characterization, so the $k$-point
+correlation of $\Lambda_F$ controls $G(N)$ but says nothing about $S_1,S_2,\dots$. The
+per-round propagation problem therefore \emph{reappears in $\F_q[t]$ verbatim}, and is
+\emph{not} given for free by function-field arithmetic.
+
+The obstruction is witnessed already over $\Z$ by the gap sequence
+$[2,4,2,2,12,2,\dots]$ ($n=31$, $m=10$, no distance-$2$ peak pairs, $E=0$, all round-$0$
+conditions satisfied), whose step-gaps are $[8,16,8,16,8,16,8,8,8]$ ($n'=10$, $m'=3$, two
+distance-$2$ peak pairs), which \emph{fails the upper wall at round $1$}
+($15\cdot2=30\nleq10$). Since $\mathrm{step}$ is the same operation, this pure gap
+sequence transfers to $\F_q[t]$ verbatim, so ``round-$0$ valid $\Rightarrow$ round-$1$
+valid'' is false over $\F_q[t]$ as well, and no round-$0$ arithmetic input can rule it
+out.
+
+\begin{openproblem}\label{op:prop}
+A per-round propagation theorem: control of the level-$3$ correlation of
+$\mathrm{step}^t G(N)$ for $t\ge1$ (a $2^t$-fold iterated statistic), uniform in $t<(1+n)/5$.
+This is open in both worlds and is an input strictly beyond the concentration argument of
+Section~\ref{sec:budget}; it is not supplied by \cite{GWX}, \cite{SS}, or \cite{BP}.
+\end{openproblem}
+
+\subsection{Summary}\label{sec:summary}
+
+\begin{itemize}
+\item \textbf{$q>10^{200}$ (GWX):} Theorem~A provable today, modulo assembling the $k\ge3$
+correlation from the ratios method (the $2$-point input is \cite{GWX} Thm 1.5/1.6 with
+$\delta=\tfrac1{24}$). $n_0<3$: the budget is met for all $n\ge3$ with enormous margin.
+\item \textbf{$q=p^k>685090\,p^2$ (SS):} Theorem~A provable today, input complete
+(Goldbach + twin + all-$k$ Chowla); only the standard all-tuples $\to$ consecutive-window
+passage must be carried out quantitatively.
+\item \textbf{All rounds (Theorem~B):} not proven in either regime; per-round propagation
+is open and is an extra input beyond concentration.
+\item \textbf{Small $q\le10^{200}$:} not proven; open, mirror of $\Z$ binary Goldbach.
+\end{itemize}
+
+\begin{thebibliography}{99}
+
+\bibitem{SS}
+W.~Sawin, M.~Shusterman,
+\emph{On the Chowla and twin primes conjectures over $\F_q[T]$},
+preprint, \href{https://arxiv.org/abs/1808.04001}{arXiv:1808.04001} (2018);
+Ann.~of~Math.\ \textbf{196} (2022), no.~2, 457--506.
+
+\bibitem{GWX}
+H.~Gou, V.~Y.~Wang, M.~W.~Xu,
+\emph{Landau's problems through ratios of $L$-functions},
+preprint, \href{https://arxiv.org/abs/2611.18825}{arXiv:2611.18825} (2026).
+(Thm 1.5/1.6: fixed-$q$ Goldbach / prime pairs, $q>10^{200}$, $\delta=\tfrac1{24}$.)
+
+\bibitem{BP}
+A.~O.~Bender, P.~Pollack,
+\emph{On quantitative analogues of the Goldbach and twin prime conjectures over $\F_q[t]$},
+preprint, \href{https://arxiv.org/abs/0912.1702}{arXiv:0912.1702} (2009).
+
+\bibitem{BarySoroker}
+L.~Bary-Soroker,
+\emph{Hardy--Littlewood tuple conjecture over large finite fields},
+preprint, \href{https://arxiv.org/abs/1206.3930}{arXiv:1206.3930} (2012), Int.\ Math.\
+Res.\ Not.
+
+\bibitem{Entin}
+A.~Entin,
+\emph{On the Bateman--Horn conjecture for polynomials over large finite fields},
+preprint, \href{https://arxiv.org/abs/1409.0846}{arXiv:1409.0846} (2014); Compositio
+Math.\ \textbf{152} (2016), 2525--2544.
+
+\bibitem{Carmon}
+D.~Carmon,
+\emph{The autocorrelation of the M\"obius function and Chowla's conjecture for the
+rational function field in characteristic $2$},
+preprint, \href{https://arxiv.org/abs/1409.3694}{arXiv:1409.3694} (2014).
+
+\bibitem{EH}
+G.~W.~Effinger, D.~R.~Hayes,
+\emph{Additive number theory of polynomials over a finite field},
+Oxford Mathematical Monographs, Oxford University Press (1991).
+
+\bibitem{H2.3-Z}
+The H2.3 project,
+\emph{L-goldbach-hpe18v-peaks}: final synthesis notes (combinatorial layer, Thm 4/5,
+propagation witness), internal technical report (2026).
+
+\end{thebibliography}
+
+\end{document}

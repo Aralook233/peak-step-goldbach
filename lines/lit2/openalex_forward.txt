@@ -1,0 +1,79 @@
+
+ MM https://openalex.org/W4364354840 Siegel Zeros, Twin Primes, Goldbach’s Conjecture, and Primes in Short Intervals 38
+  2026 The exceptional set of the Goldbach problem https://doi.org/10.1007/s10476-026-00191-z
+  2026 Fourth moments of prime exponential sums and exceptional sets for sums and differences of primes https://doi.org/10.48550/arxiv.2610.26756
+  2026 Numerical computations concerning Landau–Siegel zeros https://doi.org/10.1090/mcom/4268
+  2026 Twin Primes: The Prime Clock Correlated With Itself — What the Zeros Decide About Pairs of Primes, and Why One Gap Is Harder Than All of Them https://doi.org/10.5281/zenodo.24888745
+  2026 Primes in arithmetic progressions and Siegel zeroes https://doi.org/10.48550/arxiv.2609.35950
+  2026 Primes in arithmetic progressions under the presence of Landau–Siegel zeroes https://doi.org/10.1112/jlms.70741
+  2026 Dynamical Neglectons: A Taxonomy of Invisible Obstructions Across Mathematics https://doi.org/10.5281/zenodo.19140973
+  2026 A Conditional Route to Binary Goldbach with an Explicit Correlation Gap (PIHR-Goldbach-XXV) https://doi.org/10.5281/zenodo.23155083
+  2026 HB6 Coefficient-Preserving Decomposition, Reciprocal Packet Closure, and the Final Error-Ledger Interface in Binary Goldbach (PIHR-Goldbach-XXVIII) Progress Beyond PIHR–GOLDBACH XXVII and the Current Strongest Proof Candidate https://doi.org/10.5281/zenodo.23215268
+  2026 ERR MM 'gbk' codec can't encode character '\xf6' in position 41: illegal multibyte sequence
+
+ Maynard https://openalex.org/W2106210395 Small gaps between primes 902
+  2026 The exceptional set of the Goldbach problem https://doi.org/10.1007/s10476-026-00191-z
+  2026 Theorem $(1+1.9)$ on the Goldbach Conjecture https://doi.org/10.48550/arxiv.2606.05224
+  2026 Generative modeling for mathematical discovery https://doi.org/10.4310/atmp.260412165352
+  2026 Bounded gaps between primes https://doi.org/10.48550/arxiv.2608.31126
+  2026 Fourth moments of prime exponential sums and exceptional sets for sums and differences of primes https://doi.org/10.48550/arxiv.2610.26756
+  2026 Asymmetric infinite sumsets in large sets of integers https://doi.org/10.1017/fms.2025.10157
+  2026 K Phase Transition Constraint C: Critical State Diagnosis of Prime Percolation — Goldbach's Conjecture and Twin Prime Conjecture https://doi.org/10.5281/zenodo.21785647
+  2026 Major Conjectures and Cosmological Tests G; The Cosmological Falsifiability of the Twin Prime Conjecture https://doi.org/10.5281/zenodo.18476446
+  2026 The conjectures behind the wavesGoldbach's crossing diagonals, prime pairs, the smaller factor and the cells of k on themodulo-30 wheel https://doi.org/10.5281/zenodo.23643685
+  2026 Conductor Incompressibility for Frey Curves Associated to Prime Gaps: Rigidity Obstructions to the Wiles Paradigm in Additive Prime Number Theory https://doi.org/10.5281/zenodo.18682374
+  2026 Almost primes and primes that are sums of two squares plus 1 https://doi.org/10.4064/aa250227-19-11
+  2026 Short proofs in combinatorics and number theory https://doi.org/10.48550/arxiv.2603.29961
+  2026 Constraint Bundle Arithmetic A; Axioms of the Bundle and Formalization of Operational Closure—Foundations of an Operadic Homotopy Framework https://doi.org/10.5281/zenodo.22122864
+  2026 Constraint Bundle Arithmetic B: Construction of Prime-Free A∞-Algebra and Homological Formulation of Goldbach's Conjecture https://doi.org/10.5281/zenodo.22136044
+  2026 Constraint Bundle Arithmetic C; Constraint Network Operad Spectral Sequences and Information Loss Control in Additive Number Theory https://doi.org/10.5281/zenodo.22137862
+  2026 The anatomy of the record prime gaps on the eight-level wheel: recurrence, merging, classes, families, and the wave that completes a gap https://doi.org/10.5281/zenodo.24677664
+  2025 Quantitative correlations and some problems on prime factors of consecutive integers https://doi.org/10.48550/arxiv.2512.01739
+  2025 Problems on infinite sumset configurations in the integers and beyond https://doi.org/10.1090/bull/1868
+  2025 Smooth numbers in arithmetic progressions to large moduli https://doi.org/10.1112/s0010437x2500747x
+  2025 On primes in arithmetic progressions and bounded gaps between many primes https://doi.org/10.1016/j.aim.2025.110190
+  2026 Constraint Bundle Arithmetic D: Functorial Channel between Operadic Homotopy Algebra and Analytic Number Theory https://doi.org/10.5281/zenodo.22151229
+  2026 On the number of prime factors of consecutive integers https://doi.org/10.1112/jlms.70761
+  2026 Linear constellations in primes with arithmetic restrictions https://doi.org/10.1112/mtk.70142
+  2026 Weil Restriction Rigidity and Prime Gaps via Genus 2 Hyperelliptic Jacobians https://doi.org/10.5281/zenodo.18683193
+  2026 Spiral Theory: From a Single Axiom to the Generation of All Things 螺旋理论:从一条公理到万物生成 https://doi.org/10.5281/zenodo.21858623
+  2026 Constraint Bundle Arithmetic F; Phase Transition of Constraint Networks in Prime Dynamics https://doi.org/10.5281/zenodo.22153989
+  2026 Testing Cramér's conjecture on the eight-level wheel modulo 30: the fifty-four maximal prime gaps below 2.7×10^12, three tests, and what the wheel adds https://doi.org/10.5281/zenodo.24677635
+  2026 Small gaps between Goldbach primes https://doi.org/10.4064/aa251203-27-9
+  2026 The 2-2 Coincidence: Conductor Rigidity for Primes in Arithmetic Progressions and the Bombieri-Vinogradov Barrier https://doi.org/10.5281/zenodo.18684150
+  2026 ρ-Conservation: The Ineliminability Law of the Remainder across the Layer Hierarchy https://doi.org/10.5281/zenodo.18929819
+  2026 The Poisson Tail Conjecture for primes in short intervals https://doi.org/10.48550/arxiv.2605.23014
+  2026 基于对偶自相似双支螺线分形筛体系的哥德巴赫猜想推演(第十一步) https://doi.org/10.5281/zenodo.21773855
+  2026 K Phase Transition Constraint I: Explicit Construction of Cross-Domain Functors and Scaling-Law Audit of Critical Constants https://doi.org/10.5281/zenodo.21846474
+  2026 Constraint Bundle Arithmetic G; A Complete Framework from Axioms to Spectral Sequences https://doi.org/10.5281/zenodo.22158115
+  2026 Clusters of primes revisited https://doi.org/10.48550/arxiv.2610.41113
+  2026 A direct construction of the zeros of the Riemann zeta function from the eight-level base table of the modulo-30 wheel, with certified zeros at heights with no published list https://doi.org/10.5281/zenodo.24963957
+  2026 The Geometry of Prime Conjectures - Unified Resolution via Torsion Singularity Theory https://doi.org/10.5281/zenodo.18221344
+  2026 Grammatical Structure of Prime Gaps as Cross-Domain Validation of Sub-Limit Dynamics https://doi.org/10.5281/zenodo.19000242
+  2026 Crystal Theory: A Discrete Geometric Foundation for Prime Distribution — II: Master Spectrum and Cross-Base Unification https://doi.org/10.5281/zenodo.20000352
+  2026 Constraint Bundle Arithmetic H; Information Potential Scaling Law — A Conjectural Framework Connecting Number-Theoretic Constraint Networks and Octonion Geometry https://doi.org/10.5281/zenodo.22167508
+  2026 The parity barrier on the eight-level wheel: why the waves alone cannot prove the conjectures of Goldbach and of the twin primes, and what must be added https://doi.org/10.5281/zenodo.24677872
+  2026 Bounded Gaps Between Primes: An Upper Bound of 176 https://doi.org/10.48550/arxiv.2612.03693
+  2026 Uncertainty Relations in Twin-Prime Frameworks: Exact Robertson-Heisenberg Isolation for the Discrete Dirac Operator and Four Structural Trade-Offs https://doi.org/10.5281/zenodo.24768959
+  2026 Twin Primes: The Prime Clock Correlated With Itself — What the Zeros Decide About Pairs of Primes, and Why One Gap Is Harder Than All of Them https://doi.org/10.5281/zenodo.24888745
+  2026 ERR Maynard 'gbk' codec can't encode character '\u0151' in position 7: illegal multibyte sequence
+
+ Helfgott https://openalex.org/W1597473410 The ternary Goldbach conjecture is true 326
+  2026 Spiraling Generation of Primes: Inner Product Deformation Spectral Theory https://doi.org/10.5281/zenodo.21847087
+  2024 Mathematics and the formal turn https://doi.org/10.1090/bull/1832
+  2026 Spectral Paradigm of Analytic Number Theory https://doi.org/10.5281/zenodo.21324222
+  2026 Goldbach's Comet and Its Spectrum: What the Zeros of Zeta Decide About Sums of Two Primes, and Where They Stop https://doi.org/10.5281/zenodo.24887444
+  2026 The Boundary We Still Cannot Cross: A P = NP Route Through Twelve Grand Problems, Two Resolutions, and the Architecture of Wisdom That Travels https://doi.org/10.5281/zenodo.21133543
+  2026 The Goldbach Conjecture: Unconditional Proof of the Form by Theorem, the Value by the Act https://doi.org/10.2139/ssrn.7661139
+  2026 The parity barrier on the eight-level wheel: why the waves alone cannot prove the conjectures of Goldbach and of the twin primes, and what must be added https://doi.org/10.5281/zenodo.24677872
+  2026 Spectral Isotropy and the Exact Temperature of the Prime Gas https://doi.org/10.5281/zenodo.19156531
+  2026 III Global, Windowed, and Layered Survivor Envelopes Primorial Survivor Spaces, Complete-Sieve Prime Interior, and Residual-Prime Attrition https://doi.org/10.5281/zenodo.20584501
+  2026 ERR Helfgott 'gbk' codec can't encode character '\xf6' in position 41: illegal multibyte sequence
+
+ Akeno_small https://openalex.org/W4416934742 Small gaps between Goldbach primes 6
+  2026 Goldbach Intersection Geometry and Prime-Pair Correlations: Exact Identities, Crossed Bridges, Modular Selection, Singular Series, and Computational Evidence https://doi.org/10.5281/zenodo.23463890
+  2026 Note (version 7): A Shift Conjecture for the Second Goldbach Layer — Formal Statement, Modular Structure, Hardest Classes, Model Tests, and the Link to Small Prime Gaps https://doi.org/10.5281/zenodo.25012471
+  2026 On the level of distribution of Goldbach primes and its applications https://doi.org/10.48550/arxiv.2606.29559
+  2026 Goldbach Representations with a Summand in a Bounded Prime Cluster https://doi.org/10.5281/zenodo.23101289
+  2026 Sexy-Prime Bridges Across Goldbach Transitions: Exact Convolutions, Modular Extinction, Local Sieve Dynamics, and Conditional Covering Criteria https://doi.org/10.5281/zenodo.23463822
+  2026 The constant in Theorem 1.3 of Akeno's "Small gaps between Goldbach primes" can be taken to be 196 https://doi.org/10.5281/zenodo.24513549

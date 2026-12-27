@@ -1,0 +1,119 @@
+== Q1: extremes over ALL palindromic even-gap templates (alphabet (2, 4, 6, 8, 10)) ==
+ n | Smin  | Smax  | mmin | mmax | maxUpMarg | maxLoMarg | tpls
+  4 |   -1 |    0 |   0 |   1 |     -2.40 |      3.20 | 25
+  5 |    0 |    0 |   0 |   0 |     -8.00 |      4.00 | 25
+  6 |   -3 |    1 |   0 |   2 |     -1.60 |      4.80 | 125
+  7 |   -2 |    2 |   0 |   2 |     -3.20 |      5.60 | 125
+  8 |   -5 |    3 |   0 |   3 |     -0.80 |      6.40 | 625
+  9 |   -4 |    4 |   0 |   2 |     -6.40 |      7.20 | 625
+ 10 |   -7 |    5 |   0 |   4 |      0.00 |      8.00 | 3125
+ 11 |   -6 |    6 |   0 |   4 |     -1.60 |      8.80 | 3125
+ 12 |   -9 |    6 |   0 |   5 |      0.80 |      9.60 | 15625
+ 13 |   -8 |    6 |   0 |   4 |     -4.80 |     10.40 | 15625
+ 14 |  -11 |    6 |   0 |   6 |      1.60 |     11.20 | 78125
+ 15 |  -10 |    6 |   0 |   6 |      0.00 |     12.00 | 78125
+ 16 |  -13 |    7 |   0 |   7 |      2.40 |     12.80 | 390625
+
+== constraint check on extreme templates (C1-C6, identities, TV) ==
+  n=4 up template: all constraints OK (n=4 m=1 S=-1 W=1 TV=4)
+  n=4 lo template: all constraints OK (n=4 m=0 S=0 W=4 TV=0)
+  n=5 up template: all constraints OK (n=5 m=0 S=0 W=5 TV=0)
+  n=5 lo template: all constraints OK (n=5 m=0 S=0 W=5 TV=0)
+  n=6 up template: all constraints OK (n=6 m=2 S=-3 W=1 TV=8)
+  n=6 lo template: all constraints OK (n=6 m=0 S=0 W=6 TV=0)
+  n=7 up template: all constraints OK (n=7 m=2 S=-2 W=1 TV=8)
+  n=7 lo template: all constraints OK (n=7 m=0 S=0 W=7 TV=0)
+  n=8 up template: all constraints OK (n=8 m=3 S=-5 W=1 TV=12)
+  n=8 lo template: all constraints OK (n=8 m=0 S=0 W=8 TV=0)
+  n=9 up template: all constraints OK (n=9 m=2 S=-2 W=3 TV=8)
+  n=9 lo template: all constraints OK (n=9 m=0 S=0 W=9 TV=0)
+  n=10 up template: all constraints OK (n=10 m=4 S=-7 W=1 TV=16)
+  n=10 lo template: all constraints OK (n=10 m=0 S=0 W=10 TV=0)
+  n=11 up template: all constraints OK (n=11 m=4 S=-6 W=1 TV=16)
+  n=11 lo template: all constraints OK (n=11 m=0 S=0 W=11 TV=0)
+  n=12 up template: all constraints OK (n=12 m=5 S=-9 W=1 TV=20)
+  n=12 lo template: all constraints OK (n=12 m=0 S=0 W=12 TV=0)
+  n=13 up template: all constraints OK (n=13 m=4 S=-6 W=3 TV=16)
+  n=13 lo template: all constraints OK (n=13 m=0 S=0 W=13 TV=0)
+  n=14 up template: all constraints OK (n=14 m=6 S=-11 W=1 TV=24)
+  n=14 lo template: all constraints OK (n=14 m=0 S=0 W=14 TV=0)
+  n=15 up template: all constraints OK (n=15 m=6 S=-10 W=1 TV=24)
+  n=15 lo template: all constraints OK (n=15 m=0 S=0 W=15 TV=0)
+  n=16 up template: all constraints OK (n=16 m=7 S=-13 W=1 TV=28)
+  n=16 lo template: all constraints OK (n=16 m=0 S=0 W=16 TV=0)
+
+== Q2a: strict alternation cap: palindromic (a,b,a,b,...,a), n = 2k+2 ==
+  verdicts over a,b in {2,4,...,200} (Q=47):
+  n= 6 (k=2): IMPOSSIBLE=7592 ADMISSIBLE=2260 PINNED=48   e.g. {'ADMISSIBLE': (2, 10), 'PINNED': (2, 4), 'IMPOSSIBLE': (2, 6)}
+  n= 8 (k=3): IMPOSSIBLE=8983 ADMISSIBLE=899 PINNED=18   e.g. {'ADMISSIBLE': (2, 28), 'PINNED': (2, 10), 'IMPOSSIBLE': (2, 4)}
+  n=10 (k=4): IMPOSSIBLE=9560 ADMISSIBLE=338 PINNED=2   e.g. {'ADMISSIBLE': (2, 28), 'PINNED': (4, 26), 'IMPOSSIBLE': (2, 4)}
+  n=12 (k=5): IMPOSSIBLE=9751 ADMISSIBLE=148 PINNED=1   e.g. {'ADMISSIBLE': (10, 200), 'PINNED': (66, 84), 'IMPOSSIBLE': (2, 4)}
+  n=14 (k=6): IMPOSSIBLE=9848 ADMISSIBLE=52 PINNED=0   e.g. {'ADMISSIBLE': (10, 200), 'IMPOSSIBLE': (2, 4)}
+  n=16 (k=7): IMPOSSIBLE=9869 ADMISSIBLE=31 PINNED=0   e.g. {'ADMISSIBLE': (20, 190), 'IMPOSSIBLE': (2, 4)}
+
+== alternation survivors: explicit embedding search (sieve to 2e7) ==
+  n=10 (2,28): verdict=ADMISSIBLE  n=10 m=4 ratio=0.4000 up_margin=0.00  hits=[]
+  n=12 (42,18): verdict=ADMISSIBLE  n=12 m=4 ratio=0.3333 up_margin=-3.20  hits=[(69899, 140140)]
+  n=12 (66,84): verdict=PINNED  n=12 m=5 ratio=0.4167 up_margin=0.80  hits=[(7, 830)]
+      pins: [{'q': 7, 'i': 0, 'r': 7}]
+  n=12 (6,24): verdict=IMPOSSIBLE  n=12 m=5 ratio=0.4167 up_margin=0.80  hits=[]
+      cert: witness q=7
+  n=8 (2,4): verdict=IMPOSSIBLE  n=8 m=3 ratio=0.3750 up_margin=-0.80  hits=[]
+      cert: witness q=5
+  n=14 (10,200): verdict=ADMISSIBLE  n=14 m=6 ratio=0.4286 up_margin=1.60  hits=[]
+  n=14 (42,18): verdict=IMPOSSIBLE  n=14 m=5 ratio=0.3571 up_margin=-2.40  hits=[]
+      cert: witness q=7
+  n=14 (6,24): verdict=IMPOSSIBLE  n=14 m=6 ratio=0.4286 up_margin=1.60  hits=[]
+      cert: witness q=7
+  n=16 (20,190): verdict=ADMISSIBLE  n=16 m=7 ratio=0.4375 up_margin=2.40  hits=[]
+
+== deep search: n=10 (2,28) up to r=1e9 ==
+  hits=[]
+
+== Q2b: lower-wall families (Lambda / V / flat), n = 2s+1 or 2s+2 ==
+  Lambda s=2 gaps=[4, 6]: n=5 m=0 ratio=0.0000 lo_margin=4.00 verdict=PINNED pins=[{'q': 3, 'i': 0, 'r': 3}]
+  Lambda6 s=2 gaps=[6, 12]: n=5 m=0 ratio=0.0000 lo_margin=4.00 verdict=ADMISSIBLE
+  V s=2 gaps=[6, 4]: n=5 m=0 ratio=0.0000 lo_margin=4.00 verdict=IMPOSSIBLE
+  V6 s=2 gaps=[12, 6]: n=5 m=0 ratio=0.0000 lo_margin=4.00 verdict=PINNED pins=[{'q': 5, 'i': 0, 'r': 5}]
+  Lambda s=3 gaps=[4, 6, 8]: n=7 m=0 ratio=0.0000 lo_margin=5.60 verdict=IMPOSSIBLE
+  Lambda6 s=3 gaps=[6, 12, 18]: n=7 m=0 ratio=0.0000 lo_margin=5.60 verdict=IMPOSSIBLE
+  V s=3 gaps=[8, 6, 4]: n=7 m=0 ratio=0.0000 lo_margin=5.60 verdict=IMPOSSIBLE
+  V6 s=3 gaps=[18, 12, 6]: n=7 m=0 ratio=0.0000 lo_margin=5.60 verdict=IMPOSSIBLE
+  Lambda s=4 gaps=[4, 6, 8, 10]: n=9 m=0 ratio=0.0000 lo_margin=7.20 verdict=IMPOSSIBLE
+  Lambda6 s=4 gaps=[6, 12, 18, 24]: n=9 m=0 ratio=0.0000 lo_margin=7.20 verdict=IMPOSSIBLE
+  V s=4 gaps=[10, 8, 6, 4]: n=9 m=0 ratio=0.0000 lo_margin=7.20 verdict=IMPOSSIBLE
+  V6 s=4 gaps=[24, 18, 12, 6]: n=9 m=0 ratio=0.0000 lo_margin=7.20 verdict=IMPOSSIBLE
+  Lambda s=5 gaps=[4, 6, 8, 10, 12]: n=11 m=0 ratio=0.0000 lo_margin=8.80 verdict=IMPOSSIBLE
+  Lambda6 s=5 gaps=[6, 12, 18, 24, 30]: n=11 m=0 ratio=0.0000 lo_margin=8.80 verdict=IMPOSSIBLE
+  V s=5 gaps=[12, 10, 8, 6, 4]: n=11 m=0 ratio=0.0000 lo_margin=8.80 verdict=IMPOSSIBLE
+  V6 s=5 gaps=[30, 24, 18, 12, 6]: n=11 m=0 ratio=0.0000 lo_margin=8.80 verdict=IMPOSSIBLE
+  flat h=2 n=5: m=0 ratio=0.0000 lo_margin=4.00 verdict=IMPOSSIBLE hits=[]
+  flat h=2 n=9: m=0 ratio=0.0000 lo_margin=7.20 verdict=IMPOSSIBLE hits=[]
+  flat h=2 n=17: m=0 ratio=0.0000 lo_margin=13.60 verdict=IMPOSSIBLE hits=[]
+  flat h=6 n=5: m=0 ratio=0.0000 lo_margin=4.00 verdict=PINNED hits=[(5, 34)]
+  flat h=6 n=9: m=0 ratio=0.0000 lo_margin=7.20 verdict=IMPOSSIBLE hits=[]
+  flat h=6 n=17: m=0 ratio=0.0000 lo_margin=13.60 verdict=IMPOSSIBLE hits=[]
+  flat h=30 n=5: m=0 ratio=0.0000 lo_margin=4.00 verdict=ADMISSIBLE hits=[(7016011, 14032142), (10349341, 20698802), (14320231, 28640582)]
+  flat h=30 n=9: m=0 ratio=0.0000 lo_margin=7.20 verdict=IMPOSSIBLE hits=[]
+  flat h=30 n=17: m=0 ratio=0.0000 lo_margin=13.60 verdict=IMPOSSIBLE hits=[]
+  flat h=210 n=5: m=0 ratio=0.0000 lo_margin=4.00 verdict=ADMISSIBLE hits=[(300301, 601442), (9789781, 19580402), (97021, 194882)]
+  flat h=210 n=9: m=0 ratio=0.0000 lo_margin=7.20 verdict=ADMISSIBLE hits=[(2358841, 4719362), (564973, 1131626), (199, 2078)]
+  flat h=210 n=17: m=0 ratio=0.0000 lo_margin=13.60 verdict=IMPOSSIBLE hits=[]
+  flat h=2310 n=5: m=0 ratio=0.0000 lo_margin=4.00 verdict=ADMISSIBLE hits=[(1831831, 3672902), (7027021, 14063282), (12642631, 25294502)]
+  flat h=2310 n=9: m=0 ratio=0.0000 lo_margin=7.20 verdict=ADMISSIBLE hits=[(19799971, 39618422), (80761, 180002), (15444061, 30906602)]
+  flat h=2310 n=17: m=0 ratio=0.0000 lo_margin=13.60 verdict=IMPOSSIBLE hits=[]
+
+== Q2c: falsification frontier: extreme wall margins among LOCALLY ADMISSIBLE ==
+       palindromes (alphabet (2, 4, 6, 8, 10), Q=47); threshold m/n >= 0.30 for local test
+ n | mmax | mmaxAdm | maxUpMargAdm | maxLoMargAdm | bestUpTpl | bestLoTpl
+  6 |    2 |      2 |       -1.60 |        4.80 | (2, 4, 2, 4, 2) | (6, 4, 2, 4, 6)
+  7 |    2 |      0 |      -11.20 |        5.60 | (2, 6, 6, 6, 6, 2) | (2, 6, 6, 6, 6, 2)
+  8 |    3 |      3 |       -0.80 |        6.40 | (2, 10, 2, 4, 2, 10, 2) | (2, 6, 6, 4, 6, 6, 2)
+  9 |    2 |     -1 | -1000000000.00 | -1000000000.00 | None | None
+ 10 |    4 |      4 |        0.00 |        8.00 | (2, 4, 2, 10, 2, 10, 2, 4, 2) | (4, 6, 6, 6, 2, 6, 6, 6, 4)
+ 11 |    4 |     -1 | -1000000000.00 | -1000000000.00 | None | None
+ 12 |    5 |      5 |        0.80 |        9.60 | (2, 10, 2, 10, 2, 4, 2, 10, 2, 10, 2) | (6, 4, 6, 6, 6, 2, 6, 6, 6, 4, 6)
+ 13 |    4 |     -1 | -1000000000.00 | -1000000000.00 | None | None
+ 14 |    6 |      6 |        1.60 |       11.20 | (2, 6, 4, 6, 2, 10, 2, 10, 2, 6, 4, 6, 2) | (6, 6, 6, 2, 6, 6, 4, 6, 6, 2, 6, 6, 6)
+ 15 |    6 |     -1 | -1000000000.00 | -1000000000.00 | None | None
+ 16 |    7 |      7 |        2.40 |       12.80 | (6, 10, 2, 10, 2, 10, 2, 4, 2, 10, 2, 10, 2, 10, 6) | (4, 6, 6, 6, 2, 6, 6, 4, 6, 6, 2, 6, 6, 6, 4)

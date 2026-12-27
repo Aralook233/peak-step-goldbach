@@ -1,0 +1,33 @@
+N = 1048576  n = 8478  m = 2791  m/n = 0.3292
+targets: 2n/5 = 3391.2, n/5 = 1695.6
+
+== Part 1: provable moment identities ==
+  P1 True
+  P2 True
+  P3 True
+  P4 True
+  P5 True
+ M_{2,0} = sum d_i^2 = 2.268e+08
+ provable bound (P6): 9.168e+08
+ model scale n*(2*gbar)^2 ~ 5.188e+08
+ -> quadratic moment inputs are missing by factor ~ 4
+
+== Part 2: integer polynomial majorants, degree d, on observed range ==
+observed |d| <= 930  grid size 931
+  d | U-bound | U-margin | L-bound | L-margin | emp-epsU | emp-epsL
+  1 |   8572.5 | -5181.25 |      0.0 | -1695.60 | 0.998 | 1.000
+  2 |   8219.4 | -4828.18 |      0.0 | -1695.60 | 0.999 | 1.000
+  3 |   8337.7 | -4946.48 |      0.0 | -1695.60 | 0.997 | 1.000
+  4 |   7392.6 | -4001.43 |      0.0 | -1695.60 | 12.016 | 1.000
+  6 | LP failed
+  8 | LP failed
+  12 | LP failed
+  16 | LP failed
+
+== Part 3: two-scale split (tail provable by span budget) ==
+  T | #(|d|>T) (<=TV/T) | bulk defect needed for U: (2n/5 - m - tail) / n
+     64 |     5076 (<= 16384.0) | -0.5279
+    128 |     2784 (<= 8192.0) | -0.2576
+    256 |      916 (<= 4096.0) | -0.0372
+    512 |      120 (<= 2048.0) | 0.0566
+   1024 |        0 (<= 1024.0) | 0.0708

@@ -1,0 +1,12 @@
+import VDeath
+
+#print axioms KnapsackVDeath.centralTieValley_cover_mod3
+#print axioms KnapsackVDeath.centralTieValley_cover
+#print axioms KnapsackVDeath.centralTieValley_notLocallyAdmissible
+#print axioms KnapsackVDeath.doubleTieValley_cover
+#print axioms KnapsackVDeath.doubleTieValley_notLocallyAdmissible
+#print axioms KnapsackVDeath.flatThree_cover_3
+#print axioms KnapsackVDeath.tieValley_vdeath
+#print axioms KnapsackVDeath.tieValley_vdeath_ofLocallyAdmissible
+#print axioms KnapsackVDeath.VDeath_of_certs
+#print axioms KnapsackVDeath.VDeath_of_locallyAdmissible

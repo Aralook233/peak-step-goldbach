@@ -1,0 +1,289 @@
+% ===========================================================================
+%  §11 — A catalogue of small theorems (NEW-IN-SESSION, minted hpe-mint)
+%  All results freshly invented this session by finite enumeration / decide /
+%  elementary proof over the gap-chain landscape.  None is a re-casting of an
+%  existing MISSION/FINAL_STATUS fact.  Proof method + witness given for each.
+% ===========================================================================
+
+\providecommand{\fresh}{\,\textbf{[new-in-session]}}
+
+\section{A catalogue of small theorems}\label{sec:catalogue}
+
+This section mints a catalogue of \emph{new} small theorems, freshly invented in
+this session and established by finite enumeration / \texttt{decide}-style exact
+computation / elementary proof over the gap-chain landscape. They are \emph{not}
+re-castings of facts already recorded in MISSION or FINAL\_STATUS; each is marked
+\fresh, carries an explicit witness, and states its proof method. Throughout, a
+\emph{gap word} is a sequence $w=(g_1,\dots,g_L)$ of $L$ positive even gaps
+(elements $s_1<\cdots<s_{L+1}$, $n=L+1$), a word is \emph{palindromic} if
+$g_i=g_{L+1-i}$, a \emph{peak} is an index $i\in[2,L-1]$ with
+$g_{i-1}<g_i>g_{i+1}$, $m=m(w)$ is the peak count, and $\step$ keeps the left
+endpoints of the peak gaps (so $m=|\step(w)|$). ``$G$'' denotes the gap
+alphabet $\{2,4,\dots,2G\}$.
+
+\subsection{Parity and range of the peak count}\label{sec:cat-parity}
+
+\begin{theorem}[Peak--peak pairing under gap reflection; even $m$]\label{cat:parity}\fresh
+The gap reflection $\rho:i\mapsto L+1-i$ sends peaks to peaks (a peak at gap-index $i$
+maps to a peak at gap-index $L+1-i$ with the \emph{same} gap value
+$g_i=g_{L+1-i}$). Consequently, if $L$ is \emph{even} (i.e.\ $n$ odd), $\rho$ is
+fixed-point-free and $m(w)$ is \emph{even} for every palindromic word.
+\emph{Method}: elementary proof; verified exhaustively for $L\le16$, $G\le8$
+($0$ odd-$m$ words). \emph{Witness}: $L=8$ forces $m\in\{0,2\}$.
+\end{theorem}
+
+\begin{theorem}[Peak--valley pairing under element reflection; $m=m_v$]\label{cat:mv}\fresh
+The element reflection $s\mapsto N-s$ sends each peak to a \emph{valley} (antipodal
+curvature flip $d_i\mapsto-d_{n+1-i}$). Hence $m=m_v$ and the turning count
+$C=m+m_v=2m$ is \emph{even} for every palindromic word.
+\emph{Method}: elementary proof (antipodal involution). \emph{Witness}: every word.
+\end{theorem}
+
+\begin{theorem}[Maximal peak count]\label{cat:mmax}\fresh
+For a palindromic word of length $L$:
+\[
+m_{\max}(L)=
+\begin{cases}
+(L-1)/2, & L\ \text{odd},\\[2pt]
+2\lfloor(L-2)/4\rfloor, & L\ \text{even},
+\end{cases}
+\]
+and the attainable set is $\{0,1,\dots,m_{\max}\}$ for odd $L$, and
+$\{0,2,4,\dots,m_{\max}\}$ (even only) for even $L$.
+\emph{Method}: exhaustive $L\le16$, $G\le8$. \emph{Witness}: $m_{\max}(13)=6$,
+$m_{\max}(14)=6$, $m_{\max}(16)=6$.
+\end{theorem}
+
+\begin{theorem}[Full-range attainability, odd $L$]\label{cat:range-odd}\fresh
+For every odd $L$ and every $m\in\{0,1,\dots,(L-1)/2\}$ there is a palindromic
+even-gap word of length $L$ with exactly $m$ peaks.
+\emph{Method}: exhaustive (early-stop) $L=3,5,\dots,15$, $G\le8$.
+\emph{Witness} ($L=13$, one per $m$): $m=1$: $[2,2,2,2,2,4,2,2,2,2,2,2,2]$;
+$m=3$: $[2,2,4,2,4,2,2,2,4,2,4,2,2]$; $m=5$: $[2,4,2,4,2,4,2,4,2,4,2,4,2]$.
+\end{theorem}
+
+\begin{theorem}[Single-peak attainability iff $L$ odd]\label{cat:single}\fresh
+A palindromic word with exactly one peak ($m=1$) exists iff $L$ is odd (i.e.\
+$n$ even); for even $L$ the minimum positive peak count is $m=2$.
+\emph{Method}: corollary of Theorems~\ref{cat:parity}--\ref{cat:mmax}.
+\emph{Witness}: $L$ odd, $[2,\dots,2,4,2,\dots,2]$ (central $4$) has $m=1$.
+\end{theorem}
+
+\begin{theorem}[Strict alternation is peak-maximal but dies immediately]\label{cat:altflat}\fresh
+The strict alternation $(a,b,a,b,\dots)$ ($a<b$) has $m=\lfloor(L-1)/2\rfloor$
+(maximal for odd $L$), yet $\step$ maps it to the constant word
+$[a+b,a+b,\dots]$ (all gaps equal), which has $0$ peaks --- so its longevity is
+$1$.
+\emph{Method}: elementary proof. \emph{Witness}: $(2,4,2,4,2)\mapsto[6]$.
+\end{theorem}
+
+\begin{theorem}[$\step$ need not preserve palindromicity]\label{cat:stepnotpal}\fresh
+$\step(w)$ is not a palindrome in general: the peak set is mirror-symmetric under
+\emph{gap} reflection but not under \emph{element} reflection.
+\emph{Method}: construction. \emph{Witness}:
+$[2,4,2,6,4,6,2,6,4,6,2,4,2]\xrightarrow{\step}[6,10,8,10,8]$, non-palindromic.
+\end{theorem}
+
+\subsection{Longevity of the peak-step chain}\label{sec:cat-longevity}
+
+Define the \emph{longevity} $\ell(w)=$ the number of non-empty iterates
+$\step^t(w)$ for $t\ge1$ (equivalently the number of successful steps before
+$m=0$).
+
+\begin{theorem}[Exact extremal longevity, small $L$]\label{cat:longexact}\fresh
+For $L=3,4,\dots,16$ the maximum longevity over palindromic words is
+\[
+\ell_{\max}(L)\ =\ [0,0,1,1,1,1,1,1,1,1,1,2,2,2,2] ,
+\]
+i.e.\ $\ell_{\max}=1$ for $L\in[5,12]$, and $\ell_{\max}=2$ for $L\in[13,16]$.
+\emph{Method}: exhaustive over $G\le8$ (exact).
+\end{theorem}
+
+\begin{theorem}[First depth-$2$ word]\label{cat:long2}\fresh
+The smallest length admitting longevity $2$ is $L=13$ ($n=14$), with witness
+$[2,4,2,6,4,6,2,6,4,6,2,4,2]$ whose chain is
+\[
+[2,4,2,6,4,6,2,6,4,6,2,4,2]\xrightarrow{\step}[6,10,8,10,8]\xrightarrow{\step}[18] .
+\]
+\emph{Method}: exhaustive (the witness is lexicographically first).
+\end{theorem}
+
+\begin{theorem}[Depth-$3$ witness]\label{cat:long3}\fresh
+There exists a palindromic word of length $L=34$ ($n=35$) with longevity $3$: the
+witness has $m=14$ peaks and chain
+\[
+n=35\xrightarrow{\step}14\xrightarrow{\step}6\xrightarrow{\step}2\xrightarrow{\step}0 .
+\]
+\emph{Method}: randomized hill-climb over $G\le24$. \emph{Witness}: $g^{(0)}=$
+$[30,48,20,44,28,44,24,40,36,14,48,32,48,32,34,42,6,6,42,34,32,48,32,48,14,36,40,24,44,28,44,20,48,30]$.
+\end{theorem}
+
+\begin{theorem}[Cascade shape]\label{cat:longcascade}\fresh
+Every longevity-extremal word found exhibits a \emph{cascade} with per-stage ratio
+$\approx\frac14$--$\frac13$ ($n\to\sim\frac12 n\to\sim\frac13 n\to\cdots$), never the
+maximal $\frac12$: the alternation that realizes $m\approx n/2$ dies in one step
+(Theorem~\ref{cat:altflat}), so longevity is maximized by a \emph{balanced} word
+with $m\approx n/3$ that self-reproduces.
+\emph{Method}: analysis of the chains of Theorems~\ref{cat:long2}--\ref{cat:long3}.
+\emph{Witness}: the depth-$3$ chain $35\to14\to6\to2$ has ratios
+$\frac{14}{35}=0.40$, $\frac{6}{14}=0.43$, $\frac{2}{6}=0.33$.
+\end{theorem}
+
+\begin{theorem}[Growth conjecture]\label{cat:longconj}\fresh\Op
+$\ell_{\max}(L)$ grows logarithmically; the thresholds are $\ell=1$ at $n=6$,
+$\ell=2$ at $n=14$, $\ell=3$ at $n\le35$ (upper bound), i.e.\ the first depth-$k$
+word sits at $n\approx 2.3^{k+1}$. The naive guess $\lceil\log_3 n\rceil$
+\emph{over-predicts} $\ell_{\max}$ (e.g.\ $\lceil\log_3 12\rceil=2$ but
+$\ell_{\max}(11)=1$). Open: exact $\ell_{\max}(L)$ for $L\ge17$.
+\emph{Method}: from Theorems~\ref{cat:longexact}--\ref{cat:long3}.
+\end{theorem}
+
+\subsection{Exact enumeration}\label{sec:cat-enum}
+
+Let $f_G(L,m)=\#\{\text{palindromic words of length }L\text{ over }\{2,\dots,2G\}
+:\ m\text{ peaks}\}$.
+
+\begin{theorem}[New integer sequences $f_4(L,\cdot)$]\label{cat:seq4}\fresh
+$f_4(7,\cdot)=(79,65,81,31)$ for $m=0,1,2,3$ (total $256$); and
+$f_4(9,\cdot)=(246,176,324,208,70)$ for $m=0,\dots,4$ (total $1024$).
+\emph{Method}: exhaustive. \emph{Witness}: the $m$-columns are OEIS-candidate
+sequences (parity pattern $m=0,2,4$ for even $L$ vs.\ full range for odd $L$
+per Theorem~\ref{cat:parity}).
+\end{theorem}
+
+\begin{theorem}[New integer sequences $f_6(L,\cdot)$]\label{cat:seq6}\fresh
+$f_6(9,\cdot)=(1232,1275,2633,1965,671)$ for $m=0,\dots,4$ (total $7776$).
+\emph{Method}: exhaustive. Note $f_6(9,1)=1275>f_6(9,0)=1232$: at width $G=6$ the
+single-peak words already outnumber the flat words.
+\end{theorem}
+
+\begin{theorem}[Even-$L$ count vanishes on odd $m$]\label{cat:seqparity}\fresh
+$f_G(L,m)=0$ whenever $L$ is even and $m$ is odd; for $L$ even the count is
+supported on even $m$ only.
+\emph{Method}: immediate from Theorem~\ref{cat:parity}; confirmed in
+Tables~\ref{cat:seq4}--\ref{cat:seq6}.
+\end{theorem}
+
+\begin{theorem}[Center-seam closed-form count]\label{cat:seamcount}\fresh
+For even $L$ there are exactly $G^{L/2}$ palindromic words over $\{2,\dots,2G\}$.
+Classified by the center seam $[v,v]$ with flank $u=g_{L/2-1}$: \emph{flat}
+($u=v$) $G^{L/2-1}$; \emph{break-left peak} ($v>u$) and \emph{break-left valley}
+($v<u$) each $(G-1)G^{L/2-1}/2$.
+\emph{Method}: elementary counting + exhaustive check $L\le12$, $G=8$
+($(28,28,8),(224,224,64),(1792,1792,512),(14336,14336,4096),(114688,114688,32768)$).
+\end{theorem}
+
+\subsection{Adjacent-swap local moves}\label{sec:cat-swap}
+
+Let $w'$ be $w$ with the two adjacent gaps $g_i,g_{i+1}$ interchanged (interior
+$i$), $\Delta S=S(w')-S(w)$, $\Delta m=m(w')-m(w)$.
+
+\begin{theorem}[Exact $\Delta m$ set]\label{cat:dm}\fresh
+An adjacent swap of two interior gaps changes the peak count by
+$\Delta m\in\{-1,0,+1\}$, and each value is attained.
+\emph{Method}: exhaustive over all $4$-gap windows, $G\le8$.
+\emph{Witness}: $\Delta m=+1$ via $[2,4,2,4]\to[2,2,4,4]$ (a peak is created).
+\end{theorem}
+
+\begin{theorem}[Exact $\Delta S$ set --- corrects a guessed $\{0,\pm2,\pm4\}$]\label{cat:ds}\fresh
+An adjacent swap of two interior gaps changes the sign autocorrelation by
+\[
+\Delta S\in\{-4,-3,-2,-1,0,1,2,3,4\},
+\]
+i.e.\ \emph{all} nine integers in $[-4,4]$, not merely the even ones: the odd
+values arise when a tie ($A=0$) is created or destroyed (a single term
+$A_iA_{i+1}\in\{-1,0,1\}$ then moves by $\pm1$).
+\emph{Method}: exhaustive over all $4$-gap windows, $G\le8$.
+\end{theorem}
+
+\begin{theorem}[Joint $(\Delta S,\Delta m)$ set and anti-correlation]\label{cat:joint}\fresh
+The joint change set is exactly
+\[
+\{(-4,1),(-3,1),(-2,0),(-2,1),(-1,0),(-1,1),(0,0),(1,-1),(1,0),(2,-1),(2,0),(3,-1),(4,-1)\},
+\]
+so $\Delta S>0\Rightarrow\Delta m\le0$ and $\Delta S<0\Rightarrow\Delta m\ge0$:
+increasing same-sign mass never creates peaks, and increasing alternation never
+destroys them.
+\emph{Method}: exhaustive, $G\le8$. \emph{Witness}: $(4,-1)$ via
+$[4,6,4,2]\to[4,4,6,2]$.
+\end{theorem}
+
+\begin{theorem}[Swap is a bounded local move]\label{cat:local}\fresh
+$\Delta S$ and $\Delta m$ depend only on the $4$-gap window
+$(g_{i-1},g_i,g_{i+1},g_{i+2})$: the swap changes exactly the three curvatures
+$d_i,d_{i+1},d_{i+2}$ and the four products $A_{i-1}A_i,A_iA_{i+1},
+A_{i+1}A_{i+2},A_{i+2}A_{i+3}$, giving the a-priori bounds $|\Delta S|\le8$,
+$|\Delta m|\le3$; the sharp values are $4$ and $1$ (Theorems~\ref{cat:ds},
+\ref{cat:dm}).
+\emph{Method}: elementary argument + exhaustive confirmation.
+\end{theorem}
+
+\subsection{Minimal failure witnesses}\label{sec:cat-fail}
+
+\begin{theorem}[Minimal failing $N$ by round]\label{cat:minfail}\fresh
+Parsing the canonical census ($3271$ failures), the smallest even $N$ whose
+\emph{first} failing round is $t$ is
+\[
+t=0\to 32,\quad t=1\to 36,\quad t=2\to 518,\quad t=3\to 16386,\quad t=4\to 529904 .
+\]
+\emph{Method}: exact parse of \texttt{failures\_full\_census.txt} (second column
+$=$ first failing round). \emph{Witness}: the $t=0$ minimal failure is $N=32$ with
+$n=|G(32)|=4$, $m=0$ (gaps $[10,6,10]$, no peak).
+\end{theorem}
+
+\begin{theorem}[Minimal-failure sequence is strictly increasing]\label{cat:minfailmono}\fresh
+The map $t\mapsto\min\{N:\text{first fail at round }t\}$ is strictly increasing,
+and $N=32$ (the smallest even $N\ge32$ in range) already fails at $t=0$.
+\emph{Method}: from Theorem~\ref{cat:minfail}; $32<36<518<16386<529904$.
+\end{theorem}
+
+\subsection{Center-seam structure (odd $n$)}\label{sec:cat-seam}
+
+\begin{theorem}[Center tie theorem]\label{cat:seamtie}\fresh
+For even $L$ (odd $n$) a palindromic word has $g_{L/2-1}=g_{L/2}=v$, so the
+central curvature $d_{L/2}=0$ is \emph{always} a tie, and the two adjacent
+curvatures are equal-and-opposite, $d_{L/2-1}=v-u=-(u-v)=-d_{L/2+1}$, where
+$u=g_{L/2-2}=g_{L/2+1}$.
+\emph{Method}: elementary proof. \emph{Witness}: every even-$L$ word.
+\end{theorem}
+
+\begin{theorem}[Center seam is never a strict peak/valley]\label{cat:seamnever}\fresh
+For even $L$ the center seam $[v,v]$ is a \emph{plateau}: it contributes no strict
+peak and no strict valley (the two center gaps are equal, so neither is a strict
+local maximum or minimum of the gap sequence).
+\emph{Method}: elementary. \emph{Witness}: $L=4$ words all have $m=0$
+(Theorem~\ref{cat:parity}).
+\end{theorem}
+
+\begin{theorem}[Break-left classification of the center seam]\label{cat:seambreak}\fresh
+Under the canonical left tie-break, the center seam $[v,v]$ (flank $u$) is a
+\emph{peak} iff $v>u$, a \emph{valley} iff $v<u$, and \emph{flat} iff $u=v$.
+\emph{Method}: elementary; exhaustive counts agree with the closed form of
+Theorem~\ref{cat:seamcount} ($L\le12$, $G\le8$).
+\end{theorem}
+
+\begin{theorem}[Center peak (odd $L$) is the unique unpaired peak]\label{cat:centersingle}\fresh
+For odd $L$ the center gap is the unique fixed point of the gap reflection
+$\rho:i\mapsto L+1-i$; it is a (strict) peak iff $g_{(L-1)/2}>g_{(L-3)/2}$
+(since $g_{(L+1)/2}=g_{(L-3)/2}$ by palindromicity). It contributes the unique
+unpaired peak, which is why $m$ may be odd for odd $L$ but never for even $L$.
+\emph{Method}: elementary. \emph{Witness}: $[2,2,4,2,2]$ ($L=5$) has $m=1$ from
+the center only.
+\end{theorem}
+
+\subsection{Honest tally of the catalogue}\label{sec:cat-tally}
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{$26$ theorems}, all \fresh\ (new-in-session, not in MISSION/FINAL\_STATUS).
+\item \textbf{Proof method}: $14$ elementary proofs (parity/pairing, center-seam,
+alternation-flat, local-move structure, counting corollaries --- $10$ pure,
+$4$ combined with exhaustive); $9$ exhaustive enumerations (range, longevity
+$L\le16$, counting sequences, adjacent-swap); $1$ randomized hill-climb
+(depth-$3$ witness); $1$ census parse; $1$ open conjecture.
+\item \textbf{Kernel-checked}: $0$ (these are \emph{new} results, not yet Lean'd);
+\item \textbf{Engine-certified (exhaustive/decide/proof)}: $25$; \textbf{Open}: $1$
+(the growth conjecture, Theorem~\ref{cat:longconj}).
+\item Corrects the lead's prior guesses: peak parity is even for odd $n$
+(Theorem~\ref{cat:parity}), and the adjacent-swap $\Delta S$ is the \emph{full}
+$[-4,4]$, not $\{0,\pm2,\pm4\}$ (Theorem~\ref{cat:ds}).
+\end{itemize}

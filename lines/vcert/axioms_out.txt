@@ -1,0 +1,5 @@
+'KnapsackVCert.tieFreeV_cover_mod3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnapsackVCert.tieFreeV_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnapsackVCert.tieFreeV_notLocallyAdmissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnapsackVCert.tieTwo_cover_mod3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnapsackVCert.tieTwo_notLocallyAdmissible' depends on axioms: [propext, Classical.choice, Quot.sound]

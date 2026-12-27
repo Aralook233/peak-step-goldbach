@@ -1,0 +1,6 @@
+import MVSingularSeries
+
+#print axioms MVSingularSeries.singSeries_trunc_lower
+#print axioms MVSingularSeries.twinProductUpTo_M_ge_13_20
+#print axioms MVSingularSeries.twinProductUpTo_1000_ge_33_50_real
+#print axioms MVSingularSeries.prod_one_sub_ge_one_sub_sum

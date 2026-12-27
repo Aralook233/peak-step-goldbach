@@ -1,0 +1,24 @@
+U1           alternation n=12 (66,84) n= 12 m= 5 ratio=0.4167 upM=  0.80 loM=-10.40 PINNED      830
+U2           alternation n=12 (42,18) n= 12 m= 4 ratio=0.3333 upM= -3.20 loM= -6.40 ADMISSIBLE  364
+U3           alternation n=14 (10,200) n= 14 m= 6 ratio=0.4286 upM=  1.60 loM=-12.80 ADMISSIBLE  
+U4           alternation n=16 (20,190) n= 16 m= 7 ratio=0.4375 upM=  2.40 loM=-15.20 ADMISSIBLE  
+U5           alternation n=12 (6,24)  n= 12 m= 5 ratio=0.4167 upM=  0.80 loM=-10.40 IMPOSSIBLE  
+U6           alternation n=8 (2,4)    n=  8 m= 3 ratio=0.3750 upM= -0.80 loM= -5.60 IMPOSSIBLE  
+U7           frontier n=16 mixed      n= 16 m= 7 ratio=0.4375 upM=  2.40 loM=-15.20 ADMISSIBLE  
+U8           real G(4834)             n=125 m=52 ratio=0.4160 upM=  8.00 loM=-108.00 PINNED      
+U9           real G(5188)             n=118 m=50 ratio=0.4237 upM= 11.20 loM=-105.60 PINNED      
+L1           flat h=6 n=5             n=  5 m= 0 ratio=0.0000 upM= -8.00 loM=  4.00 PINNED      34
+L2           Lambda s=2 (4,6)         n=  5 m= 0 ratio=0.0000 upM= -8.00 loM=  4.00 PINNED      26
+L3           Lambda s=2 (2,6)         n=  5 m= 0 ratio=0.0000 upM= -8.00 loM=  4.00 PINNED      22
+L4           V s=2 (12,6)             n=  5 m= 0 ratio=0.0000 upM= -8.00 loM=  4.00 PINNED      46
+L5           Lambda6 s=2 (6,12)       n=  5 m= 0 ratio=0.0000 upM= -8.00 loM=  4.00 ADMISSIBLE  58
+L6           flat h=210 n=9           n=  9 m= 0 ratio=0.0000 upM=-14.40 loM=  7.20 ADMISSIBLE  4719362
+L7           flat h=2310 n=9          n=  9 m= 0 ratio=0.0000 upM=-14.40 loM=  7.20 ADMISSIBLE  
+L8           flat h=210 n=5           n=  5 m= 0 ratio=0.0000 upM= -8.00 loM=  4.00 ADMISSIBLE  866
+L9           Lambda s=3 (4,6,8)       n=  7 m= 0 ratio=0.0000 upM=-11.20 loM=  5.60 IMPOSSIBLE  
+L10          Lambda6 s=3 (6,12,18)    n=  7 m= 0 ratio=0.0000 upM=-11.20 loM=  5.60 IMPOSSIBLE  
+L11          flat h=2 n=5             n=  5 m= 0 ratio=0.0000 upM= -8.00 loM=  4.00 IMPOSSIBLE  
+L12          flat h=30 n=9            n=  9 m= 0 ratio=0.0000 upM=-14.40 loM=  7.20 IMPOSSIBLE  
+L13          flat h=210 n=17          n= 17 m= 0 ratio=0.0000 upM=-27.20 loM= 13.60 IMPOSSIBLE  
+L14          flat h=2310 n=17         n= 17 m= 0 ratio=0.0000 upM=-27.20 loM= 13.60 IMPOSSIBLE  
+L15          frontier n=16 lower      n= 16 m= 0 ratio=0.0000 upM=-25.60 loM= 12.80 PINNED      90

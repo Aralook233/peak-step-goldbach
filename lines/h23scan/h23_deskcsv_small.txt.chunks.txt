@@ -1,0 +1,2 @@
+# bin count sumN meanEN minEN argMinEN maxEN argMaxEN minSlackU argMinSlackU minSlackL argMinSlackL maxD argMaxD maxDll2 argMaxDll2 maxDl2 argMaxDl2 maxMaxgap argMaxMaxgap
+0 99983 177369729 -0.01289140899169483 -0.56666666666666665 374 0.5 928 0 30 0 30 1410 137414 0 0 0 0 1440 137414

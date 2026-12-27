@@ -1,0 +1,10 @@
+exhaustive sequences checked: 349525
+exhaustive even sequences checked: 87381
+random n in [11,90]: CorU premise triggered 125 times
+adversarial CorU: premise triggered 60 times
+adversarial CorL: premise triggered 228916 times
+n=21 threshold example verified: m=4, 5m=20 < 21, no 4-run
+threshold probe n in [22,29]: done
+random even sequences: span law checked
+random sub-runs: vshape checked
+ALL CHECKS PASSED

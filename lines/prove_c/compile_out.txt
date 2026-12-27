@@ -1,0 +1,6 @@
+F:\GoldBach\hpe_work\prove_c\PeakReductions.lean:155:32: error: Type mismatch: After simplification, term
+  h2
+ has type
+  List.Mem pr ((q, s) :: t)
+but is expected to have type
+  pr ∈ (q, s) :: t

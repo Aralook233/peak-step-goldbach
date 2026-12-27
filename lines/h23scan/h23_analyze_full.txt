@@ -1,0 +1,116 @@
+exact    walls: {'deskU': 0, 'deskL': 0, 'H23U': 0, 'H23L': 0, 'Thm4': 0}
+[exact] Ns=524288
+  EN/n  min=-0.025418 @N=10166020   max=+0.015976 @N=10210108   mean=-0.005461  sd=0.004274  p01=-0.015872 p99=+0.004598
+  slackU/n min=1.268741 @N=10956156   slackL/n min=2.449101 @N=10790050   (window -4/15..+8/15)
+  margins: U gap=0.241248 (10.5x inside) ;  L gap=0.517357 (33.4x inside)
+  D      max=3534 @N=10908124 ; D/ln2N max=13.4576 @N=10908124 ; Dll2 max=1.7347 @N=10908124 (0.7 law; C=8)
+  Dll2   mean=0.6222 median=0.6533 sd=0.1951 p90=0.8585 p99=1.0354 p999=1.2122
+  maxgap max=3702 @N=10908124 ; maxgap/ln2N max=14.0973
+stride   walls: {'deskU': 0, 'deskL': 0, 'H23U': 0, 'H23L': 0, 'Thm4': 0}
+[stride] Ns=8154
+  EN/n  min=-0.014537 @N=11572864   max=+0.003290 @N=10000000   mean=-0.003620  sd=0.001025  p01=-0.006978 p99=-0.001558
+  slackU/n min=1.318009 @N=32544384   slackL/n min=2.522792 @N=10000000   (window -4/15..+8/15)
+  margins: U gap=0.252130 (18.3x inside) ;  L gap=0.530044 (162.1x inside)
+  D      max=6360 @N=1698469504 ; D/ln2N max=14.0805 @N=1698469504 ; Dll2 max=1.5072 @N=1698469504 (0.7 law; C=8)
+  Dll2   mean=0.7615 median=0.8043 sd=0.2363 p90=1.0407 p99=1.2059 p999=1.3792
+  maxgap max=6612 @N=2050004608 ; maxgap/ln2N max=14.3826
+  Dll2 slope vs lnN: 3.032e-02 per e-fold (drift)
+[stride] octave table (bin = bitlen-24):
+  bin0 [2^24,2^25) Ns=26     meanENn=-0.006564 min=-0.014537@11572864 max=+0.003290@10000000 minSlackU/n=1.318891 minSlackL/n=2.522792 maxD=2292 maxDll2=1.0870@13407872 maxDl2=8.5099 sd(EN)/sqrt(n)=1.287
+  bin1 [2^25,2^26) Ns=64     meanENn=-0.004908 min=-0.013002@17077888 max=+0.000942@17340032 minSlackU/n=1.318009 minSlackL/n=2.537965 maxD=2310 maxDll2=1.0165@20223616 maxDl2=8.0992 sd(EN)/sqrt(n)=1.438
+  bin2 [2^26,2^27) Ns=128    meanENn=-0.004722 min=-0.014287@34379392 max=+0.000291@61904512 minSlackU/n=1.327315 minSlackL/n=2.561073 maxD=2760 maxDll2=1.0751@40670848 maxDl2=8.8147 sd(EN)/sqrt(n)=1.601
+  bin3 [2^27,2^28) Ns=256    meanENn=-0.004316 min=-0.010052@94148224 max=+0.001195@108304000 minSlackU/n=1.327100 minSlackL/n=2.542633 maxD=3720 maxDll2=1.2922@99653248 maxDl2=10.9672 sd(EN)/sqrt(n)=1.676
+  bin4 [2^28,2^29) Ns=512    meanENn=-0.004056 min=-0.009992@172791424 max=+0.000056@267163264 minSlackU/n=1.332286 minSlackL/n=2.563467 maxD=3948 maxDll2=1.2056@246716032 maxDl2=10.5729 sd(EN)/sqrt(n)=2.163
+  bin5 [2^29,2^30) Ns=1024   meanENn=-0.003854 min=-0.007128@293377664 max=+0.000548@284726912 minSlackU/n=1.329254 minSlackL/n=2.564086 maxD=5058 maxDll2=1.4440@404002432 maxDl2=12.8797 sd(EN)/sqrt(n)=2.569
+  bin6 [2^30,2^31) Ns=2048   meanENn=-0.003585 min=-0.006665@585668224 max=-0.000909@891590272 minSlackU/n=1.331379 minSlackL/n=2.568751 maxD=5838 maxDll2=1.4675@1065391744 maxDl2=13.5113 sd(EN)/sqrt(n)=3.160
+  bin7 [2^31,2^32) Ns=4096   meanENn=-0.003407 min=-0.006008@1455462016 max=-0.001200@1385469568 minSlackU/n=1.332101 minSlackL/n=2.580261 maxD=6360 maxDll2=1.5072@1698469504 maxDl2=14.0805 sd(EN)/sqrt(n)=3.957
+lcg1     walls: {'deskU': 0, 'deskL': 0, 'H23U': 0, 'H23L': 0, 'Thm4': 0}
+[lcg1] Ns=2000
+  EN/n  min=-0.011247 @N=22154788   max=+0.002175 @N=17488964   mean=-0.003636  sd=0.001028  p01=-0.007128 p99=-0.001622
+  slackU/n min=1.319666 @N=28271832   slackL/n min=2.557116 @N=57277150   (window -4/15..+8/15)
+  margins: U gap=0.255420 (23.7x inside) ;  L gap=0.531158 (245.2x inside)
+  D      max=6102 @N=1963287782 ; D/ln2N max=13.3269 @N=1963287782 ; Dll2 max=1.4202 @N=1963287782 (0.7 law; C=8)
+  Dll2   mean=0.7612 median=0.8015 sd=0.2368 p90=1.0449 p99=1.2113 p999=1.3813
+  maxgap max=6162 @N=1963287782 ; maxgap/ln2N max=13.4580
+  Dll2 slope vs lnN: 3.162e-02 per e-fold (drift)
+[lcg1] octave table (bin = bitlen-24):
+  bin0 [2^24,2^25) Ns=7      meanENn=-0.005234 min=-0.008782@12382294 max=-0.002191@10931074 minSlackU/n=1.372027 minSlackL/n=2.562993 maxD=1830 maxDll2=0.8506@15156052 maxDl2=6.6942 sd(EN)/sqrt(n)=0.588
+  bin1 [2^25,2^26) Ns=16     meanENn=-0.005937 min=-0.011247@22154788 max=+0.002175@17488964 minSlackU/n=1.319666 minSlackL/n=2.558231 maxD=2958 maxDll2=1.2118@33378502 maxDl2=9.8567 sd(EN)/sqrt(n)=1.825
+  bin2 [2^26,2^27) Ns=32     meanENn=-0.004776 min=-0.007838@53493018 max=-0.000057@41828458 minSlackU/n=1.328346 minSlackL/n=2.557116 maxD=3252 maxDll2=1.1989@66608798 maxDl2=10.0211 sd(EN)/sqrt(n)=1.682
+  bin3 [2^27,2^28) Ns=62     meanENn=-0.004518 min=-0.008276@68500864 max=-0.001026@80165424 minSlackU/n=1.330470 minSlackL/n=2.569659 maxD=3510 maxDll2=1.1767@127393192 maxDl2=10.0775 sd(EN)/sqrt(n)=1.767
+  bin4 [2^28,2^29) Ns=125    meanENn=-0.004120 min=-0.008042@149840620 max=-0.000350@151732686 minSlackU/n=1.330948 minSlackL/n=2.566631 maxD=3954 maxDll2=1.2047@250854046 maxDl2=10.5708 sd(EN)/sqrt(n)=1.959
+  bin5 [2^29,2^30) Ns=251    meanENn=-0.003856 min=-0.006795@273301474 max=-0.000272@291523924 minSlackU/n=1.329258 minSlackL/n=2.583726 maxD=4374 maxDll2=1.2204@347201648 maxDl2=10.8868 sd(EN)/sqrt(n)=2.609
+  bin6 [2^30,2^31) Ns=502    meanENn=-0.003619 min=-0.006477@685235606 max=-0.000717@594564202 minSlackU/n=1.333028 minSlackL/n=2.570259 maxD=5376 maxDll2=1.3813@898486172 maxDl2=12.6486 sd(EN)/sqrt(n)=2.991
+  bin7 [2^31,2^32) Ns=1005   meanENn=-0.003391 min=-0.005612@1109403826 max=-0.001172@1777591314 minSlackU/n=1.335253 minSlackL/n=2.573888 maxD=6102 maxDll2=1.4202@1963287782 maxDl2=13.3269 sd(EN)/sqrt(n)=3.973
+lcg2     walls: {'deskU': 0, 'deskL': 0, 'H23U': 0, 'H23L': 0, 'Thm4': 0}
+[lcg2] Ns=2000
+  EN/n  min=-0.010378 @N=30776151   max=+0.003196 @N=28442325   mean=-0.003580  sd=0.001003  p01=-0.006954 p99=-0.001715
+  slackU/n min=1.327958 @N=123344027   slackL/n min=2.529530 @N=14884939   (window -4/15..+8/15)
+  margins: U gap=0.256289 (25.7x inside) ;  L gap=0.530137 (166.9x inside)
+  D      max=6708 @N=725639755 ; D/ln2N max=16.1147 @N=725639755 ; Dll2 max=1.7720 @N=725639755 (0.7 law; C=8)
+  Dll2   mean=0.7652 median=0.8082 sd=0.2396 p90=1.0401 p99=1.2280 p999=1.3950
+  maxgap max=6750 @N=725639755 ; maxgap/ln2N max=16.2156
+  Dll2 slope vs lnN: 3.053e-02 per e-fold (drift)
+[lcg2] octave table (bin = bitlen-24):
+  bin0 [2^24,2^25) Ns=7      meanENn=-0.006233 min=-0.009280@11108427 max=-0.002784@12551113 minSlackU/n=1.330668 minSlackL/n=2.529530 maxD=1842 maxDll2=0.8832@12551113 maxDl2=6.8945 sd(EN)/sqrt(n)=0.952
+  bin1 [2^25,2^26) Ns=15     meanENn=-0.003856 min=-0.010378@30776151 max=+0.003196@28442325 minSlackU/n=1.338215 minSlackL/n=2.546325 maxD=2418 maxDll2=1.0132@28887895 maxDl2=8.1934 sd(EN)/sqrt(n)=1.652
+  bin2 [2^26,2^27) Ns=32     meanENn=-0.004251 min=-0.007593@35443803 max=+0.000991@48555619 minSlackU/n=1.332974 minSlackL/n=2.558149 maxD=2838 maxDll2=1.0561@62558575 maxDl2=8.8065 sd(EN)/sqrt(n)=1.251
+  bin3 [2^27,2^28) Ns=63     meanENn=-0.004345 min=-0.009807@80783613 max=-0.000054@105118989 minSlackU/n=1.327958 minSlackL/n=2.561766 maxD=3318 maxDll2=1.1097@129454365 maxDl2=9.5099 sd(EN)/sqrt(n)=1.727
+  bin4 [2^28,2^29) Ns=125    meanENn=-0.004040 min=-0.007650@136901413 max=-0.000744@228578149 minSlackU/n=1.332187 minSlackL/n=2.562127 maxD=3792 maxDll2=1.2129@177128001 maxDl2=10.5126 sd(EN)/sqrt(n)=2.222
+  bin5 [2^29,2^30) Ns=251    meanENn=-0.003760 min=-0.007588@276251785 max=-0.000701@468940561 minSlackU/n=1.334605 minSlackL/n=2.574839 maxD=4998 maxDll2=1.3950@478275865 maxDl2=12.5129 sd(EN)/sqrt(n)=2.430
+  bin6 [2^30,2^31) Ns=502    meanENn=-0.003623 min=-0.006032@633517449 max=-0.000996@581621731 minSlackU/n=1.332857 minSlackL/n=2.576471 maxD=6708 maxDll2=1.7720@725639755 maxDl2=16.1147 sd(EN)/sqrt(n)=3.255
+  bin7 [2^31,2^32) Ns=1005   meanENn=-0.003365 min=-0.005470@1098351061 max=-0.001149@1998018141 minSlackU/n=1.335127 minSlackL/n=2.584598 maxD=6240 maxDll2=1.4557@1927451815 maxDl2=13.6518 sd(EN)/sqrt(n)=3.925
+special  walls: {'deskU': 0, 'deskL': 0, 'H23U': 0, 'H23L': 0, 'Thm4': 0}
+[special] Ns=23
+  EN/n  min=-0.007777 @N=33554434   max=-0.000954 @N=33554432   mean=-0.003773  sd=0.001612  p01=-0.007380 p99=-0.001024
+  slackU/n min=1.342343 @N=67108866   slackL/n min=2.593145 @N=33554432   (window -4/15..+8/15)
+  margins: U gap=0.258890 (34.3x inside) ;  L gap=0.534288 (533333333299999944210361607638423924265105627331614514563331377593762745530767117199626627484204971001735513775811963228937909650401324521104180895402025461963974231844234952742787063251625539996228206699646750419627338965607031994035161506062586686799067063184474076149603297525473368472943742418944.0x inside)
+  D      max=4782 @N=2147483644 ; D/ln2N max=10.3570 @N=2147483644 ; Dll2 max=1.1007 @N=2147483644 (0.7 law; C=8)
+  Dll2   mean=0.7441 median=0.8448 sd=0.2636 p90=1.0306 p99=1.0911 p999=1.0998
+  maxgap max=4866 @N=2147483644 ; maxgap/ln2N max=10.5390
+[special]
+  N=16777214   n=93366   EN/n=-0.005355 D=1608  Dll2=0.7351 Dl2=5.8105 maxgap=1620
+  N=16777216   n=91492   EN/n=-0.005975 D=1848  Dll2=0.8448 Dl2=6.6777 maxgap=1932
+  N=16777218   n=182420  EN/n=-0.002968 D=1008  Dll2=0.4608 Dl2=3.6424 maxgap=1022
+  N=33554430   n=624680  EN/n=-0.001270 D=646   Dll2=0.2644 Dl2=2.1513 maxgap=690
+  N=33554432   n=166934  EN/n=-0.000954 D=2064  Dll2=0.8448 Dl2=6.8735 maxgap=2250
+  N=33554434   n=169740  EN/n=-0.007777 D=2280  Dll2=0.9332 Dl2=7.5928 maxgap=2310
+  N=67108862   n=318966  EN/n=-0.004847 D=2454  Dll2=0.9037 Dl2=7.5557 maxgap=2472
+  N=67108864   n=307700  EN/n=-0.002130 D=2814  Dll2=1.0362 Dl2=8.6642 maxgap=2964
+  N=67108866   n=685962  EN/n=-0.005344 D=1030  Dll2=0.3793 Dl2=3.1713 maxgap=1090
+  N=134217726  n=1135714 EN/n=-0.003732 D=1708  Dll2=0.5683 Dl2=4.8765 maxgap=1734
+  N=134217728  n=567492  EN/n=-0.005089 D=3030  Dll2=1.0082 Dl2=8.6510 maxgap=3060
+  N=134217730  n=777016  EN/n=-0.003924 D=1884  Dll2=0.6269 Dl2=5.3790 maxgap=2052
+  N=268435454  n=1278512 EN/n=-0.004835 D=2490  Dll2=0.7516 Dl2=6.6105 maxgap=2736
+  N=268435456  n=1050472 EN/n=-0.003856 D=3186  Dll2=0.9617 Dl2=8.4582 maxgap=3390
+  N=268435458  n=2226684 EN/n=-0.003486 D=1628  Dll2=0.4914 Dl2=4.3220 maxgap=1660
+  N=536870910  n=5621930 EN/n=-0.004534 D=1298  Dll2=0.3567 Dl2=3.2124 maxgap=1338
+  N=536870912  n=1951370 EN/n=-0.003858 D=3846  Dll2=1.0570 Dl2=9.5184 maxgap=3876
+  N=536870914  n=2082736 EN/n=-0.003895 D=3552  Dll2=0.9762 Dl2=8.7908 maxgap=3558
+  N=1073741822 n=3653948 EN/n=-0.001529 D=3948  Dll2=0.9914 Dl2=9.1303 maxgap=4218
+  N=1073741824 n=3634222 EN/n=-0.001468 D=3894  Dll2=0.9779 Dl2=9.0054 maxgap=4092
+  N=1073741826 n=7396380 EN/n=-0.002644 D=1960  Dll2=0.4922 Dl2=4.5328 maxgap=1984
+  N=2147483644 n=6817542 EN/n=-0.003687 D=4782  Dll2=1.1007 Dl2=10.3570 maxgap=4866
+  N=2147483646 n=18889052 EN/n=-0.003617 D=1532  Dll2=0.3526 Dl2=3.3181 maxgap=1584
+[big(stride+lcg)] fits over N>=1000000 (n=12154):
+  log10 D = -1.1417 + 3.4942 * log10(log N)   (R2=0.1902 ; 0.7-law predicts slope ~2)
+  D/ln2N = -7.9709 + 1.6367 * (lnlnN)^2   (0.7-law predicts slope ~0.7)
+  Dll2 = 0.1350 + 3.0568e-02 * lnN   (drift per e-fold of N)
+[big-combined] Ns=12154
+  EN/n  min=-0.014537 @N=11572864   max=+0.003290 @N=10000000   mean=-0.003616  sd=0.001022  p01=-0.006990 p99=-0.001563
+  slackU/n min=1.318009 @N=32544384   slackL/n min=2.522792 @N=10000000   (window -4/15..+8/15)
+  margins: U gap=0.252130 (18.3x inside) ;  L gap=0.530044 (162.1x inside)
+  D      max=6708 @N=725639755 ; D/ln2N max=16.1147 @N=725639755 ; Dll2 max=1.7720 @N=725639755 (0.7 law; C=8)
+  Dll2   mean=0.7620 median=0.8043 sd=0.2369 p90=1.0408 p99=1.2130 p999=1.3867
+  maxgap max=6750 @N=725639755 ; maxgap/ln2N max=16.2156
+  Dll2 slope vs lnN: 3.057e-02 per e-fold (drift)
+[big-combined] octave table (bin = bitlen-24):
+  bin0 [2^24,2^25) Ns=40     meanENn=-0.006273 min=-0.014537@11572864 max=+0.003290@10000000 minSlackU/n=1.318891 minSlackL/n=2.522792 maxD=2292 maxDll2=1.0870@13407872 maxDl2=8.5099 sd(EN)/sqrt(n)=1.156
+  bin1 [2^25,2^26) Ns=95     meanENn=-0.004915 min=-0.013002@17077888 max=+0.003196@28442325 minSlackU/n=1.318009 minSlackL/n=2.537965 maxD=2958 maxDll2=1.2118@33378502 maxDl2=9.8567 sd(EN)/sqrt(n)=1.566
+  bin2 [2^26,2^27) Ns=192    meanENn=-0.004653 min=-0.014287@34379392 max=+0.000991@48555619 minSlackU/n=1.327315 minSlackL/n=2.557116 maxD=3252 maxDll2=1.1989@66608798 maxDl2=10.0211 sd(EN)/sqrt(n)=1.568
+  bin3 [2^27,2^28) Ns=381    meanENn=-0.004353 min=-0.010052@94148224 max=+0.001195@108304000 minSlackU/n=1.327100 minSlackL/n=2.542633 maxD=3720 maxDll2=1.2922@99653248 maxDl2=10.9672 sd(EN)/sqrt(n)=1.700
+  bin4 [2^28,2^29) Ns=762    meanENn=-0.004064 min=-0.009992@172791424 max=+0.000056@267163264 minSlackU/n=1.330948 minSlackL/n=2.562127 maxD=3954 maxDll2=1.2129@177128001 maxDl2=10.5729 sd(EN)/sqrt(n)=2.141
+  bin5 [2^29,2^30) Ns=1526   meanENn=-0.003839 min=-0.007588@276251785 max=+0.000548@284726912 minSlackU/n=1.329254 minSlackL/n=2.564086 maxD=5058 maxDll2=1.4440@404002432 maxDl2=12.8797 sd(EN)/sqrt(n)=2.554
+  bin6 [2^30,2^31) Ns=3052   meanENn=-0.003597 min=-0.006665@585668224 max=-0.000717@594564202 minSlackU/n=1.331379 minSlackL/n=2.568751 maxD=6708 maxDll2=1.7720@725639755 maxDl2=16.1147 sd(EN)/sqrt(n)=3.149
+  bin7 [2^31,2^32) Ns=6106   meanENn=-0.003398 min=-0.006008@1455462016 max=-0.001149@1998018141 minSlackU/n=1.332101 minSlackL/n=2.573888 maxD=6360 maxDll2=1.5072@1698469504 maxDl2=14.0805 sd(EN)/sqrt(n)=3.955
+saved F:\GoldBach\hpe_work\h23scan\h23_analysis.json

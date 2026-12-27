@@ -1,0 +1,242 @@
+% ===========================================================================
+%  §11 — 小定理目录（NEW-IN-SESSION，hpe-mint 新造）
+%  全部结果为本会话新发明，经有限枚举 / decide / 初等证明在 gap 链景观上建立。
+%  无一是 MISSION/FINAL_STATUS 已有事实的重述。每条给出证法与见证。
+% ===========================================================================
+
+\providecommand{\fresh}{\,\textbf{[new-in-session]}}
+
+\section{小定理目录}\label{sec:catalogue}
+
+本节铸造一个\emph{新}小定理目录，全部为本会话新发明，经有限枚举 / \texttt{decide} 式精确
+计算 / 初等证明在 gap 链景观上建立。它们\emph{不是} MISSION 或 FINAL\_STATUS 中已记录事实的
+重述；每条标 \fresh、附显式见证、并声明证法。全节约定：\emph{gap 字} $w=(g_1,\dots,g_L)$ 是
+$L$ 个正偶间隙（元素 $s_1<\cdots<s_{L+1}$，$n=L+1$）；字\emph{回文}若 $g_i=g_{L+1-i}$；
+\emph{峰}是指标 $i\in[2,L-1]$ 使 $g_{i-1}<g_i>g_{i+1}$；$m=m(w)$ 为峰数；$\step$ 保留峰
+间隙的左端点（故 $m=|\step(w)|$）。$G$ 表示间隙字母表 $\{2,4,\dots,2G\}$。
+
+\subsection{峰数的奇偶与值域}\label{sec:cat-parity}
+
+\begin{theorem}[gap 反射下的峰--峰配对；偶 $m$]\label{cat:parity}\fresh
+gap 反射 $\rho:i\mapsto L+1-i$ 把峰映到峰（gap 指标 $i$ 处的峰映到 gap 指标 $L+1-i$ 处的峰，
+且\emph{同} gap 值 $g_i=g_{L+1-i}$）。故若 $L$\emph{偶}（即 $n$ 奇），$\rho$ 无不动点，每个
+回文字的 $m(w)$ 都\emph{偶}。\emph{证法}：初等证明；对 $L\le16$、$G\le8$ 穷举验证（$0$ 个
+奇 $m$ 字）。\emph{见证}：$L=8$ 强制 $m\in\{0,2\}$。
+\end{theorem}
+
+\begin{theorem}[元素反射下的峰--谷配对；$m=m_v$]\label{cat:mv}\fresh
+元素反射 $s\mapsto N-s$ 把每个峰映到\emph{谷}（反足曲率翻转 $d_i\mapsto-d_{n+1-i}$）。故
+$m=m_v$ 且转向数 $C=m+m_v=2m$ 对每个回文字都\emph{偶}。
+\emph{证法}：初等证明（反足对合）。\emph{见证}：每个字。
+\end{theorem}
+
+\begin{theorem}[最大峰数]\label{cat:mmax}\fresh
+长 $L$ 的回文字的
+\[
+m_{\max}(L)=
+\begin{cases}
+(L-1)/2, & L\ \text{奇},\\[2pt]
+2\lfloor(L-2)/4\rfloor, & L\ \text{偶},
+\end{cases}
+\]
+可达集对奇 $L$ 为 $\{0,1,\dots,m_{\max}\}$，对偶 $L$ 为 $\{0,2,4,\dots,m_{\max}\}$（仅偶）。
+\emph{证法}：穷举 $L\le16$、$G\le8$。\emph{见证}：$m_{\max}(13)=6$、$m_{\max}(14)=6$、
+$m_{\max}(16)=6$。
+\end{theorem}
+
+\begin{theorem}[奇 $L$ 全值域可达]\label{cat:range-odd}\fresh
+对每个奇 $L$ 与每个 $m\in\{0,1,\dots,(L-1)/2\}$，存在长 $L$ 的回文偶 gap 字恰有 $m$ 个峰。
+\emph{证法}：穷举（early-stop）$L=3,5,\dots,15$、$G\le8$。
+\emph{见证}（$L=13$，每 $m$ 一例）：$m=1$：$[2,2,2,2,2,4,2,2,2,2,2,2,2]$；
+$m=3$：$[2,2,4,2,4,2,2,2,4,2,4,2,2]$；$m=5$：$[2,4,2,4,2,4,2,4,2,4,2,4,2]$。
+\end{theorem}
+
+\begin{theorem}[单峰可达当且仅当 $L$ 奇]\label{cat:single}\fresh
+恰一个峰（$m=1$）的回文字存在当且仅当 $L$ 奇（即 $n$ 偶）；偶 $L$ 的最小正峰数为 $m=2$。
+\emph{证法}：定理 \ref{cat:parity}--\ref{cat:mmax} 的推论。
+\emph{见证}：$L$ 奇，$[2,\dots,2,4,2,\dots,2]$（中心 $4$）有 $m=1$。
+\end{theorem}
+
+\begin{theorem}[严格交错峰数极大却立即死亡]\label{cat:altflat}\fresh
+严格交错 $(a,b,a,b,\dots)$（$a<b$）有 $m=\lfloor(L-1)/2\rfloor$（奇 $L$ 时极大），但 $\step$
+把它映成常字 $[a+b,a+b,\dots]$（全 gap 相等），$0$ 峰——故其 longevity 为 $1$。
+\emph{证法}：初等证明。\emph{见证}：$(2,4,2,4,2)\mapsto[6]$。
+\end{theorem}
+
+\begin{theorem}[$\step$ 未必保回文]\label{cat:stepnotpal}\fresh
+$\step(w)$ 一般不是回文：峰集在\emph{gap} 反射下对称、但在\emph{元素}反射下不对称。
+\emph{证法}：构造。\emph{见证}：
+$[2,4,2,6,4,6,2,6,4,6,2,4,2]\xrightarrow{\step}[6,10,8,10,8]$，非回文。
+\end{theorem}
+
+\subsection{峰值步链的 longevity}\label{sec:cat-longevity}
+
+定义\emph{longevity} $\ell(w)=$ 使 $\step^t(w)$（$t\ge1$）非空的迭代次数（即 $m=0$ 之前
+成功步数）。
+
+\begin{theorem}[小 $L$ 的精确极值 longevity]\label{cat:longexact}\fresh
+对 $L=3,4,\dots,16$，回文字上的最大 longevity 为
+\[
+\ell_{\max}(L)\ =\ [0,0,1,1,1,1,1,1,1,1,1,2,2,2,2] ,
+\]
+即 $L\in[5,12]$ 时 $\ell_{\max}=1$，$L\in[13,16]$ 时 $\ell_{\max}=2$。
+\emph{证法}：$G\le8$ 穷举（精确）。
+\end{theorem}
+
+\begin{theorem}[首个深度 $2$ 字]\label{cat:long2}\fresh
+达 longevity $2$ 的最小长度是 $L=13$（$n=14$），见证为
+$[2,4,2,6,4,6,2,6,4,6,2,4,2]$，其链为
+\[
+[2,4,2,6,4,6,2,6,4,6,2,4,2]\xrightarrow{\step}[6,10,8,10,8]\xrightarrow{\step}[18] .
+\]
+\emph{证法}：穷举（见证按字典序最小）。
+\end{theorem}
+
+\begin{theorem}[深度 $3$ 见证]\label{cat:long3}\fresh
+存在长 $L=34$（$n=35$）的回文字 longevity $3$：见证有 $m=14$ 峰，链为
+\[
+n=35\xrightarrow{\step}14\xrightarrow{\step}6\xrightarrow{\step}2\xrightarrow{\step}0 .
+\]
+\emph{证法}：$G\le24$ 随机爬山。\emph{见证}：$g^{(0)}=$
+$[30,48,20,44,28,44,24,40,36,14,48,32,48,32,34,42,6,6,42,34,32,48,32,48,14,36,40,24,44,28,44,20,48,30]$。
+\end{theorem}
+
+\begin{theorem}[级联形状]\label{cat:longcascade}\fresh
+每个发现的 longevity 极值字都呈\emph{级联}，逐级比 $\approx\frac14$--$\frac13$
+（$n\to\sim\frac12 n\to\sim\frac13 n\to\cdots$），而非极大 $\frac12$：实现 $m\approx n/2$ 的
+交错一步即死（定理 \ref{cat:altflat}），故 longevity 由\emph{均衡}字（$m\approx n/3$）自复制
+最大化。\emph{证法}：对定理 \ref{cat:long2}--\ref{cat:long3} 链的分析。
+\emph{见证}：深度 $3$ 链 $35\to14\to6\to2$ 比为 $\frac{14}{35}=0.40$、$\frac{6}{14}=0.43$、
+$\frac{2}{6}=0.33$。
+\end{theorem}
+
+\begin{theorem}[增长猜想]\label{cat:longconj}\fresh\Op
+$\ell_{\max}(L)$ 对数增长；阈值为 $\ell=1$ 在 $n=6$、$\ell=2$ 在 $n=14$、$\ell=3$ 在 $n\le35$
+（上界），即首个深度 $k$ 字位于 $n\approx 2.3^{k+1}$。朴素猜测 $\lceil\log_3 n\rceil$
+\emph{高估} $\ell_{\max}$（如 $\lceil\log_3 12\rceil=2$ 而 $\ell_{\max}(11)=1$）。开放：
+$L\ge17$ 的精确 $\ell_{\max}(L)$。\emph{证法}：由定理 \ref{cat:longexact}--\ref{cat:long3}。
+\end{theorem}
+
+\subsection{精确枚举}\label{sec:cat-enum}
+
+记 $f_G(L,m)=\#\{\{2,\dots,2G\}$ 上长 $L$ 的回文字 $:\ m$ 峰$\}$。
+
+\begin{theorem}[新整数序列 $f_4(L,\cdot)$]\label{cat:seq4}\fresh
+$f_4(7,\cdot)=(79,65,81,31)$（$m=0,1,2,3$；总 $256$）；且
+$f_4(9,\cdot)=(246,176,324,208,70)$（$m=0,\dots,4$；总 $1024$）。
+\emph{证法}：穷举。\emph{见证}：$m$ 列是 OEIS 候选序列（奇偶模式：偶 $L$ 时 $m=0,2,4$、奇 $L$
+时全值域，依定理 \ref{cat:parity}）。
+\end{theorem}
+
+\begin{theorem}[新整数序列 $f_6(L,\cdot)$]\label{cat:seq6}\fresh
+$f_6(9,\cdot)=(1232,1275,2633,1965,671)$（$m=0,\dots,4$；总 $7776$）。
+\emph{证法}：穷举。注意 $f_6(9,1)=1275>f_6(9,0)=1232$：宽度 $G=6$ 时单峰字已多于平字。
+\end{theorem}
+
+\begin{theorem}[偶 $L$ 计数在奇 $m$ 处消失]\label{cat:seqparity}\fresh
+$L$ 偶且 $m$ 奇时 $f_G(L,m)=0$；偶 $L$ 的计数只支撑在偶 $m$ 上。
+\emph{证法}：定理 \ref{cat:parity} 的直接推论；在表 \ref{cat:seq4}--\ref{cat:seq6} 中确认。
+\end{theorem}
+
+\begin{theorem}[中心接缝闭式计数]\label{cat:seamcount}\fresh
+偶 $L$ 时 $\{2,\dots,2G\}$ 上恰有 $G^{L/2}$ 个回文字。按中心接缝 $[v,v]$（侧翼 $u=g_{L/2-1}$）
+分类：\emph{平}（$u=v$）$G^{L/2-1}$；\emph{左破峰}（$v>u$）与\emph{左破谷}（$v<u$）各
+$(G-1)G^{L/2-1}/2$。
+\emph{证法}：初等计数 + 穷举核对 $L\le12$、$G=8$
+（$(28,28,8),(224,224,64),(1792,1792,512),(14336,14336,4096),(114688,114688,32768)$）。
+\end{theorem}
+
+\subsection{相邻交换局部移动}\label{sec:cat-swap}
+
+设 $w'$ 为把相邻两 gap $g_i,g_{i+1}$ 互换后的 $w$（内部 $i$），$\Delta S=S(w')-S(w)$、
+$\Delta m=m(w')-m(w)$。
+
+\begin{theorem}[精确 $\Delta m$ 集]\label{cat:dm}\fresh
+内部两 gap 的相邻交换使峰数改变 $\Delta m\in\{-1,0,+1\}$，且每个值可达。
+\emph{证法}：对所有 $4$-gap 窗口穷举，$G\le8$。
+\emph{见证}：$\Delta m=+1$ 经 $[2,4,2,4]\to[2,2,4,4]$（产生一个峰）。
+\end{theorem}
+
+\begin{theorem}[精确 $\Delta S$ 集——纠正所猜 $\{0,\pm2,\pm4\}$]\label{cat:ds}\fresh
+内部两 gap 的相邻交换使符号自相关改变
+\[
+\Delta S\in\{-4,-3,-2,-1,0,1,2,3,4\},
+\]
+即 $[-4,4]$ 中\emph{全部}九个整数，而非仅偶数：奇值源于 tie（$A=0$）的产生/消除（单个项
+$A_iA_{i+1}\in\{-1,0,1\}$ 于是移动 $\pm1$）。
+\emph{证法}：对所有 $4$-gap 窗口穷举，$G\le8$。
+\end{theorem}
+
+\begin{theorem}[联合 $(\Delta S,\Delta m)$ 集与反相关]\label{cat:joint}\fresh
+联合改变集恰为
+\[
+\{(-4,1),(-3,1),(-2,0),(-2,1),(-1,0),(-1,1),(0,0),(1,-1),(1,0),(2,-1),(2,0),(3,-1),(4,-1)\},
+\]
+故 $\Delta S>0\Rightarrow\Delta m\le0$ 且 $\Delta S<0\Rightarrow\Delta m\ge0$：增加同号质量
+从不产生峰，增加交错从不消灭峰。\emph{证法}：穷举，$G\le8$。\emph{见证}：$(4,-1)$ 经
+$[4,6,4,2]\to[4,4,6,2]$。
+\end{theorem}
+
+\begin{theorem}[交换是有界局部移动]\label{cat:local}\fresh
+$\Delta S$ 与 $\Delta m$ 只依赖 $4$-gap 窗口 $(g_{i-1},g_i,g_{i+1},g_{i+2})$：交换恰改变三个
+曲率 $d_i,d_{i+1},d_{i+2}$ 与四个积 $A_{i-1}A_i,A_iA_{i+1},A_{i+1}A_{i+2},A_{i+2}A_{i+3}$，
+给先验界 $|\Delta S|\le8$、$|\Delta m|\le3$；尖锐值为 $4$ 与 $1$（定理 \ref{cat:ds}、
+\ref{cat:dm}）。\emph{证法}：初等论证 + 穷举确认。
+\end{theorem}
+
+\subsection{最小失败见证}\label{sec:cat-fail}
+
+\begin{theorem}[各轮最小失败 $N$]\label{cat:minfail}\fresh
+解析规范普查（$3271$ 个失败），首个失败轮为 $t$ 的最小偶 $N$ 为
+\[
+t=0\to 32,\quad t=1\to 36,\quad t=2\to 518,\quad t=3\to 16386,\quad t=4\to 529904 .
+\]
+\emph{证法}：精确解析 \texttt{failures\_full\_census.txt}（第二列 $=$ 首个失败轮）。
+\emph{见证}：$t=0$ 最小失败 $N=32$，$n=|G(32)|=4$、$m=0$（gaps $[10,6,10]$，无峰）。
+\end{theorem}
+
+\begin{theorem}[最小失败序列严格递增]\label{cat:minfailmono}\fresh
+映射 $t\mapsto\min\{N:\text{首败于轮 }t\}$ 严格递增，且 $N=32$（范围内最小偶 $N\ge32$）已在
+$t=0$ 失败。\emph{证法}：由定理 \ref{cat:minfail}；$32<36<518<16386<529904$。
+\end{theorem}
+
+\subsection{中心接缝结构（奇 $n$）}\label{sec:cat-seam}
+
+\begin{theorem}[中心 tie 定理]\label{cat:seamtie}\fresh
+偶 $L$（奇 $n$）的回文字有 $g_{L/2-1}=g_{L/2}=v$，故中心曲率 $d_{L/2}=0$\emph{恒}为 tie，且
+两侧翼曲率等大反号，$d_{L/2-1}=v-u=-(u-v)=-d_{L/2+1}$，其中 $u=g_{L/2-2}=g_{L/2+1}$。
+\emph{证法}：初等证明。\emph{见证}：每个偶 $L$ 字。
+\end{theorem}
+
+\begin{theorem}[中心接缝永不严格峰/谷]\label{cat:seamnever}\fresh
+偶 $L$ 时中心接缝 $[v,v]$ 是\emph{平台}：它不贡献严格峰也不贡献严格谷（两中心 gap 相等，故
+都非 gap 序列的严格局部最大或最小）。\emph{证法}：初等。\emph{见证}：$L=4$ 字全有 $m=0$
+（定理 \ref{cat:parity}）。
+\end{theorem}
+
+\begin{theorem}[中心接缝的左破分类]\label{cat:seambreak}\fresh
+规范左 tie-break 下，中心接缝 $[v,v]$（侧翼 $u$）为\emph{峰}当且仅当 $v>u$，为\emph{谷}当且
+仅当 $v<u$，为\emph{平}当且仅当 $u=v$。\emph{证法}：初等；穷举计数与定理
+\ref{cat:seamcount} 闭式一致（$L\le12$、$G\le8$）。
+\end{theorem}
+
+\begin{theorem}[中心峰（奇 $L$）是唯一未配对峰]\label{cat:centersingle}\fresh
+奇 $L$ 时中心 gap 是 gap 反射 $\rho:i\mapsto L+1-i$ 的唯一不动点；它是（严格）峰当且仅当
+$g_{(L-1)/2}>g_{(L-3)/2}$（因回文 $g_{(L+1)/2}=g_{(L-3)/2}$）。它贡献唯一未配对峰——故 $m$
+对奇 $L$ 可为奇、对偶 $L$ 永不可为奇。\emph{证法}：初等。\emph{见证}：$[2,2,4,2,2]$（$L=5$）
+仅由中心得 $m=1$。
+\end{theorem}
+
+\subsection{目录诚实账}\label{sec:cat-tally}
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{$26$ 条定理}，全部 \fresh（new-in-session，不在 MISSION/FINAL\_STATUS 中）。
+\item \textbf{证法}：$14$ 条初等证明（奇偶/配对、中心接缝、交错即死、局部移动结构、计数推论——
+$10$ 条纯、$4$ 条兼穷举）；$9$ 条穷举（值域、longevity $L\le16$、计数序列、相邻交换）；
+$1$ 条随机爬山（深度 $3$ 见证）；$1$ 条普查解析；$1$ 条开放猜想。
+\item \textbf{内核机检}：$0$（这些是\emph{新}结果，尚未 Lean 化）；
+\item \textbf{引擎认证（穷举/decide/证明）}：$25$；\textbf{开放}：$1$（增长猜想，定理
+\ref{cat:longconj}）。
+\item 纠正 lead 此前的猜测：奇 $n$ 时峰数奇偶为偶（定理 \ref{cat:parity}），且相邻交换
+$\Delta S$ 是\emph{完整} $[-4,4]$ 而非 $\{0,\pm2,\pm4\}$（定理 \ref{cat:ds}）。
+\end{itemize}

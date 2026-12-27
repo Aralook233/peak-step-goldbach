@@ -1,0 +1,2 @@
+# bin count sumS4 minUp argUpN argUpn argUpm minLo argLoN argLon argLom minUpN argUpNN argUpNn argUpNm minLoN argLoNN argLoNn argLoNm maxRat argRatN argRatn argRatm
+1 131072 271408384 475 16789888 965 288 278 16993792 949 324 484962406 17318912 1064 316 280075187 17476352 1064 366 343984962 17476352 1064 366

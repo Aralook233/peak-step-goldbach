@@ -1,0 +1,13 @@
+# t5scan failure certificate for L-goldbach-hpe18v-peaks
+# frozen statement: F:\GoldBach\goldbach-hpe-work\prepare_hpe.json
+N 66
+T 1 t 0
+bitlen 7
+sizes 12 1
+# failing condition at t=0: |S_t|=12 |S_(t+1)|=1
+# violated: 0<|S| (True) or |S|<=5|step S| (False) or 5|step S|<=2|S| (True)
+# margins 5m-n=-7 2n-5m=19
+gen 0
+5 7 13 19 23 29 37 43 47 53 59 61 
+gen 1
+29 

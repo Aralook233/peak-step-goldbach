@@ -1,0 +1,1 @@
+# bin count sumS4 minUp argUpN argUpn argUpm minLo argLoN argLon argLom minUpN argUpNN argUpNn argUpNm minLoN argLoNN argLoNn argLoNm maxRat argRatN argRatn argRatm

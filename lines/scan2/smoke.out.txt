@@ -1,0 +1,28 @@
+# realize scan for L-goldbach-hpe18v-peaks
+# maxN=60000 buildCap=60000
+minimal_violator_n12_span56  K= 12 span=      56 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+alternation_k5_n12           K= 12 span=     164 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+alternation_k6_n14           K= 14 span=    1262 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+alternation_k7_n16           K= 16 span=    1472 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+alternation_k8_n18           K= 18 span=    1702 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+alternation_k9_n20           K= 20 span=    1912 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+bigspan_k9_n46               K= 46 span=   55734 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+bigspan_k10_n50              K= 50 span=   57134 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+flat_h6_n9                   K=  9 span=      48 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+flat_h30_n9                  K=  9 span=     240 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+flat_h210_n9                 K=  9 span=    1680 |T|=      4 |U|=      4 realizations=       16 built=     16 contiguous=      0 fails=1
+  >>> FAILURE N=2498 t=1
+flat_h2310_n9                K=  9 span=   18480 |T|=      1 |U|=      1 realizations=        1 built=      1 contiguous=      0 fails=0
+two42_3                      K= 10 span=      24 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+two42_10                     K= 31 span=      80 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+two42_26                     K= 79 span=     208 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+F4_h6                        K=  5 span=      24 |T|=     30 |U|=     27 realizations=      588 built=    588 contiguous=    488 fails=15
+  >>> FAILURE N=66 t=0
+F4_h12                       K=  5 span=      48 |T|=     19 |U|=     16 realizations=      281 built=    281 contiguous=     64 fails=3
+  >>> FAILURE N=120 t=0
+F4_h30                       K=  5 span=     120 |T|=     34 |U|=     57 realizations=     1440 built=   1440 contiguous=     48 fails=3
+  >>> FAILURE N=1332 t=0
+F4_h210                      K=  5 span=     840 |T|=     89 |U|=     82 realizations=     5665 built=   5665 contiguous=      0 fails=1
+  >>> FAILURE N=1692 t=1
+F4_h2310                     K=  5 span=    9240 |T|=     75 |U|=     62 realizations=     3242 built=   3242 contiguous=      0 fails=0
+TOTAL elapsed 1.3s

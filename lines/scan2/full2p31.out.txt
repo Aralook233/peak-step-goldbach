@@ -1,0 +1,44 @@
+# realize scan for L-goldbach-hpe18v-peaks
+# maxN=2147483646 buildCap=2000000
+minimal_violator_n12_span56  K= 12 span=      56 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+alternation_k5_n12           K= 12 span=     164 |T|=      2 |U|=      2 realizations=        4 built=      0 contiguous=      0 fails=0
+alternation_k6_n14           K= 14 span=    1262 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+alternation_k7_n16           K= 16 span=    1472 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+alternation_k8_n18           K= 18 span=    1702 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+alternation_k9_n20           K= 20 span=    1912 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+bigspan_k9_n46               K= 46 span=   55734 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+bigspan_k10_n50              K= 50 span=   57134 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+flat_h6_n9                   K=  9 span=      48 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+flat_h30_n9                  K=  9 span=     240 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+flat_h210_n9                 K=  9 span=    1680 |T|=     66 |U|=     66 realizations=     3524 built=     45 contiguous=      0 fails=1
+  >>> FAILURES (1 pairs, distinct N <= 1):
+      N=2498
+flat_h2310_n9                K=  9 span=   18480 |T|=    318 |U|=    318 realizations=    77933 built=     43 contiguous=      0 fails=0
+two42_3                      K= 10 span=      24 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+two42_10                     K= 31 span=      80 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+two42_26                     K= 79 span=     208 |T|=      0 |U|=      0 realizations=        0 built=      0 contiguous=      0 fails=0
+F4_h6                        K=  5 span=      24 |T|=  18926 |U|=  18909 realizations=228814998 built=  21900 contiguous=  20182 fails=15
+  >>> FAILURES (15 pairs, distinct N <= 9):
+      N=54
+      N=60
+      N=66
+      N=84
+      N=120
+      N=126
+      N=186
+      N=330
+      N=402
+F4_h12                       K=  5 span=      48 |T|=  15436 |U|=  15572 realizations=153054453 built=   8736 contiguous=   5077 fails=3
+  >>> FAILURES (3 pairs, distinct N <= 3):
+      N=120
+      N=330
+      N=810
+F4_h30                       K=  5 span=     120 |T|=  37289 |U|=  37241 realizations=889252776 built=  68656 contiguous=  11519 fails=3
+  >>> FAILURES (3 pairs, distinct N <= 2):
+      N=1332
+      N=1692
+F4_h210                      K=  5 span=     840 |T|=  83666 |U|=  84182 realizations=4521063802 built= 352962 contiguous=      0 fails=1
+  >>> FAILURES (1 pairs, distinct N <= 1):
+      N=1692
+F4_h2310                     K=  5 span=    9240 |T|=  77513 |U|=  77558 realizations=3858652249 built= 237605 contiguous=      0 fails=0
+TOTAL elapsed 1157.4s

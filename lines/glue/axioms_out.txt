@@ -1,0 +1,7 @@
+'HpeGlue.hpe18vPeaks_of_HpeInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HpeGlue.step_card_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HpeGlue.mOfGaps_eq_card_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HpeGlue.sortedSeq_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HpeGlue.sortedSeq_lt_iff_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HpeGlue.getD_gapListAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HpeGlue.gapListOf_nOf' depends on axioms: [propext, Classical.choice, Quot.sound]

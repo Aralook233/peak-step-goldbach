@@ -1,0 +1,5 @@
+0
+# NOTE (audit2 fix): the previous on-disk "1" was a stale transient 'failed to read olean' error.
+# Independent clean rebuild in audit2\lean_check: PeakReduce_rc.txt = 0 (287.8 s, 0 stdout lines);
+# AxPeakReduce.out = rc 0; axioms [propext, Classical.choice, Quot.sound] (no sorryAx).
+# PeakReduce.lean is kernel-checked (rc=0).

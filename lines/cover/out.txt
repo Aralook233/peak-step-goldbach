@@ -1,0 +1,54 @@
+certify.py final console output (cover workdir)
+================================================================================
+PART 1 -- sanity (walls on real G(N), census <= 2000)
+  ok = True
+  N=  65536 n=  870 C=  557 S=  -295 W=49 D0= 48 S/n=-0.3391 C/n=0.6402 up=True lo=True
+  N= 262144 n= 2628 C= 1717 S=  -933 W=93 D0=124 S/n=-0.3550 C/n=0.6533 up=True lo=True
+  N=1048576 n= 8478 C= 5537 S= -2931 W=245 D0=332 S/n=-0.3457 C/n=0.6531 up=True lo=True
+  census upper failures <=2000: [412, 418, 536, 568, 644, 710, 824, 834, 1038, 1132, 1312, 1332, 1534, 1658]
+  census lower failures <=2000: 102 values (first 20: [10, 14, 22, 26, 28, 30, 32, 34, 38, 40, 44, 50, 54, 56, 58, 60, 62, 64, 66, 68])
+
+PART 2 -- exact minimal spans of admissible alternations (engine Q=47)
+  k  n=2k+2  E_full(span,a,b,d)         E_run(span,a,b,d)          (k+1)*prim(k+1)
+  1   4        8     (2,4) d=6            12    (2,4) d=6            4
+  2   6        16    (4,2) d=6            36    (2,10) d=12          18
+  3   8        46    (10,2) d=12          120   (2,28) d=30          24
+  4   10       122   (2,28) d=30          150   (2,28) d=30          150
+  5   12       164   (14,16) d=30         1260  (2,208) d=210        180
+  6   14       1262  (2,208) d=210        1470  (2,208) d=210        1470
+  7   16       1472  (2,208) d=210        1680  (2,208) d=210        1680
+  8   18       1702  (22,188) d=210       1890  (22,188) d=210       1890
+  9   20       1912  (22,188) d=210       23100 (22,2288) d=2310     2100
+  10  22       23130 (30,2280) d=2310     25410 (100,2210) d=2310    25410
+  11  24       25514 (104,2206) d=2310    NONE                       27720
+  pin-refined internal-run costs (search) vs formula (k+1)*primorial(k+1):
+  search: 12, 18, 24, 150, 180, 1470, 1680, 1890, 2100, 25410, 27720   (k=1..11)
+  formula: 12*, 18, 24, 150, 180, 1470, 1680, 1890, 2100, 25410, 27720, 390390,
+           420420, 450450, 480480, 8678670, 9189180, 184294110, 193993800,
+           203693490, 213393180, 5131136010, 5354228880, 5577321750   (k=1..24; *d>=6 floor)
+  => E_D(k) = (k+1)*primorial(k+1) exactly (0 mismatches, k=2..11).
+
+PART 3 -- flat-run minimal admissible h (n elements, gap h)
+  n=3,4: 6 | n=5,6: 30 | n=7..10: 210 | n=11,12: 2310 | n=13..16: 30030 | n=17,18: 510510
+  => h_min(n) = primorial(n); flat runs of L gaps: span >= L*primorial(L) ~ L*e^{(1+o(1))L}.
+
+PART 4a -- U-violators (alternation cycles, tie-free separators)
+  k=10 m=1 n= 50 C= 43 S= -39 span=  57130 up_m=  8.00  (a,b,c,ds,mid)=(880,1430,1474,1680,2) W=1 D0=0
+  k= 9 m=1 n= 46 C= 39 S= -35 span=  55734 up_m=  6.40  (a,b,c,ds,mid)=(30,2280,2286,2478,6)  W=1 D0=0
+  (also k=9 (8,2302,2310,2316,2,1): span 55454, up_m 4.0)
+
+PART 4b -- L-violators (Lambda humps)
+  L=7 t=1270 m=1 n=30 C= 7 S= 13 span= 2738 lo_m= 8.00  W=1 D0=0  (also t=1314, 1360, 2092, 2632, ...)
+
+PART 5 -- certificates + exact residuals on real G(N)
+  N=  65536 n=  870 C=  557 C/n=0.6402  covU=  785 wallU=  695 RU=  +90 | covL=   10 wallL=  197 RL= +187
+  N= 262144 n= 2628 C= 1717 C/n=0.6533  covU= 2394 wallU= 2085 RU= +309 | covL=   25 wallL=  571 RL= +546
+  N=1048576 n= 8478 C= 5537 C/n=0.6531  covU= 7882 wallU= 6737 RU=+1145 | covL=   68 wallL= 1817 RL=+1749
+  N=4194304 n=27410 C=17951 C/n=0.6549  covU=25771 wallU=21817 RU=+3954 | covL=  179 wallL= 5760 RL=+5581
+  => R_U = 0.103n, 0.118n, 0.135n, 0.144n  ->  n/5 - D0 - O(W);
+     R_L = 0.215n, 0.208n, 0.206n, 0.204n  ->  2n/5.
+
+PART 6 -- density accounting for identical-cycle violators:
+  m>=2 aligned cycles need cyc == 0 mod primorial(2m*(2k+4)) => span >= m*e^{2n},
+  so n <= (ln N)/2 for every identical-cycle family (cannot reach the real density).
+  (unpinned k=9: n/span = 22/30030 = 7.3e-4; k=10: 24/420420 = 5.7e-5, m=1-only.)

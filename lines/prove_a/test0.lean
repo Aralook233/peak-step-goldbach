@@ -1,0 +1,19 @@
+import Mathlib
+
+#check Finset.card_Icc
+#check Finset.card_sdiff
+#check Finset.card_le_card
+#check Nat.sqrt_le_iff
+#check Nat.le_sqrt
+#check Nat.sqrt_le
+#check Finset.card_biUnion_le_card_mul
+#check Finset.card_biUnion
+#check Finset.card_disjoint_union
+#check Finset.card_image_of_injective
+#check Nat.find
+#check Prod.lex
+#check Prod.Lex
+#check Finset.Icc
+#check Finset.card_filter_add_card_filter_not
+#check Finset.card_eq_sum_ones
+#check List.Sorted

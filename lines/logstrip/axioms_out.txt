@@ -1,0 +1,3 @@
+'KnapsackLogStrip.singlePeak_span_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnapsackLogStrip.singlePeak_E_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnapsackLogStrip.lowerWall_E_sqrt' depends on axioms: [propext, Quot.sound]

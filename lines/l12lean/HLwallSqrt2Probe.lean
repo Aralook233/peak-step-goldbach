@@ -1,0 +1,5 @@
+import HLwallSqrt2
+
+#print axioms KnapsackLwallAssembly.HLwallSqrt2_assembly
+#print axioms KnapsackLwallAssembly.lowerWall_5m_ge_n
+#print axioms KnapsackLwallAssembly.singlePeak_E_le_sqrt4_sub16

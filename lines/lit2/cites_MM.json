@@ -1,0 +1,1564 @@
+{
+  "title": "Siegel Zeros, Twin Primes, Goldbach’s Conjecture, and Primes in Short Intervals",
+  "year": 2023,
+  "count": 38,
+  "rows": [
+    {
+      "display_name": "The exceptional set of the Goldbach problem",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.1007/s10476-026-00191-z",
+      "id": "https://openalex.org/W7171974551",
+      "primary_location": {
+        "id": "doi:10.1007/s10476-026-00191-z",
+        "doi": "https://doi.org/10.1007/s10476-026-00191-z",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1007/s10476-026-00191-z",
+        "pdf_url": "https://link.springer.com/content/pdf/10.1007/s10476-026-00191-z.pdf",
+        "source": {
+          "id": "https://openalex.org/S5511528",
+          "display_name": "Analysis Mathematica",
+          "issn_l": "0133-3852",
+          "issn": [
+            "0133-3852",
+            "1588-273X"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-d",
+            "jufo-1",
+            "norway-1",
+            "poland-40",
+            "russia-white-list-3"
+          ],
+          "host_organization": "https://openalex.org/P4310319900",
+          "host_organization_name": "Springer Science+Business Media",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319900",
+            "https://openalex.org/P4310319965"
+          ],
+          "host_organization_lineage_names": [
+            "Springer Science+Business Media",
+            "Springer Nature"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Analysis Mathematica",
+        "raw_type": "journal-article"
+      },
+      "type": "article"
+    },
+    {
+      "display_name": "Fourth moments of prime exponential sums and exceptional sets for sums and differences of primes",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2610.26756",
+      "id": "https://openalex.org/W7223002205",
+      "primary_location": {
+        "id": "pmh:oai:arXiv.org:2610.26756",
+        "doi": "https://doi.org/10.48550/arxiv.2610.26756",
+        "is_oa": true,
+        "landing_page_url": "https://arxiv.org/abs/2610.26756",
+        "pdf_url": "https://arxiv.org/pdf/2610.26756",
+        "source": {
+          "id": "https://openalex.org/S4306400194",
+          "display_name": "arXiv",
+          "issn_l": "2331-8422",
+          "issn": [
+            "2331-8422"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4402554005",
+          "host_organization_name": "arXiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4402554005"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "text"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Numerical computations concerning Landau–Siegel zeros",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.1090/mcom/4268",
+      "id": "https://openalex.org/W7127596002",
+      "primary_location": {
+        "id": "doi:10.1090/mcom/4268",
+        "doi": "https://doi.org/10.1090/mcom/4268",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1090/mcom/4268",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S102439543",
+          "display_name": "Mathematics of Computation",
+          "issn_l": "0025-5718",
+          "issn": [
+            "0025-5718",
+            "1088-6842"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-scientific",
+            "cwts-core",
+            "dongbi-a",
+            "jufo-3",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-1",
+            "vabb-shw",
+            "xinrui-top"
+          ],
+          "host_organization": "https://openalex.org/P4310315719",
+          "host_organization_name": "American Mathematical Society",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310315719"
+          ],
+          "host_organization_lineage_names": [
+            "American Mathematical Society"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Mathematics of Computation",
+        "raw_type": "journal-article"
+      },
+      "type": "article"
+    },
+    {
+      "display_name": "Twin Primes: The Prime Clock Correlated With Itself — What the Zeros Decide About Pairs of Primes, and Why One Gap Is Harder Than All of Them",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.24888745",
+      "id": "https://openalex.org/W7246651034",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.24888745",
+        "doi": "https://doi.org/10.5281/zenodo.24888745",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.24888745",
+        "pdf_url": "https://zenodo.org/records/24888746/files/Sheelwant-Twin-Primes-Clock-Correlated.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Primes in arithmetic progressions and Siegel zeroes",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2609.35950",
+      "id": "https://openalex.org/W7214949497",
+      "primary_location": {
+        "id": "pmh:oai:arXiv.org:2609.35950",
+        "doi": "https://doi.org/10.48550/arxiv.2609.35950",
+        "is_oa": true,
+        "landing_page_url": "https://arxiv.org/abs/2609.35950",
+        "pdf_url": "https://arxiv.org/pdf/2609.35950",
+        "source": {
+          "id": "https://openalex.org/S4306400194",
+          "display_name": "arXiv",
+          "issn_l": "2331-8422",
+          "issn": [
+            "2331-8422"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4402554005",
+          "host_organization_name": "arXiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4402554005"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "text"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Primes in arithmetic progressions under the presence of Landau–Siegel zeroes",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.1112/jlms.70741",
+      "id": "https://openalex.org/W4416550635",
+      "primary_location": {
+        "id": "doi:10.1112/jlms.70741",
+        "doi": "https://doi.org/10.1112/jlms.70741",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1112/jlms.70741",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210207695",
+          "display_name": "Journal of the London Mathematical Society",
+          "issn_l": "0024-6107",
+          "issn": [
+            "0024-6107",
+            "1469-7750"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-scientific",
+            "cwts-core",
+            "dongbi-d",
+            "jufo-3",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-2",
+            "xinrui-top"
+          ],
+          "host_organization": "https://openalex.org/P4310320595",
+          "host_organization_name": "Wiley",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320595"
+          ],
+          "host_organization_lineage_names": [
+            "Wiley"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Journal of the London Mathematical Society",
+        "raw_type": "journal-article"
+      },
+      "type": "article"
+    },
+    {
+      "display_name": "Dynamical Neglectons: A Taxonomy of Invisible Obstructions Across Mathematics",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.19140973",
+      "id": "https://openalex.org/W7139948879",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.19140973",
+        "doi": "https://doi.org/10.5281/zenodo.19140973",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.19140973",
+        "pdf_url": "https://zenodo.org/records/19140974/files/neglecton%20taxonomy%20Zenodo.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "A Conditional Route to Binary Goldbach with an Explicit Correlation Gap (PIHR-Goldbach-XXV)",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.23155083",
+      "id": "https://openalex.org/W7220380864",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.23155083",
+        "doi": "https://doi.org/10.5281/zenodo.23155083",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.23155083",
+        "pdf_url": "https://zenodo.org/records/23155084/files/Gold25.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "HB6 Coefficient-Preserving Decomposition, Reciprocal Packet Closure, and the Final Error-Ledger Interface in Binary Goldbach (PIHR-Goldbach-XXVIII) Progress Beyond PIHR–GOLDBACH XXVII and the Current Strongest Proof Candidate",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.23215268",
+      "id": "https://openalex.org/W7220952621",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.23215268",
+        "doi": "https://doi.org/10.5281/zenodo.23215268",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.23215268",
+        "pdf_url": "https://zenodo.org/records/23215269/files/GOLD-28.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Prime Numbers of the Form $24m+1$ and Erdös-Straus Conjecture",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2610.32302",
+      "id": "https://openalex.org/W7223707696",
+      "primary_location": {
+        "id": "pmh:oai:arXiv.org:2610.32302",
+        "doi": "https://doi.org/10.48550/arxiv.2610.32302",
+        "is_oa": true,
+        "landing_page_url": "https://arxiv.org/abs/2610.32302",
+        "pdf_url": "https://arxiv.org/pdf/2610.32302",
+        "source": {
+          "id": "https://openalex.org/S4306400194",
+          "display_name": "arXiv",
+          "issn_l": "2331-8422",
+          "issn": [
+            "2331-8422"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4402554005",
+          "host_organization_name": "arXiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4402554005"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "text"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Arithmetic Poisson summation formulas",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2610.36606",
+      "id": "https://openalex.org/W7224136217",
+      "primary_location": {
+        "id": "pmh:oai:arXiv.org:2610.36606",
+        "doi": "https://doi.org/10.48550/arxiv.2610.36606",
+        "is_oa": true,
+        "landing_page_url": "https://arxiv.org/abs/2610.36606",
+        "pdf_url": "https://arxiv.org/pdf/2610.36606",
+        "source": {
+          "id": "https://openalex.org/S4306400194",
+          "display_name": "arXiv",
+          "issn_l": "2331-8422",
+          "issn": [
+            "2331-8422"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4402554005",
+          "host_organization_name": "arXiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4402554005"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "text"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "The number of prime factors of N − p and of p + 2",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.24867495",
+      "id": "https://openalex.org/W7243176090",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.24867495",
+        "doi": "https://doi.org/10.5281/zenodo.24867495",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.24867495",
+        "pdf_url": "https://zenodo.org/records/24867496/files/The-number-of-prime-factors-of-N-minus-p.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "The Hardy–Littlewood–Chowla conjecture in the presence of a Siegel zero",
+      "publication_year": 2022,
+      "doi": "https://doi.org/10.1112/jlms.12663",
+      "id": "https://openalex.org/W3201278826",
+      "primary_location": {
+        "id": "doi:10.1112/jlms.12663",
+        "doi": "https://doi.org/10.1112/jlms.12663",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1112/jlms.12663",
+        "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1112/jlms.12663",
+        "source": {
+          "id": "https://openalex.org/S4210207695",
+          "display_name": "Journal of the London Mathematical Society",
+          "issn_l": "0024-6107",
+          "issn": [
+            "0024-6107",
+            "1469-7750"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-scientific",
+            "cwts-core",
+            "dongbi-d",
+            "jufo-3",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-2",
+            "xinrui-top"
+          ],
+          "host_organization": "https://openalex.org/P4310320595",
+          "host_organization_name": "Wiley",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320595"
+          ],
+          "host_organization_lineage_names": [
+            "Wiley"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Journal of the London Mathematical Society",
+        "raw_type": "journal-article"
+      },
+      "type": "article"
+    },
+    {
+      "display_name": "Primes in Arithmetic Progressions to Large Moduli and Siegel Zeroes",
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.48550/arxiv.2507.10780",
+      "id": "https://openalex.org/W4415309010",
+      "primary_location": {
+        "id": "pmh:oai:arXiv.org:2507.10780",
+        "doi": "https://doi.org/10.48550/arxiv.2507.10780",
+        "is_oa": true,
+        "landing_page_url": "http://arxiv.org/abs/2507.10780",
+        "pdf_url": "https://arxiv.org/pdf/2507.10780",
+        "source": {
+          "id": "https://openalex.org/S4306400194",
+          "display_name": "arXiv",
+          "issn_l": "2331-8422",
+          "issn": [
+            "2331-8422"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4402554005",
+          "host_organization_name": "arXiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4402554005"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "text"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "The Chowla conjecture and Landau–Siegel zeroes",
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.1017/s0305004125000271",
+      "id": "https://openalex.org/W4410496795",
+      "primary_location": {
+        "id": "doi:10.1017/s0305004125000271",
+        "doi": "https://doi.org/10.1017/s0305004125000271",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1017/s0305004125000271",
+        "pdf_url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/515F3378450DED201A21E26BF801CEEB/S0305004125000271a.pdf/div-class-title-the-chowla-conjecture-and-landau-siegel-zeroes-div.pdf",
+        "source": {
+          "id": "https://openalex.org/S4210239678",
+          "display_name": "Mathematical Proceedings of the Cambridge Philosophical Society",
+          "issn_l": "0305-0041",
+          "issn": [
+            "0305-0041",
+            "1469-8064"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-c",
+            "jufo-2",
+            "norway-1",
+            "poland-100",
+            "russia-white-list-2"
+          ],
+          "host_organization": "https://openalex.org/P4310311721",
+          "host_organization_name": "Cambridge University Press",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310311721",
+            "https://openalex.org/P4310311702"
+          ],
+          "host_organization_lineage_names": [
+            "Cambridge University Press",
+            "University of Cambridge"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Mathematical Proceedings of the Cambridge Philosophical Society",
+        "raw_type": "journal-article"
+      },
+      "type": "article"
+    },
+    {
+      "display_name": "On a rigidity property for quadratic gauss sums",
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.1112/mtk.70061",
+      "id": "https://openalex.org/W4416558553",
+      "primary_location": {
+        "id": "doi:10.1112/mtk.70061",
+        "doi": "https://doi.org/10.1112/mtk.70061",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1112/mtk.70061",
+        "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1112/mtk.70061",
+        "source": {
+          "id": "https://openalex.org/S87963603",
+          "display_name": "Mathematika",
+          "issn_l": "0025-5793",
+          "issn": [
+            "0025-5793",
+            "2041-7942"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-scientific",
+            "cwts-core",
+            "dongbi-c",
+            "jufo-1",
+            "norway-1",
+            "poland-100",
+            "russia-white-list-2"
+          ],
+          "host_organization": "https://openalex.org/P4310320595",
+          "host_organization_name": "Wiley",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320595"
+          ],
+          "host_organization_lineage_names": [
+            "Wiley"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Mathematika",
+        "raw_type": "journal-article"
+      },
+      "type": "article"
+    },
+    {
+      "display_name": "The Symmetric Series of Multiples of Primes",
+      "publication_year": 2022,
+      "doi": "https://doi.org/10.4236/apm.2022.123014",
+      "id": "https://openalex.org/W4226301313",
+      "primary_location": {
+        "id": "doi:10.4236/apm.2022.123014",
+        "doi": "https://doi.org/10.4236/apm.2022.123014",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.4236/apm.2022.123014",
+        "pdf_url": "https://www.scirp.org/journal/PaperDownload.aspx?paperID=115975",
+        "source": {
+          "id": "https://openalex.org/S2764560593",
+          "display_name": "Advances in Pure Mathematics",
+          "issn_l": "2160-0384",
+          "issn": [
+            "2160-0384",
+            "2160-0368"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core"
+          ],
+          "host_organization": "https://openalex.org/P4310320480",
+          "host_organization_name": "Scientific Research Publishing",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320480"
+          ],
+          "host_organization_lineage_names": [
+            "Scientific Research Publishing"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Advances in Pure Mathematics",
+        "raw_type": "journal-article"
+      },
+      "type": "article"
+    },
+    {
+      "display_name": "Solved and unsolved problems",
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.4171/mag/127",
+      "id": "https://openalex.org/W4353066986",
+      "primary_location": {
+        "id": "doi:10.4171/mag/127",
+        "doi": "https://doi.org/10.4171/mag/127",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.4171/mag/127",
+        "pdf_url": "https://ems.press/content/serial-article-files/27040",
+        "source": {
+          "id": "https://openalex.org/S4210237361",
+          "display_name": "European Mathematical Society Magazine",
+          "issn_l": "2747-7894",
+          "issn": [
+            "2747-7894",
+            "2747-7908"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core"
+          ],
+          "host_organization": "https://openalex.org/I4389425263",
+          "host_organization_name": "EMS Press",
+          "host_organization_lineage": [
+            "https://openalex.org/I4389425263"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "European Mathematical Society Magazine",
+        "raw_type": "journal-article"
+      },
+      "type": "article"
+    },
+    {
+      "display_name": "Prime Distribution and Siegel Zeroes",
+      "publication_year": 2023,
+      "doi": "https://doi.org/10.48550/arxiv.2311.12470",
+      "id": "https://openalex.org/W4388927860",
+      "primary_location": {
+        "id": "pmh:oai:arXiv.org:2311.12470",
+        "doi": "https://doi.org/10.48550/arxiv.2311.12470",
+        "is_oa": true,
+        "landing_page_url": "http://arxiv.org/abs/2311.12470",
+        "pdf_url": "https://arxiv.org/pdf/2311.12470",
+        "source": {
+          "id": "https://openalex.org/S4306400194",
+          "display_name": "arXiv",
+          "issn_l": "2331-8422",
+          "issn": [
+            "2331-8422"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4402554005",
+          "host_organization_name": "arXiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4402554005"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "text"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "The Feit-Thompson Conjecture: An Example for Mathematical Research Based on Contradictory Sources",
+      "publication_year": 2024,
+      "doi": "https://doi.org/10.20944/preprints202403.1214.v1",
+      "id": "https://openalex.org/W4393151306",
+      "primary_location": {
+        "id": "doi:10.20944/preprints202403.1214.v1",
+        "doi": "https://doi.org/10.20944/preprints202403.1214.v1",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.20944/preprints202403.1214.v1",
+        "pdf_url": "https://www.preprints.org/manuscript/202403.1214/v1/download",
+        "source": {
+          "id": "https://openalex.org/S6309402219",
+          "display_name": "Preprints.org",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/P4310310987",
+          "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310310987"
+          ],
+          "host_organization_lineage_names": [
+            "Multidisciplinary Digital Publishing Institute"
+          ],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "posted-content"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Empirical and Analytical Observations on Twin Prime Distribution via Quadratic Interval Partitioning",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.19646863",
+      "id": "https://openalex.org/W7154917815",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.19646863",
+        "doi": "https://doi.org/10.5281/zenodo.19646863",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.19646863",
+        "pdf_url": "https://zenodo.org/records/20134120/files/twin_primes_rev1.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Diophantine approximation by primes and Landau--Siegel zeros",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2609.30207",
+      "id": "https://openalex.org/W7214326821",
+      "primary_location": {
+        "id": "pmh:oai:arXiv.org:2609.30207",
+        "doi": "https://doi.org/10.48550/arxiv.2609.30207",
+        "is_oa": true,
+        "landing_page_url": "https://arxiv.org/abs/2609.30207",
+        "pdf_url": "https://arxiv.org/pdf/2609.30207",
+        "source": {
+          "id": "https://openalex.org/S4306400194",
+          "display_name": "arXiv",
+          "issn_l": "2331-8422",
+          "issn": [
+            "2331-8422"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4402554005",
+          "host_organization_name": "arXiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4402554005"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "text"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "A Finite-Euler PIHR Program for the Binary Goldbach Conjecture",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.22954927",
+      "id": "https://openalex.org/W7214382076",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.22954927",
+        "doi": "https://doi.org/10.5281/zenodo.22954927",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.22954927",
+        "pdf_url": "https://zenodo.org/records/22954928/files/PIHR-GOLDBACH-01.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Quadratic Certificate Dispersion and Sifted Fixed-Shift Liouville Cancellation in the Binary Goldbach Problem (PIHR-Goldbach-VII) Progress Beyond the Marked-Switching and Terminal-Curvature Audits",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.23011046",
+      "id": "https://openalex.org/W7214594330",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.23011046",
+        "doi": "https://doi.org/10.5281/zenodo.23011046",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.23011046",
+        "pdf_url": "https://zenodo.org/records/23011047/files/PIHR-GOLDBACH-VII.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Endpoint Möbius Dispersion and a Logarithmic Closure Candidate for the Binary Goldbach Problem (PIHR-Goldbach XVIII) Progress Beyond Gold-17: From the Four-Weight Determinant Barrier to Local Möbius–BDH Energy, Prime–Möbius Dispersion, and a Polylogarithmic Averaged-Elliott Endpoint",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.23080719",
+      "id": "https://openalex.org/W7215082955",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.23080719",
+        "doi": "https://doi.org/10.5281/zenodo.23080719",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.23080719",
+        "pdf_url": "https://zenodo.org/records/23080720/files/Gold18.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Localized Partial-Gauss Transfer, Semiprime Kloosterman Coverage, and the Remaining Structured-Sieve Ledger in the Binary Goldbach Problem (PIHR-Goldach-XX) Progress Beyond PIHR–GOLDBACH XIX: From Endpoint Coefficient-Preserving Transfer to a Localized Partial-Gauss Closure Candidate",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.23104897",
+      "id": "https://openalex.org/W7215910451",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.23104897",
+        "doi": "https://doi.org/10.5281/zenodo.23104897",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.23104897",
+        "pdf_url": "https://zenodo.org/records/23104898/files/Gold20.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Endpoint Coefficient-Preserving Kloosterman Transfer and the Return to Signed Determinant Geometry in the Binary Goldbach Problem (PIHR-Goldbach-XIX) Progress Beyond Gold-18: From Logarithmic Endpoint Möbius Dispersion to a Hybrid Gold-17/Gold-18 Kloosterman Closure Candidate",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.23104823",
+      "id": "https://openalex.org/W7216087521",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.23104823",
+        "doi": "https://doi.org/10.5281/zenodo.23104823",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.23104823",
+        "pdf_url": "https://zenodo.org/records/23104824/files/PIHR-GOLDBACH-XIX.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Exceptional-Centered Reciprocal Transport, Lacunary Decomposition, and the Subquadratic Residual Frontier in the Binary Goldbach Problem (PIHR-Goldbach-XXIV) Progress Beyond PIHR–GOLDBACH XXIII and the Current Narrowest Proof Candidate",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.23155047",
+      "id": "https://openalex.org/W7220362455",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.23155047",
+        "doi": "https://doi.org/10.5281/zenodo.23155047",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.23155047",
+        "pdf_url": "https://zenodo.org/records/23155048/files/Gold24.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Ultra-Exceptional Residual–Four-Möbius Coupling, the 1/10 Conductor Frontier, and the Current Narrowest Candidate for Binary Goldbach (PIHR-Goldbach-XXIII) Progress Beyond PIHR–GOLDBACH XXII: From Reciprocal-Pair Closure to an Exceptional-Character Endpoint Problem",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.23154954",
+      "id": "https://openalex.org/W7220465131",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.23154954",
+        "doi": "https://doi.org/10.5281/zenodo.23154954",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.23154954",
+        "pdf_url": "https://zenodo.org/records/23154955/files/Gold23.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Signed prime complement correlations and the PIHR continuation of PIHR-Goldbach-XXV (PIHR-Goldbach-XXVI)",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.23155127",
+      "id": "https://openalex.org/W7220472281",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.23155127",
+        "doi": "https://doi.org/10.5281/zenodo.23155127",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.23155127",
+        "pdf_url": "https://zenodo.org/records/23155128/files/Gold-26.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Prime–Central-P_3 Separation, Long-Divisor Möbius Inversion, and the Narrowest Remaining Parity Barrier in Binary Goldbach (PIHR-Goldbach XXVII) Progress Beyond PIHR–GOLDBACH XXVI and the Current Strongest Proof Candidate",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.23215114",
+      "id": "https://openalex.org/W7220943209",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.23215114",
+        "doi": "https://doi.org/10.5281/zenodo.23215114",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.23215114",
+        "pdf_url": "https://zenodo.org/records/23215115/files/Gold-27.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "A Potential End-to-End Proof Architecture for Binary Goldbach: From the Explicit Long-Divisor Remainder to Packet Closure, Prime-Sensitive Ratio Energy, and the Remaining Certification Problem",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.23312949",
+      "id": "https://openalex.org/W7221562815",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.23312949",
+        "doi": "https://doi.org/10.5281/zenodo.23312949",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.23312949",
+        "pdf_url": "https://zenodo.org/records/23312950/files/GOLD-35.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Centered Prime-Modulus Sparsity, Exhaustive HB6 Packet Closure, and the Final Candidate Proof Chain for Binary Goldbach",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.23313667",
+      "id": "https://openalex.org/W7221572274",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.23313667",
+        "doi": "https://doi.org/10.5281/zenodo.23313667",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.23313667",
+        "pdf_url": "https://zenodo.org/records/23313668/files/GOLD-36.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Signed Type-II Routing, Approximate Factorability, and the Current Candidate Proof Chain for Binary Goldbach (PIHR-Goldbach-XXXVII)",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.23362276",
+      "id": "https://openalex.org/W7221821000",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.23362276",
+        "doi": "https://doi.org/10.5281/zenodo.23362276",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.23362276",
+        "pdf_url": "https://zenodo.org/records/23362277/files/GOLD-37.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Prime-Marked Reciprocal Dispersion for Binary Goldbach: Exact Heath-Brown Reassembly, Local Four-Form Covariance, High-Frequency Fourier Analysis, and the Outstanding Signed Long-Modulus Estimate (PIHR-Gold-45)",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.23728846",
+      "id": "https://openalex.org/W7224115741",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.23728846",
+        "doi": "https://doi.org/10.5281/zenodo.23728846",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.23728846",
+        "pdf_url": "https://zenodo.org/records/23728847/files/PIHR-GOLD-45.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Conditional approaches to the binary Goldbach problem: distribution hypotheses and spectral reformulations",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.24219322",
+      "id": "https://openalex.org/W7232204970",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.24219322",
+        "doi": "https://doi.org/10.5281/zenodo.24219322",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.24219322",
+        "pdf_url": "https://zenodo.org/records/24219323/files/goldbach_survey_v1.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Sign changes of Kloosterman sums",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2612.24239",
+      "id": "https://openalex.org/W7252577210",
+      "primary_location": {
+        "id": "pmh:oai:arXiv.org:2612.24239",
+        "doi": "https://doi.org/10.48550/arxiv.2612.24239",
+        "is_oa": true,
+        "landing_page_url": "https://arxiv.org/abs/2612.24239",
+        "pdf_url": "https://arxiv.org/pdf/2612.24239",
+        "source": {
+          "id": "https://openalex.org/S4306400194",
+          "display_name": "arXiv",
+          "issn_l": "2331-8422",
+          "issn": [
+            "2331-8422"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4402554005",
+          "host_organization_name": "arXiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4402554005"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "text"
+      },
+      "type": "preprint"
+    }
+  ]
+}

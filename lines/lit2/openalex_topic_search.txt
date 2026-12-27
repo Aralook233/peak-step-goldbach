@@ -1,0 +1,109 @@
+
+Q Goldbach representations correlation shifts count 454
+2026 | Covering Smooth Numbers to Uncover Goldbach and Lemoine Representations | https://doi.org/10.5281/zenodo.18251997 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | Variance of Goldbach representations in residue classes | https://doi.org/10.5281/zenodo.23695347 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | Natural Numbers in Four Representations: Exploring Goldbach's Conjecture | https://doi.org/10.5281/zenodo.23538327 | Zenodo (CERN European Organization for Nuclear Research)
+2025 | Refinements of the Ternary Goldbach Theorem: Representations with Constrained Pair Sums | https://doi.org/10.5281/zenodo.18037429 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | Goldbach representations at the e^? ln ln m scale: primorial domination, double-exponential tails, and shifted-prime moments | https://doi.org/10.5281/zenodo.24414812 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | Rays and Gaps: Almost-All Goldbach Theorems for Consecutive and Shifted Primes | https://doi.org/10.20944/preprints202610.0437.v2 | Preprints.org
+2026 | A Cubic Prime Minorant and the Remaining Correlation in Binary Goldbach | https://doi.org/10.5281/zenodo.23477013 | Zenodo (CERN European Organization for Nuclear Research)
+2025 | The Goldbach Comet Revisited: Density, Obstruction, and the ????? Framework for an Analytic Explanation of Goldbach?s Conjecture | https://doi.org/10.20944/preprints202512.1469.v1 | Preprints.org
+2025 | Structural Analytic Theory of Goldbach Representations: Euler Kernels, Heat-Trace Asymptotics, and Tauberian Inversion | https://doi.org/10.5281/zenodo.17765721 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | One-Step Fermat Factorization and Goldbach Representations with Almost-Equal Summands in Square-Centered Intervals | https://doi.org/10.5281/zenodo.21753144 | Zenodo (CERN European Organization for Nuclear Research)
+
+Q Goldbach representations arithmetic progressions correlation count 198
+2026 | Extremely Asymmetric Binary Goldbach in Arithmetic Progressions | https://doi.org/10.5281/zenodo.24652285 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | Two-sided deviations in Goldbach's formula on arithmetic progressions under GRH | https://doi.org/10.5281/zenodo.24701240 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | Variance of Goldbach representations in residue classes | https://doi.org/10.5281/zenodo.23695347 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | Restricted Goldbach Sums in Arithmetic Progressions II: Almost-All Theorems and a Shifted-Prime Limit Law | https://doi.org/10.20944/preprints202607.2077.v10 | Preprints.org
+2026 | Chebyshev's Bias in Goldbach's Comet: the Residue-Class Split of Goldbach Representations and the Zeros of L(s, ???) | https://doi.org/10.5281/zenodo.23432650 | Zenodo (CERN European Organization for Nuclear Research)
+2023 | ON AN AVERAGE GOLDBACH REPRESENTATION FORMULA OF FUJII | https://doi.org/10.1017/nmj.2022.44 | Nagoya Mathematical Journal
+2026 | Covering Smooth Numbers to Uncover Goldbach and Lemoine Representations | https://doi.org/10.5281/zenodo.18251997 | Zenodo (CERN European Organization for Nuclear Research)
+2024 | The average number of Goldbach representations and Zero-free regions of the Riemann zeta function | https://doi.org/10.1142/s1793042125500150 | International Journal of Number Theory
+2025 | The Superiority of Hilbert Arithmetic for Prime Number Theory: I Goldbach's conjecture proved in Hilbert arithmetic | https://doi.org/10.33774/coe-2025-0ctx8 | None
+2026 | One-Sided Goldbach Bounds and the Zeros of the Riemann Zeta Function | https://doi.org/10.83249/909m-1s40 | alphaXiv
+ERR The read operation timed out
+
+Q uniform Hardy-Littlewood prime k tuples growing shifts count 213
+2026 | A Poisson law for primes p with p - k! prime, conditional on the Hardy-Littlewood conjecture | https://doi.org/10.5281/zenodo.24660290 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | On the Hardy--Littlewood--Chowla conjecture | https://doi.org/10.48550/arxiv.2610.20242 | arXiv
+2026 | Hardy--Littlewood tuples in polynomial and skew polynomial rings over fixed finite fields | https://doi.org/10.5281/zenodo.25398922 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | Two-sided deviations in the prime-pair formula of Hardy and Littlewood, for differences in arithmetic progressions, under GRH | https://doi.org/10.5281/zenodo.24890954 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | The Second Hardy?Littlewood Conjecture, ?(a) + ?(b) ? ?(a + b): Extended Results and New Perspectives | https://doi.org/10.5281/zenodo.25054127 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | A Master Conjecture Unifying the Hardy?Littlewood Prime Pair Conjecture and the Strong Goldbach Conjecture: Partial Results | https://doi.org/10.5281/zenodo.23165924 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | A Master Conjecture Unifying the Prime Number Theorem, the Hardy?Littlewood Prime Pair Conjecture, and the Strong Goldbach Conjecture: Partial Results | https://doi.org/10.5281/zenodo.22938996 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | Prime gaps from the typical to the record: a pre-registered test of the Hardy?Littlewood conjectures in 4.8 billion primes to 3?10^18 and the maximal gaps to 10^20 | https://doi.org/10.5281/zenodo.24982413 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | Erd?s Problem 257 Fails under a Uniform Hardy?Littlewood Conjecture: Almost All Surviving Rationals Are Subsums | https://doi.org/10.5281/zenodo.25426219 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | Primes p for which p+2 is a prime times eight small primes: a bilinear estimate at a fixed shift with marking primes of polylogarithmic size | https://doi.org/10.5281/zenodo.24891414 | Zenodo (CERN European Organization for Nuclear Research)
+
+Q prime tuples large shifts asymptotics count 4341
+2024 | On Existence of Prime K-Tuples Conjecture for Positive Proportion of Admissible K-Tuples | https://doi.org/10.21123/bsj.2023.8635 | Baghdad Science Journal
+2026 | Generalization of the Hardy-Littlewood conjecture to almost-prime number tuples | https://doi.org/10.13140/rg.2.2.20385.67681 | arXiv
+2021 | Averages of the M?bius Function on Shifted Primes | https://doi.org/10.1093/qmath/haab054 | The Quarterly Journal of Mathematics
+2026 | The h-Sieve: A hybrid weight approach to prime tuples | https://doi.org/10.5281/zenodo.18981266 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | Shifted primes in arithmetic progressions to large moduli with linear sieve remainder weights | https://doi.org/10.5281/zenodo.23615525 | Zenodo (CERN European Organization for Nuclear Research)
+2024 | The convergence of an alternating series of Erd?s, assuming the Hardy?Littlewood prime tuples conjecture | https://doi.org/10.1090/cams/29 | Communications of the American Mathematical Society
+2020 | Multidimensional Schinzel-type theorems for multiplicative functions near prime tuples | https://doi.org/10.1016/j.jnt.2020.09.012 | Journal of Number Theory
+2026 | A Weighted Singular-Series Asymptotic for Translated Twin Prime Pairs | https://doi.org/10.5281/zenodo.24573212 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | Primes p for which p+2 is a prime times eight small primes: a bilinear estimate at a fixed shift with marking primes of polylogarithmic size | https://doi.org/10.5281/zenodo.24891414 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | Primes p for which p+2 is a prime times seven small primes: a bilinear estimate at a fixed shift with marking primes of polylogarithmic size | https://doi.org/10.5281/zenodo.24891413 | Zenodo (CERN European Organization for Nuclear Research)
+
+Q Goldbach short intervals log squared count 730
+2026 | On Goldbach numbers in short intervals | https://doi.org/10.1007/s40993-026-00767-6 | Research in Number Theory
+2023 | Waring?Goldbach problem in short intervals | https://doi.org/10.1007/s11856-023-2590-9 | Israel Journal of Mathematics
+2026 | One-Step Fermat Factorization and Goldbach Representations with Almost-Equal Summands in Square-Centered Intervals | https://doi.org/10.5281/zenodo.21753144 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | Goldbach representations in short intervals: local singular series and a GRH mean-square bound | https://doi.org/10.5281/zenodo.24593785 | Zenodo (CERN European Organization for Nuclear Research)
+2021 | Waring?Goldbach Problem of Even Powers in Short Intervals | https://doi.org/10.1155/2021/9693218 | Journal of Mathematics
+2023 | Siegel Zeros, Twin Primes, Goldbach?s Conjecture, and Primes in Short Intervals | https://doi.org/10.1093/imrn/rnad069 | International Mathematics Research Notices
+2026 | Goldbach numbers in intervals shorter than log? x under the Riemann Hypothesis | https://doi.org/10.5281/zenodo.25163373 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | A power saving in the mean square of Goldbach's formula | https://doi.org/10.5281/zenodo.25265904 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | Goldbach numbers in intervals of length 4.45 log? x under the Riemann Hypothesis | https://doi.org/10.5281/zenodo.25162630 | Hexagon
+2023 | Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier | https://doi.org/10.48550/arxiv.2309.08522 | arXiv
+
+Q Goldbach primes arithmetic progressions count 1109
+2025 | The ternary Goldbach problem with primes in arithmetic progressions modulus prime numbers | https://doi.org/10.3934/math.20251353 | AIMS Mathematics
+2023 | Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier | https://doi.org/10.48550/arxiv.2309.08522 | arXiv
+2026 | MODULAR OBSTRUCTIONS AND CONSTANT DENSITY FAILURE PHENOMENA IN ARITHMETIC PROGRESSIONS OF SHIFTED GOLDBACH PRIMES. | https://doi.org/10.5281/zenodo.19226971 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | Restricted Goldbach Sums in Arithmetic Progressions II: Almost-All Theorems and a Shifted-Prime Limit Law | https://doi.org/10.20944/preprints202607.2077.v10 | Preprints.org
+2026 | A MODULAR STRUCTURE THEOREM FOR GOLDBACH REPRESENTATIONS AND A COMPUTATIONAL STUDY OF SHIFT-PROPAGATING PRIME PAIRS IN THE ARITHMETIC PROGRESSION n?8 (mod 30). | https://doi.org/10.5281/zenodo.20114955 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | Power Sum Divisibility, the Proton Lattice Position, and the Erd?s-Moser Framework Through the 144 Harmonic Egyptian Fractions, Goldbach Decompositions, Collatz Sequences, Prime Gaps, and Arithmetic Progressions Through the 144-Lattice | https://doi.org/10.5281/zenodo.19834589 | Zenodo (CERN European Organization for Nuclear Research)
+2022 | The Goldbach Conjecture With Summands In Arithmetic Progressions | https://doi.org/10.1093/qmath/haac008 | The Quarterly Journal of Mathematics
+2020 | Asymptotics of Goldbach representations | https://doi.org/10.2969/aspm/08410001 | Advanced studies in pure mathematics
+2026 | Extremely Asymmetric Binary Goldbach in Arithmetic Progressions | https://doi.org/10.5281/zenodo.24652285 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | Bounded-Error Goldbach Capture by Maynard Prime Clusters | https://doi.org/10.5281/zenodo.23110684 | Zenodo (CERN European Organization for Nuclear Research)
+
+Q Goldbach representations gap distribution count 774
+2020 | Asymptotics of Goldbach representations | https://doi.org/10.2969/aspm/08410001 | Advanced studies in pure mathematics
+2025 | The Goldbach Comet Revisited: Density, Obstruction, and the ????? Framework for an Analytic Explanation of Goldbach?s Conjecture | https://doi.org/10.20944/preprints202512.1469.v1 | Preprints.org
+2026 | Goldbach Representations in Quantum Optics and Metrology | https://doi.org/10.48550/arxiv.2610.38675 | arXiv
+2026 | Canonical-root factor search for Goldbach representations | https://doi.org/10.5281/zenodo.22551655 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | Goldbach Representations with a Summand in a Bounded Prime Cluster | https://doi.org/10.5281/zenodo.23101289 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | A Computational Analysis of Goldbach Representations: Frequency, Normalization, and Empirical Patterns | https://doi.org/10.35629/0743-12110118 | Journal of Research in Applied Mathematics
+2023 | ON AN AVERAGE GOLDBACH REPRESENTATION FORMULA OF FUJII | https://doi.org/10.1017/nmj.2022.44 | Nagoya Mathematical Journal
+2026 | Prime-Gap Types, Crossed Rescues, and the Limits of a Multitype Induction for Goldbach Representations | https://doi.org/10.5281/zenodo.23463940 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | The Balanced Goldbach Radius: Distribution and Records of the Nearest-to-Center Representation | https://doi.org/10.5281/zenodo.22212552 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | A Logarithmic Window Algorithm for Constructive Goldbach Representations near the Centre of Large Even Integersc | https://doi.org/10.17352/amp.000194 | Annals of Mathematics and Physics
+
+Q reflection symmetry Goldbach representations gaps prime pairs count 89
+2025 | Goldbach?s Conjecture as a Direct Deduction of Dynamic Symmetry and Invariant Prime Windows | https://doi.org/10.20944/preprints202512.1839.v1 | Preprints.org
+2025 | Absolute Analytical Proof of Goldbach?s Conjecture through the Curvature of Prime Density ? The ?-Symmetry Theorem | https://doi.org/10.20944/preprints202510.1752.v1 | Preprints.org
+2026 | The ?-Eigengeometry of Prime Pairs | https://doi.org/10.5281/zenodo.18421417 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | A Master Conjecture Unifying the Hardy?Littlewood Prime Pair Conjecture and the Strong Goldbach Conjecture: Partial Results | https://doi.org/10.5281/zenodo.23165924 | Zenodo (CERN European Organization for Nuclear Research)
+2025 | Analytic Resolution of Goldbach?s Strong Conjecture Through the Circle Symmetry and the ??Overlap Law | https://doi.org/10.20944/preprints202511.0120.v1 | Preprints.org
+2025 | The ?-Symmetry Principle: A Definitive Analytic Resolution of Goldbach?s Conjecture | https://doi.org/10.20944/preprints202511.0760.v1 | Preprints.org
+2026 | Goldbach's Conjecture as an Antipode Axiom on Cross-Polytopes | https://doi.org/10.5281/zenodo.21025843 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | A Master Conjecture Unifying the Prime Number Theorem, the Hardy?Littlewood Prime Pair Conjecture, and the Strong Goldbach Conjecture: Partial Results | https://doi.org/10.5281/zenodo.22938996 | Zenodo (CERN European Organization for Nuclear Research)
+2025 | The Black and White Rabbits Model: A Dynamic Symmetry Framework for the Resolution of Goldbach?s Conjecture | https://doi.org/10.20944/preprints202510.1324.v1 | Preprints.org
+2026 | Sexagesimal Harmonic Analysis of Prime Gap Resonances: A Proof of the Twin Prime Conjecture using the AAS | https://doi.org/10.5281/zenodo.23046403 | Zenodo (CERN European Organization for Nuclear Research)
+
+Q bounded gaps between Goldbach primes count 1565
+2026 | Bounded gaps between Goldbach primes for almost all even numbers | None | Hexagon
+2026 | Small gaps between Goldbach primes | https://doi.org/10.4064/aa251203-27-9 | Acta Arithmetica
+2025 | On the Connections between Goldbach Conjecture and Prime Number Theorem | https://doi.org/10.4236/apm.2025.156020 | Advances in Pure Mathematics
+2026 | Prime-Gap Types, Crossed Rescues, and the Limits of a Multitype Induction for Goldbach Representations | https://doi.org/10.5281/zenodo.23463940 | Zenodo (CERN European Organization for Nuclear Research)
+2026 | Spectral Gap Operators on the Logarithmic Prime Lattice: Theorems, Mass Gap, and Applications to Goldbach Conjecture | https://doi.org/10.5281/zenodo.19667054 | Zenodo (CERN European Organization for Nuclear Research)
+2021 | Goldbach Conjecture, Twin Primes Conjecture, and Bounded Gap Theorem in the Language of Number Theory | https://doi.org/10.31219/osf.io/u45y3 | OSF Preprints (OSF Preprints)
+2026 | Goldbach Representations with a Summand in a Bounded Prime Cluster | https://doi.org/10.5281/zenodo.23101289 | Zenodo (CERN European Organization for Nuclear Research)
+2025 | A Centered Geometric Framework for the Distinct-Prime Goldbach Problem | https://doi.org/10.20944/preprints202511.0701.v8 | Preprints.org
+2025 | Proving Goldbach's Strong Conjecture by Analyzing Gaps Between Prime Numbers and their Digits | https://doi.org/10.33140/jmtcm.04.01.04 | Journal of Mathematical Techniques and Computational Mathematics
+2026 | Bounded-Error Goldbach Capture by Maynard Prime Clusters | https://doi.org/10.5281/zenodo.23110684 | Zenodo (CERN European Organization for Nuclear Research)

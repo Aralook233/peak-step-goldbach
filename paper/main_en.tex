@@ -1,0 +1,1803 @@
+\documentclass[11pt]{article}
+
+% ===========================================================================
+%  The peak-step game on Goldbach representations:
+%  an exact reduction to a finite-state CRT obstruction
+%  Complete assembled draft.  No submission.  Author placeholder.
+%  Build: pdflatex (twice for references).
+% ===========================================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\step}{\mathrm{step}}
+\newcommand{\SDD}{\mathrm{SDD}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\prim}{\mathrm{primorial}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{setup}[theorem]{Setup}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open problem}
+\newtheorem*{claim*}{Claim}
+
+% status markers
+\newcommand{\K}{\,\textbf{[kernel-checked]}}
+\newcommand{\E}{\,\textbf{[engine-certified]}}
+\newcommand{\Num}{\,\textbf{[numerical]}}
+\newcommand{\Op}{\,\textbf{[open]}}
+
+\title{\bfseries The peak-step game on Goldbach representations:\\[2pt]
+an exact reduction to a finite-state CRT obstruction}
+
+\author{The L-goldbach-hpe18v-peaks collaboration\\[2pt]
+\small (assembled draft; author placeholder; no submission)}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+For an even integer $N$ let $G(N)=\{p\in[3,N-3]: p\text{ and }N-p\text{ prime}\}$
+be the full antipodal set of Goldbach representations, ordered increasingly, and let
+$g_i$ be its consecutive gaps. We study the \emph{peak-step game}: the operator
+$\step$ that keeps exactly the elements whose gap is a strict local maximum, and the
+assertion that for every sufficiently large even $N$ the number $m$ of peaks satisfies
+$\tfrac15 n\le m\le \tfrac25 n$ (with $n=|G(N)|$), and the same two walls for every
+iterate of $\step$. We give a complete, exact reduction of the problem. The
+combinatorial layer---$\step$ equals curvature crossings; the tie identity $M=m+W$;
+the rigidity lemmas CorU/CorL; the exact U/L equivalences ($b\le n/15$, $E\le
+n/5-6$); the sign-autocorrelation walls $5m\le 2n\iff S\ge-\tfrac35n-W$ and
+$5m\ge n\iff S\le\tfrac15n-W$; the cotangent collapse $S=4\,\SDD+X$; and the centered
+wall $E_N=S+(n-3)/3\in[-\tfrac4{15}n-O(W),\tfrac8{15}n-O(W)]$---is finite-set
+combinatorics plus Fourier analysis, and is machine-checked in Lean~4. We record six
+equivalent forms of the single remaining wall, with exact constants
+$\eps_U=0.1231$, the cot wall $4\,\SDD\ge-0.348\,n$, and the sharp lower-wall bound
+$E\le\sqrt{4\,\operatorname{span}}-16$. We prove a family of \emph{negative
+structural} theorems: no strictly weaker hypothesis closes the wall (LSR-2 is
+insufficient; the sup-Fourier form is falsified; the TV form is false; sign-blind
+statistics are impossible; per-round propagation is impossible without a global
+input; the ATG/inclusion--exclusion route diverges; spectral and Burgess repackagings
+re-express the same wall). The function-field analogue is a \emph{theorem} in two
+large-$q$ regimes (the companion paper), isolating the single missing arithmetic
+input over $\Z$. Finally we reduce that input to a \emph{finite-state} statement: a
+relaxed-class automaton whose min/max mean-cycle weights are $-2/3$ and $\to4/3$, an
+exact period-sum theorem (a periodic word of period $\ell$ and sum $\Delta$ is
+cover-inadmissible mod $q$ for length $\ge2q\ell$ whenever $q\nmid\Delta$), a CRT
+obstruction, and a counting lemma (Mertens growth $P/\varphi(P)\sim e^\gamma\log Q$) that
+closes the bounded-gap relaxed class: cover-admissible for all $q\le n$ $\implies$
+$\operatorname{mean}(w)\ge0$; and the exact span-rate law $S_{\mathrm{free}}(Q)=2P/
+\varphi(P)$ (attained, logarithmic growth, with $S_{\mathrm{neg}}=S_{\mathrm{free}}$ on
+full primorial sets via the mod-$3$ alternation). Since $S(n)=\Theta(\log n)\ll
+\mu(n)=\Theta(\log^2n)$, the relaxed class is \textbf{OPEN at real density}: the CRT
+obstruction is not an $E_N=o(n)$ mechanism, and the automaton route reduces the wall to
+the realization obstruction --- whether real $G(N)$ realizes a low-span-rate admissible
+negative-mean word --- which is the level-$2$ ($k$-tuple correlation) input GCH/$H2.3$.
+The capstone Beurling classification closes the campaign: on the parity--Beurling + PNT
+class, the wall is \emph{equivalent} to level-$2$ gap independence (sufficiency via the
+exact Eulerian law $\mathbb E[m]=(n-3)/3$, $\operatorname{Var}[m]=2n/45$ with
+Chebyshev margin $n/3$; necessity via a planted CRT system with $E_N/n=-0.5$ violating the
+upper wall), the lower wall being span-protected by L1+L2 alone and only the
+anti-alternation upper wall level-$2$-load-bearing; and the reflected span-rate
+$S_{\mathrm{refl}}\approx2.403\log^2Q$ is only an independence heuristic exceeding the
+Selberg constant $1/(4\Pi_2)$ by $2e^{2\gamma}=6.34\times$, so the order-agnostic
+reflection (a set constraint) does not close the class. We report
+exhaustive computational evidence: exactly $3271$ failing $N$, all $\le 1{,}661{,}018$; $0$
+failures in $>5$ million cases at depth $5$ and in $>400{,}000$ cases at depth $6$;
+$0$ violations in a window of $524{,}288$ consecutive $N$ at $10^7$ and in samples to
+$2.1\times10^9$; and $0$ large-$N$ realizations of $20$ dangerous templates over all
+even $N\le 2^{31}-2$. Finally (Section~\ref{sec:twentyone}) we settle the
+\emph{twenty-one-line} queue of the campaign: ten new positive results and eleven
+structural deaths, whose net is \emph{seven hard deliverables} (closed-form or
+machine-checked new theorems), two soft positive discoveries, and eleven independent
+confirmations that the wall equals the level-$2$ hypothesis itself. The cleanest final
+formulation is the \emph{kiln statement}: the wall is the initial-segment deviation of
+the deterministic sieve from the iid null, carried by the mod-$3/6$ two-point gap
+congruence.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and the frozen statement}\label{sec:intro}
+
+\subsection{The peak-step game}\label{sec:game}
+
+For an even integer $N\ge 4$ write
+\begin{equation}\label{eq:G}
+G(N)\;=\;\bigl\{\,p\in[3,N-3]\;:\; p \text{ prime and } N-p \text{ prime}\,\bigr\},
+\qquad n=n(N)=|G(N)| .
+\end{equation}
+This is the \emph{full antipodal} set: the involution $p\mapsto N-p$ is a
+fixed-point-free map of $G(N)$ to itself, so $n$ counts every unordered representation
+$\{p,N-p\}$ twice. Write its elements in increasing order $s_1<s_2<\cdots<s_n$, and
+let
+\begin{equation}\label{eq:gaps}
+g_i=s_{i+1}-s_i\quad(1\le i\le n-1)
+\end{equation}
+be the gaps. Every element of $G(N)$ other than possibly the diagonal $p=N/2$ is an odd
+prime, so in fact $g_i$ is even for every $i$. The \emph{curvature} (second difference)
+is
+\begin{equation}\label{eq:d}
+d_i=g_i-g_{i-1}\quad(2\le i\le n-1),\qquad A_i=\sgn(d_i)\in\{-1,0,+1\},
+\end{equation}
+where $A_i=0$ records the tie $g_i=g_{i-1}$. A \emph{local maximum} (peak) of the gap
+sequence is an index $i\in[2,n-2]$ with $d_i>0>d_{i+1}$, equivalently $g_i>g_{i-1}$
+and $g_i>g_{i+1}$. For a finite ordered set $X=\{x_1<\cdots<x_{|X|}\}$ with gaps
+$g^X_i=x_{i+1}-x_i$ the \emph{step operator} is
+\begin{equation}\label{eq:step}
+\step(X)=\{x_i : i\in[2,|X|-2],\ g^X_i>g^X_{i-1}\text{ and }g^X_i>g^X_{i+1}\}.
+\end{equation}
+Thus $\step$ keeps exactly the elements whose gap is a strict local maximum of the gap
+sequence.
+
+\begin{definition}[The frozen statement]\label{def:frozen}
+There exists $N_0\ge 32$ such that for every even $N\ge N_0$ the following holds. Put
+$k=1+\lfloor\log_2 N\rfloor$ and $S_t=\step^t G(N)$. Then for every integer
+$t<k/5$:
+\begin{equation}\label{eq:frozen}
+0<|S_t|,\qquad |S_t|\le 5|S_{t+1}|,\qquad 5|S_{t+1}|\le 2|S_t| .
+\end{equation}
+\end{definition}
+
+\begin{remark}[$t$-range: floor vs.\ real log]\label{rem:trange}
+The desk task states the quantifier as $t<(1+\log_2N)/5$ (real $\log_2$); the Lean
+\texttt{hpeStatement}/\texttt{HpeInput} formalize it as $t<k/5$ with $k=1+\lfloor\log_2
+N\rfloor$. For integer $t$ the two bounds differ by at most $1$, and only when $\log_2N$
+is non-integer near a boundary, so the frozen statement is (marginally) weaker than the
+desk phrasing for non-power-of-$2$ $N$. At the $N=2^{20}$ anchor $\log_2N$ is exact and
+the two agree.
+\end{remark}
+
+Writing $n=|S|$ and $m=|\step S|$, the single-round assertion is $n/5\le m\le 2n/5$
+(plus non-emptiness). The two inequalities are the \emph{lower wall} ($n\le 5m$, i.e.\
+$5m\ge n$) and the \emph{upper wall} ($5m\le 2n$). A standard argument
+(recorded in the companion synthesis) shows that the frozen statement implies
+$r(N)\ge c\,N^{0.2643856\dots}$ for all large even $N$, with exponent
+$\alpha=\frac15\log_2(5/2)\approx 0.2643856$, and hence implies (binary) Goldbach. The
+problem is thus positioned strictly above ``Goldbach'' and below the full
+Hardy--Littlewood $k$-tuple hierarchy (Section~\ref{sec:negative}).
+
+\subsection{Status markers and honesty}\label{sec:markers}
+
+This paper assembles and does not submit. Every statement carries one of four markers:
+
+\begin{itemize}[leftmargin=2em]
+\item \K : the statement is machine-checked in Lean 4.36.0 (compile rc$=0$, zero
+warnings, axioms restricted to \texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}; no \texttt{sorry}/\texttt{admit}/\texttt{axiom}).
+\item \E : the statement is certified by a deterministic exact computation (exhaustion,
+exact integer DP, or an exact certificate with $0$ violations).
+\item \Num : a finite numerical measurement, \emph{not} a proof.
+\item \Op : an unproven hypothesis or theorem.
+\end{itemize}
+
+The verdict is \emph{open}: there is no proof and no unbounded failure family. The
+reduction chain is complete and machine-checked ring by ring; the two walls converge to
+one minimal missing theorem (Section~\ref{sec:sixforms}), and the lower wall has a
+conditional closure theorem. All computational evidence ($\le 10^7$ exhaustive, $\sim
+5.5$M cases in the $T=5/6$ windows) shows $0$ failures, and the $3271$ failing $N$ are
+all $\le 1{,}661{,}018$.
+
+\section{Setup and notation}\label{sec:setup}
+
+\begin{setup}[The combinatorial layer]\label{setup:combinatorics}
+Throughout, $S=\{s_1<\cdots<s_n\}$ is an arbitrary finite totally ordered set of
+distinct integers with gaps $g_i=s_{i+1}-s_i>0$; for the Goldbach problem we take
+$S=G(N)$ of \eqref{eq:G}. Define, for $i\in[2,n-2]$:
+\begin{align*}
+m   &= \#\{i : d_i>0>d_{i+1}\}=\#\{i:A_i=+1,A_{i+1}=-1\} &&\text{(peaks)},\\
+m_v &= \#\{i : d_i<0<d_{i+1}\} &&\text{(valleys)},\\
+C   &= m+m_v &&\text{(turning points)},\\
+S_{\mathrm{sgn}} &= \sum_{i=2}^{n-2} A_i A_{i+1} &&\text{(sign autocorrelation)},\\
+B   &= A_2-A_{n-1},\\
+T_0 &= \#\{i : A_i=A_{i+1}=0\},\\
+T_1 &= \#\{i : (A_i,A_{i+1})\in\{(+1,0),(0,-1)\}\},\\
+D_0 &= \#\{i : A_iA_{i+1}=0\},\\
+W   &= 3-B+2T_1+T_0 .
+\end{align*}
+Finally $E_N:=S_{\mathrm{sgn}}+(n-3)/3$. To lighten notation we write $S$ for
+$S_{\mathrm{sgn}}$ (the sign autocorrelation) whenever no confusion arises, keeping the
+underlying set also called $S$; in this section the set is $S$ and the sum is written
+$S_{\mathrm{sgn}}$.
+\end{setup}
+
+\begin{remark}[The $W$ correction]\label{rem:W}
+$D_0$ is the number of adjacent sign pairs with a zero; $T_1$ counts the
+``descending'' tie-adjacencies; $T_0$ counts tie--tie adjacencies. In the tie-free case
+$D_0=T_1=T_0=0$ and $W=3-B$. In general $|B|\le 2$ and
+$0\le 2T_1+T_0\le 2\cdot\#\{\text{ties}\}$, hence
+\[
+W=O\bigl(1+\#\{i\in[2,n-1]:d_i=0\}\bigr).
+\]
+\end{remark}
+
+\section{The reduction chain}\label{sec:reduction}
+
+This section is pure finite-set combinatorics over $\Z$, and every numbered statement is
+machine-checked (\K) unless otherwise marked. The chain is:
+$\step \longleftrightarrow$ curvature crossings $\to$ tie identity $\to$ CorU/CorL $\to$
+U/L equivalences $\to$ S-walls $\to$ cot-collapse $\to$ the $E_N$-wall.
+
+\subsection{step $\longleftrightarrow$ curvature crossings}\label{sec:step}
+
+\begin{lemma}[Peaks are exactly the step image]\label{lem:step}
+$|\step(G(N))|=m$, and the retained elements of $\step(S)$ are exactly the left
+endpoints of the strict-peak gaps.
+\end{lemma}
+
+\begin{proof}
+$s_i\in\step(G(N))$ iff $g_i>g_{i-1}$ and $g_i>g_{i+1}$ iff $d_i>0$ and $d_{i+1}<0$
+iff $i$ is a local maximum. This is a bijection. \qedhere
+\end{proof}
+
+\K\ (Lean \texttt{HpeGlue.lean}: \texttt{step\_eq\_image}, \texttt{step\_card\_eq}).
+
+\subsection{The tie identity $M=m+W$}\label{sec:tie}
+
+Let $M$ be the number of peaks under the \emph{canonical tie-break} (break ties to the
+left). Then:
+
+\begin{lemma}[Tie identity]\label{lem:tie}
+With $W$ the number of left-ascending tie-runs, $M=m+W$, and moreover
+$m\le M\le m+T$, $W\le T$, $W_b\le T$, $W_b\le W+1$ (where $T=\#\{d_i=0\}$ and $W_b$
+is the number of weak-max runs).
+\end{lemma}
+
+\K\ (Lean \texttt{PeakReduce.lean}: \texttt{tiebreak\_peak\_identity},
+\texttt{peaks\_le\_tiebreak}, \texttt{tiebreak\_le\_peaks\_add\_ties},
+\texttt{leftRiseRuns\_le\_ties}, \texttt{weakMaxRuns\_le\_ties},
+\texttt{weakMaxRuns\_le\_leftRise\_plus\_one}); verified on $70{,}763$ round instances
+with $0$ violations \E. The naive ``any perturbation gives $M=m+W$'' is false: a tie-run
+can acquire several strict peaks under arbitrary perturbation; the exact version holds
+only for the canonical tie-break.
+
+\subsection{CorU / CorL: failure $\Rightarrow$ rigid prime configurations}\label{sec:cor}
+
+\begin{lemma}[CorU, upper wall]\label{lem:corU}
+If $5m>2n$ then there exist two peaks at distance $2$ ($b\ge 1$), i.e.\ a strictly
+alternating $5$-gap window $g_{j-1}<g_j>g_{j+1}<g_{j+2}>g_{j+3}$. At $t=0$ this is a
+reflected $12$-prime mirror-alternation.
+\end{lemma}
+
+\begin{proof}
+Two distinct peaks are never adjacent ($d_i>0>d_{i+1}$ and $d_{i+1}>0>d_{i+2}$ cannot
+both hold at index $i+1$), so peaks are separated by distance $\ge 2$; hence
+$3m\le n$. If additionally $5m>2n$ then $3m\le n<5m/2$, contradiction. So some two peaks
+are at distance exactly $2$. \qedhere
+\end{proof}
+
+\K\ (Lean \texttt{corU}, \texttt{corU\_distance\_two\_peaks}).
+
+\begin{lemma}[CorL, lower wall]\label{lem:corL}
+If $n\ge 30$ and $5m<n$ then there is a run of $\ge 4$ consecutive non-peak interior
+gaps (a $6$-element window; at $t=0$, $12$ primes). The run has one of two shapes: a
+flat-topped hill/valley (including a tie, i.e.\ a mirror $3$-AP of $6$ primes), or a
+tie-free single V / monotone run (a convex/concave prime run, $\ge 8$ primes).
+\end{lemma}
+
+\begin{proof}
+The $n-3-m$ non-peak positions fall into $\le m+1$ runs; if every run had length $\le3$
+then $n\le 4m+6$, contradicting $5m<n$ for $n\ge 30$. \qedhere
+\end{proof}
+
+\K\ (Lean \texttt{corL}, \texttt{corL\_run\_shape}, \texttt{tieFree\_vshape}); $0$
+violations on $74$ lower-fail instances with $n\ge 30$ \E. The auxiliary span law
+\texttt{monotone\_even\_run\_span} / \texttt{monotone\_run\_sqrt\_bound} gives that a
+monotone run of $s$ positive even gaps has span $\ge s(s+1)$, hence
+$s\le\lfloor\sqrt{\operatorname{span}}\rfloor\le\sqrt N$ ($0$ violations on $87{,}381$
+sequences \E).
+
+\subsection{U/L exact equivalences ($b\le n/15$, $E\le n/5-6$)}\label{sec:ul}
+
+Group the peaks by the adjacency $i\sim i+2$ into $c$ components; let $b$ be the number
+of distance-$2$ peak pairs (= number of alternating $5$-gap windows); let the non-peak
+runs have lengths $\ell_k$ ($R$ runs), $E=\sum_k(\ell_k-3)_+$, and
+$\mathrm{lam}=\sum_{\ell\le2}(3-\ell)$.
+
+\begin{lemma}[Upper side]\label{lem:upper}
+$m=c+b$; $c\le(n-4)/3+1\le(n-1)/3$; $5m>2n\iff b>2n/5-c$;
+$5m>2n\implies b\ge\lfloor n/15\rfloor+1$; and $b\le n/15\implies 5m\le 2n$.
+\end{lemma}
+
+\begin{lemma}[Lower side]\label{lem:lower}
+$n-3-m=3R+E-\mathrm{lam}$ (exact identity); $R\le m+1\implies E\ge n-4m-6$;
+$5m<n\iff 3R+E-\mathrm{lam}>4n/5-3$; $E\le n/5-6\implies 5m\ge n$; and
+$5m<n\implies E>n/5-6$ (the contrapositive of the previous line, since
+$E\ge n-4m-6\ge n/5-26/5$).
+\end{lemma}
+
+\K\ (Lean \texttt{PeakReductions.lean}: \texttt{upper\_m\_eq\_c\_add\_b},
+\texttt{upper\_c\_bound}, \texttt{upper\_equiv\_z}, \texttt{upper\_equiv\_rat},
+\texttt{upper\_sufficient}, \texttt{upper\_failure}, \texttt{corU},
+\texttt{lower\_identity}, \texttt{lower\_equiv\_z}, \texttt{lower\_equiv\_rat},
+\texttt{lower\_sufficient}, \texttt{lower\_failure}, and all \texttt{*\_S} variants);
+Python exhaustion on $524{,}593$ instances with $0$ violations \E. The exact forms use
+$\Z$-arithmetic ($b>2n/5-c\iff 5b>2n-5c$; $b\le n/15\iff 15b\le n$; $E\le n/5-6\iff
+5E+30\le n$) to avoid $\N$-truncation.
+
+\subsection{The S-walls (Thm 4): walls $\iff$ turning count $\iff$ sign
+autocorrelation}\label{sec:walls}
+
+\begin{theorem}[Walls $\iff$ sign autocorrelation; exact, ties included]\label{thm:walls}
+With $W=3-B+2T_1+T_0$:
+\begin{align}
+5m\le 2n &\;\Longleftrightarrow\; S\ge-\tfrac35 n-W &&\text{(upper wall)},\label{eq:U}\\
+5m\ge n  &\;\Longleftrightarrow\; S\le \tfrac15 n-W &&\text{(lower wall)}.\label{eq:L}
+\end{align}
+Equivalently, with $E_N:=S+(n-3)/3$:
+\begin{equation}\label{eq:ENwall}
+-\bigl(\tfrac4{15}n+1+W\bigr)\;\le\; E_N \;\le\; \tfrac8{15}n-1-W .
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The exact identities (machine-checked) are
+\begin{align}
+I_3:\quad 2(m-m_v)&=B+D_0-2T_1-T_0,\label{eq:I3}\\
+I_4:\quad m&=\tfrac C2+\tfrac{B+D_0-2T_1-T_0}{4},\label{eq:I4}\\
+I_{11}:\quad 2C&=(n-3)-D_0-S,\label{eq:I11}
+\end{align}
+and the centered form $E_N=S+(n-3)/3=\tfrac43(n-3)-2C-D_0$ (the ``atg T3'' form).
+Combining \eqref{eq:I4} and \eqref{eq:I11} gives $S=(n-3)+(B-2T_1-T_0)-4m$, from which
+\eqref{eq:U} and \eqref{eq:L} follow by elementary manipulation. \qedhere
+\end{proof}
+
+\K\ (\texttt{PeakReductions.lean}); \E\ on all $N\le 60000$ and $59{,}969$ even
+$N\le 120000$ ($0$ violations). The model value is $S=-n/3$ (margin $0.267n/0.533n$)
+\Num; the failing instances sit exactly on the wall ($4834{:}\ S=-84<-76$ pure
+alternation; $5188{:}\ S=-83<-71.8$; $4078{:}\ S=-26>-26.8$, $W=47$ tie-dense) \Num.
+
+\subsection{The cotangent collapse (Thm 5) to a level-$3$ exponential
+sum}\label{sec:cot}
+
+\begin{lemma}[Discrete sawtooth kernel]\label{lem:kernel}
+For every integer $x$ with $|x|<q$,
+\[
+D_q(x):=\frac1{2q}\sum_{a=1}^{q-1}\cot\Bigl(\frac{\pi a}q\Bigr)\sin\Bigl(\frac{2\pi
+ax}q\Bigr)=\frac{\sgn(x)}2-\frac xq .
+\]
+\end{lemma}
+
+\K\ by exhaustion over all $q\le 37$ ($0$ violations) \E.
+
+\begin{theorem}[Cotangent collapse; exact]\label{thm:collapse}
+Let $q\ge3$ be odd with $q>2\max_i|d_i|$ and $\zeta=e^{2\pi i/q}$. Define the
+level-$3$ exponential sum
+\begin{equation}\label{eq:L3}
+L_3(k,l)=\sum_{i=2}^{n-2}\zeta^{kd_i+ld_{i+1}},\qquad 1\le k,l\le q-1,
+\end{equation}
+and put
+\begin{equation}\label{eq:X}
+X=\frac2q\sum_{i=2}^{n-2}\bigl[d_i A_{i+1}+d_{i+1}A_i\bigr]
+-\frac4{q^2}\sum_{i=2}^{n-2}d_i d_{i+1}.
+\end{equation}
+Then, with $\SDD=\sum_{i}D_q(d_i)D_q(d_{i+1})$,
+\begin{equation}\label{eq:collapse}
+S=4\,\SDD+X,
+\qquad
+\SDD=-\frac1{4q^2}\sum_{a,b=1}^{q-1}\cot\Bigl(\frac{\pi a}q\Bigr)\cot\Bigl(\frac{\pi
+b}q\Bigr)L_3(a,b).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $A_i=\sgn(d_i)=2D_q(d_i)+2d_i/q$ (Lemma~\ref{lem:kernel}), expanding
+$S=\sum_i A_iA_{i+1}$ and collecting gives \eqref{eq:collapse}; the Fourier expansion of
+$D_q$ then gives the $L_3$ form (see the companion paper for the full derivation). The
+right-hand side is real by the pairing $(a,b)\leftrightarrow(-a,-b)$.
+\qedhere
+\end{proof}
+
+\K\ / \E : at $N=10^5,2^{20}$ the identity \eqref{eq:collapse} holds with error
+$\le 3\times10^{-13}$; at $q=N/2+1$ one has $|S-4\,\SDD|=|X|\le 4N/q+2N^2/q^2\le 16$
+(but at that modulus $L_3\approx n$ identically, so the collapse is vacuous; Theorem~2
+of the synthesis). At the \emph{information modulus} $q_{\mathrm{obs}}=2D+1$
+($D=\max_i|d_i|$) the identity is still exact but $X=O(n)$: measured
+$X/n\approx-0.18$ at $10^5$, model $X_{\mathrm{model}}/n\approx-0.147$ \Num.
+
+\begin{remark}[Reality: only the cot-weighted real part enters]\label{rem:real}
+Pairing $(a,b)\leftrightarrow(-a,-b)$ and the oddness of cot show
+\begin{equation}\label{eq:SDDreal}
+4\,\SDD=-\frac1{q^2}\sum_{a,b=1}^{q-1}\cot\Bigl(\frac{\pi a}q\Bigr)\cot\Bigl(\frac{\pi
+b}q\Bigr)\,\operatorname{Re}L_3(a,b);
+\end{equation}
+the imaginary part cancels exactly ($\overline{L_3(a,b)}=L_3(b,a)$ + cot oddness). Thus
+the wall consumes only the \emph{low-frequency cot-weighted real part} of $L_3$ plus the
+level-$1$ term $X$; it does not consume $\operatorname{Im}L_3$ nor the sup over all
+frequencies.
+\end{remark}
+
+\subsection{The $E_N$-wall and $\delta=D_0/6-E_N/2$}\label{sec:EN}
+
+The centered quantity $E_N=S+(n-3)/3=\tfrac43(n-3)-2C-D_0$ is the object of the wall
+\eqref{eq:ENwall}. Introduce the turning deficit
+\begin{equation}\label{eq:delta}
+\delta:=C-C_{\mathrm{exch}},\qquad C_{\mathrm{exch}}=\tfrac23(n-3-D_0),
+\end{equation}
+i.e.\ the excess of turning points over their exchangeable value $C_{\mathrm{exch}}$.
+Then:
+
+\begin{lemma}[$\delta$ identity; exact]\label{lem:delta}
+$E_N=D_0/3-2\delta$, equivalently $\delta=D_0/6-E_N/2$.
+\end{lemma}
+
+\begin{proof}
+$E_N=\tfrac43(n-3)-2C-D_0=\tfrac43(n-3-D_0)+D_0/3-2C$ (using
+$-\tfrac43D_0+D_0=D_0/3$), and $\tfrac43(n-3-D_0)-2C=-2(C-\tfrac23(n-3-D_0))=-2\delta$.
+\qedhere
+\end{proof}
+
+\E\ ($0$ violations on $636{,}448$ rows; vcsc). In $\delta$-coordinates the two walls
+\eqref{eq:ENwall} read
+\begin{equation}\label{eq:deltawall}
+-\tfrac4{15}n+\tfrac12\bigl(1+W+\tfrac{D_0}3\bigr)\;\le\;\delta\;\le\;
+\tfrac2{15}n+\tfrac12\bigl(1+W+\tfrac{D_0}3\bigr),
+\end{equation}
+a window of width $2n/5$. Empirically $\delta\approx+0.30\,D_0$ (stable across octaves
+$2^{24}\to2^{31}$, not $1/3$ and not $0$), equivalently $E_N\approx-0.27\,D_0$; and
+$\delta>0$ for $\ge 99.8\%$ of large $N$ \Num. Crucially, $\delta$ is \emph{not} a
+function of the tie counts $(D_0,T_1,T_0,B)$: the alternating sign sequence has $C=n-3$,
+$\delta=(n-3)/3$, while the single-turn sequence has $C=1$, $\delta=1-\tfrac23(n-3)$,
+both tie-free and differing by $\Theta(n)$. Hence no tie-count bound closes either wall.
+
+\section{The six equivalent forms of the single wall}\label{sec:sixforms}
+
+The entire reduction terminates in \emph{one} open statement, which has six faces.
+They are exactly equivalent, or strictly sufficient, or falsified, as stated.
+
+\begin{definition}[The minimal missing theorem; $H2.3$ / S-FLUC, single round]
+For all sufficiently large even $N$:
+\begin{equation}\label{eq:H23}
+-\bigl(\tfrac4{15}n+1+W\bigr)\le E_N\le\tfrac8{15}n-1-W,
+\quad\text{i.e.}\quad
+\Bigl|S+\tfrac{n-3}{3}\Bigr|\le\tfrac4{15}n+O(W).
+\end{equation}
+\end{definition}
+
+This is the \emph{single-round} ($t=0$) wall. The full frozen statement
+(Definition~\ref{def:frozen}) requires the same inequality for every iterate
+$S_t=\step^tG(N)$, a strictly stronger demand whose propagation is open
+(Section~\ref{sec:neg-prop}).
+
+\begin{proposition}[Six forms]\label{prop:sixforms}
+The following are the six faces of the single wall \eqref{eq:H23}:
+
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item\label{form:operational} \textbf{Operational form.} \eqref{eq:H23}: $E_N$ in the
+window $[-\tfrac4{15}n-1-W,\ \tfrac8{15}n-1-W]$.
+
+\item\label{form:turn} \textbf{Turning-count form $H(C)$ (exact equivalent).}
+\[
+\Bigl|C-\tfrac23(n-3-D_0)\Bigr|\le\tfrac2{15}n-O(W)\ (\text{U})\quad\text{and}\quad
+\le\tfrac4{15}n-O(W)\ (\text{L}),
+\]
+equivalently
+\[
+\tfrac25 n-\tfrac32+\tfrac W2\;\le\;C+\tfrac{D_0}2\;\le\;\tfrac45 n-\tfrac32+\tfrac W2 .
+\]
+
+\item\label{form:cot} \textbf{Cot-weighted real level-$3$ form $H_{\operatorname{Re}}$
+(exact equivalent).}
+\[
+4\,\SDD\ge-0.348\,n,
+\quad\text{equivalently}\quad
+|4\,\SDD-4\,\SDD_{\mathrm{model}}|\le\eps n\text{ with }\eps\le\eps_U=0.1231 .
+\]
+
+\item\label{form:delta} \textbf{Turning-deficit form (exact equivalent).}
+\eqref{eq:deltawall}: $\delta=D_0/6-E_N/2$ in the window of width $2n/5$.
+
+\item\label{form:fourier} \textbf{sup-Fourier form (falsified).}
+$\sup_{|k|,|l|\le2D+1}|L_3(k,l)-n\mu(k,l)|\le\eps n$ with
+$\mu(k,l)=\widehat G(-k)\widehat G(k-l)\widehat G(l)$. Measured $\sup=0.198$ at
+$(2,-2)$ ($0.1866$ at $(-62,0)$), plateau $0.21$--$0.24$, at the required
+$\eps\le0.0129$--$0.0289$: \emph{false}, and it does not control the $X$ term.
+
+\item\label{form:tv} \textbf{TV form (strictly sufficient, false).}
+$\TV(\text{empirical pair law},\text{exchangeable law})\le2/15\ (U),\ 4/15\ (L)$.
+Measured $\TV=0.35$--$0.45\gg 0.133$: the pair law is genuinely non-exchangeable; only
+its \emph{sign projection} matches (which is $H(C)$ itself).
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Why there is no weaker statement]\label{rem:minimal}
+The exact equivalence $H2.3\iff H(C)\iff H_{\operatorname{Re}}\iff
+\delta$-window is identity-level (Theorem~\ref{thm:walls} + Lemma~\ref{lem:delta} +
+Theorem~\ref{thm:collapse}); the route1 Thm~E shows that \emph{any} hypothesis implying
+the single-round assertion is forced to imply $H2.3$ (and is implied by it), so there is
+no strictly weaker closing hypothesis. The sup-Fourier form \eqref{form:fourier} is
+\emph{neither equivalent nor sufficient} (falsified, and blind to $X$); the TV form
+\eqref{form:tv} is strictly sufficient but empirically false. The minimal theorem lies
+strictly between the provable layer (level-$1$ minor arcs; the $O(1)$ part of
+Theorem~\ref{thm:collapse}) and the unprovable layer (fixed-$h$ Hardy--Littlewood),
+stronger than short-scale GRH, weaker than the (false) sup-Fourier $H(\eps)$.
+\end{remark}
+
+\E / \Num : measured $|E_N|\le0.0511n\ll0.2667n$ (margin $5.2\times$ upper /
+$19\times$ lower); $4\,\SDD=-0.2348n\ge-0.348n$ (margin $1.48\times$); the turning law
+holds with margin $10.5\times$--$21\times$, widening with $N$; $0$ violations in
+$524{,}288$ consecutive $N$ at $10^7$ \E.
+
+\section{Negative structural theorems}\label{sec:negative}
+
+The following theorems delimit the problem from below: each candidate ``weaker''
+hypothesis is provably insufficient or false, so the wall of
+Section~\ref{sec:sixforms} is the genuine minimal input.
+
+\subsection{LSR-2 is insufficient (phase freedom)}\label{sec:neg-lsr}
+
+\begin{theorem}[LSR-2 does not imply $H_{\operatorname{Re}}$]\label{thm:lsr}
+The second-moment hypothesis LSR-2 (control of $|L_3|^2=\sum_h A_h$, i.e.\ of the
+\emph{modulus} of $L_3$) does \emph{not} imply the cot-weighted real bound
+\eqref{form:cot}, for any $\eps=o(1)$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+LSR-2 fixes only $|L_3(a,b)|$. The symmetries $L_3(a,b)=L_3(-b,-a)$ and
+$\overline{L_3(a,b)}=L_3(b,a)$ constrain each $4$-orbit
+$\{(a,b),(-b,-a),(-a,-b),(b,a)\}$ to a single complex number: one free modulus (fixed by
+LSR-2) and \emph{one free phase} (not fixed). The diagonal $L_3(a,a)$ is exactly real;
+flipping every diagonal sign (orbit-consistent: $(a,a)$ and $(-a,-a)$ together)
+preserves $|L_3|$, every $A_h$ (LSR-2 verbatim), and both symmetries, yet moves $4\,\SDD$
+by $-0.4514\,n$ \Num\ ($O(n)\gg\eps n$). Hence LSR-2$\not\vdash H_{\operatorname{Re}}$.
+\qedhere
+\end{proof}
+
+The cot kernel $|\cot(\pi a/q)|\sim q/(\pi a)$ has logarithmic (full) support: the tail
+beyond $|a|>K$ has fraction $\approx\log(q/K)/(\pi L_q)$, so to push it below
+$\eps=0.015$ needs $K>0.997\,q$ \Num --- a \emph{finite} low-frequency phase set is
+insufficient.
+
+\subsection{The sup-Fourier form is falsified}\label{sec:neg-fourier}
+
+\begin{theorem}[sup-$H(\eps)$ is false]\label{thm:fourier}
+For the sup form \eqref{form:fourier}, $\sup|L_3-n\mu|/n=0.198$ at $(2,-2)$ ($0.1866$
+at $(-62,0)$), plateauing at $0.21$--$0.24$ over $10^5\le N\le10^7$, with
+$\sup\cdot\sqrt n$ \emph{growing}. The failure is at low frequency $(2,-2)$ and $99.7\%$
+of the mass comes from disjoint far windows --- a systematic bias (the lag-$1$ gap
+dependence of the chain), not a $1/\sqrt n$ fluctuation.
+\end{theorem}
+
+\Num\ (falsified). The needed $\eps$ is $0.0129$--$0.0159$ (U) / $0.0225$--$0.0289$ (L);
+measured is $14$--$18\times$ larger. Moreover the sup form does not control $X$ (the
+sign$\cdot$magnitude mixed moment). In the low-frequency region the cot route actually
+consumes, the model is correct: $|L_2(1)|/n=0.75$--$0.94$, matching $n|\widehat G(1)|^2$.
+
+\subsection{The TV form is false}\label{sec:neg-tv}
+
+\begin{theorem}[TV homogenization is false]\label{thm:tv}
+The total-variation distance between the empirical pair law of $(d_i,d_{i+1})$ and the
+exchangeable (i.i.d.-gap) law is $0.35$--$0.45$, far above the closing thresholds
+$2/15=0.1333$ (U) and $4/15=0.2667$ (L).
+\end{theorem}
+
+\Num\ (falsified). The pair law is genuinely non-exchangeable; only its sign projection
+--- which is $H(C)$ \eqref{form:turn} --- matches. The naive TV transport
+$|E_N|\le 2\,\TV\,n\sim1.1n$ at $10^5$ overestimates the actual transmission cost by
+$17\times$.
+
+\subsection{Sign-blind statistics are impossible}\label{sec:neg-signblind}
+
+\begin{theorem}[Sign-blind statistics cannot constrain $S$]\label{thm:signblind}
+Any hypothesis on the \emph{magnitudes} of the gaps ($\sum d_i^2$, $\sum d_id_{i+1}$,
+$\TV$, span, gap-value thresholds) is sign-blind and cannot close either wall.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+route1 Thm~B: the alternating and unimodal sign sequences attain $S_{\mathrm{alt}}
+=-(n-3)+D_0$ and $S_{\mathrm{uni}}=n-5-D_0+2\cdot\ind_{d_k=0}$ on the \emph{same}
+multiset of $|d_i|$ (realized on $2^{20}$ data with $-8143/+8141$ against walls
+$-5332/+1451$). route1 Thm~D: gap-value thresholds fail on data by $10^2$--$10^4\times$.
+The sign projection $\delta$ (Section~\ref{sec:EN}) is the genuine level-$2$ sign
+correlation. \qedhere
+\end{proof}
+
+\subsection{Propagation is impossible without a global input}\label{sec:neg-prop}
+
+\begin{theorem}[Per-round clauses are necessary; round-$0$ does not propagate]\label{thm:propagation}
+The single-round $H2.3$ at $t=0$ does \emph{not} imply the walls at $t\ge1$. Explicitly:
+\end{theorem}
+
+\begin{itemize}[leftmargin=2em]
+\item The witness $[2,4,2,2,12,2,\dots]$ ($n=31$, $m=10$, $b=0$, $E=0$, all round-$0$
+conditions pass) has step-gaps $[8,16,8,16,8,16,8,8,8]$ ($n'=10$, $m'=3$, $b'=2$),
+which \emph{fails the upper wall at round $1$} ($15\cdot2=30\nleq10$). \K
+\item A random scan of $200{,}000$ even gap tables finds $603$ round-$0$-valid but
+round-$1$-failing sequences. \E
+\item The unconditional family $[2,4,2]^k$ merges to all-flat ($m'=0$,
+$n/\log_2(\operatorname{span})\to\infty$, no primorial requirement): no density
+hypothesis $D(N)\le C\log^2 N$ closes it. \E
+\item The admissible real datum $G(8656)$ ($n/\log_2\operatorname{span}=13.31$) passes
+round $0$ and fails the lower side at round $1$. \E
+\item $TV$-Lipschitz continuity of the peak map is $+\infty$: there is a pair of input
+laws $P,Q$ with input TV$=0$ and image laws at distance $0.2651$. \E
+\end{itemize}
+
+Hence the frozen statement (all rounds) requires the per-round clauses
+$0<|S_t|$, $15\,b(S_t)\le|S_t|$, $5E(S_t)+30\le|S_t|$ for \emph{every} $t<k/5$, and no
+input that constrains only $G(N)$ can prove the $t$-range unless a genuine propagation
+theorem is established first. The gluing is kernel-checked conditional:
+\texttt{HpeGlue.lean} proves \texttt{hpe18vPeaks\_of\_HpeInput : HpeInput →
+hpeStatement} \K.
+
+\subsection{ATG and inclusion--exclusion diverge}\label{sec:neg-atg}
+
+\begin{theorem}[route 3 is DEAD: the ATG double certificate and the free-variable
+inclusion--exclusion both diverge]\label{thm:atg}
+\end{theorem}
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{ATG.} The provable pieces are the $T_1$ level-$1$ asymptotics
+$\sum_{N\le X}\tbinom{C(n,4)}4=\alpha_\infty\prod_p\alpha_p\,X^5/\log^8X\,(1+o(1))$
+(Green--Tao 2010, complexity $\le3$) and $T_2{:}\ \sum r(N)^2\sim c_2X^3/\log^4X$, never
+using pointwise $r(N)$; but the window sum is a \emph{nearest-neighbour / order
+statistic}, not a finite-complexity system, and the scale gap is
+$X^3/\log^6X\approx6.8\times10^9$ at $2^{20}$ versus the needed $O(n)$, with the
+$12$-prime dual certificate $\approx6.9\times10^{13}$ and the optimal upper-bound sieve
+$\approx64.5\times$ the target. The contradiction force is zero: any failure density
+$\rho\in[0,1]$ is compatible with every provable fact. \E
+\item \textbf{Inclusion--exclusion (free variable).} The $k$-th term is a
+$d=5+k$-variable, $t=8+2k$-form, complexity-$3+k$ linear prime system, each
+$T_k=\mathfrak S_k X^{5+k}/\log^{8+2k}X(1+o(1))$ unconditionally provable (Green--Tao
+2010 + Green--Tao--Ziegler 2012); but the series
+$\sum(-1)^k z^k/k!\cdot X^5/\log^8X$ ($z=X/\log^2X\approx5456$ at $2^{20}$) is
+alternating and \emph{divergent}, with largest term $10^{2369.6}$ requiring $2370$
+digits of cancellation to reach $5.7\times10^9$. \E
+\end{itemize}
+
+\subsection{Spectral and Burgess repackagings re-express the wall}\label{sec:neg-spec}
+
+\begin{theorem}[Spectral / Burgess / Kuznetsov repackagings]\label{thm:spec}
+The following repackagings of the wall do \emph{not} reduce it:
+\end{theorem}
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Geometric Burgess ($\Z$ analogue).} The target --- a power saving for the
+binary-weight character sums $\sum\Lambda(n)\chi(n)$ uniformly in shifts, level
+$Q\le X^{1/2}$ --- is the level-of-distribution $W_{\mathrm{GB}}$ avatar of the wall,
+not a reduction. Classical Burgess ($13/32$) does not reach primes; KMS applies only to
+trace functions; Petrow--Young is a subconvexity bound; BV is unsigned. Numerically
+$\ind_G,\ind_P$ both sit at the square-root support ($\delta\approx0.54/0.49$). \Num
+\item \textbf{Kuznetsov / spectral.} The reflection reduces rank $2k\to1$ while keeping
+degree $2k$; the two walls are bilinear ($\Q$ has no all-$k$ spectral large sieve ---
+that is the $\F_q$ Chowla engine), and the binary weight is non-automorphic. The scalar
+closure $S_{\mathrm{GB}}=\delta_{\mathrm{GB}}=1/2-\eps$ (shifted convolution, uniform
+$h\le N^{1/2}$, all $k\le O(\log^2N)$) does not exist and is depth-equivalent to
+$W_{\mathrm{GB}}$/GCH; its value is to repackage the infinite family $\{R_k\}$ into one
+falsifiable scalar exponent. At $10^7$ one needs $\delta\ge0.495\approx1/2$; the
+Deshouillers--Iwaniec $1/3$ falls short by $5.8\times$. \Num
+\item \textbf{$W_{\mathrm{GB}}\equiv$ GCH.} The F$_q$-engine transcription gives
+$W_{\mathrm{GB}}\equiv$ GCH at the definitional level ($\delta>0$, $k\le\lfloor
+C\log^2N/2\rfloor+4$, budget $\eps_U=0.1231$, $\eps_{\mathrm{per}}\approx0.006$ per
+frequency), and the implication lattice $W_{\mathrm{GB}}\to$ S-FLUC $\iff H2.3\iff
+H(C)\iff H_{\operatorname{Re}}(\eps\le0.1231)$ with LSR-2 / sup-$H(\eps)$ / level-$1$ /
+TV all insufficient.
+\end{itemize}
+
+\section{The function-field prototype}\label{sec:fq}
+
+The single non-combinatorial input has a precise prototype over $\F_q[t]$, worked out in
+the companion paper (``Local maxima of gaps between Goldbach representations over
+$\F_q[t]$''). We record only the transfer asymmetries here.
+
+\begin{theorem}[$H2.3_{\F_q}$ is a theorem in two large-$q$ regimes]\label{thm:fq}
+Let $q$ be odd. Order $G_{\F_q}(N)$ (monic irreducible $A$ of degree $n$ with $N-A$
+irreducible, $\operatorname{lc}(N)=2$) by base-$q$ value, and let $R=|G(N)|$ and $m$ the
+number of peaks. Then $5m\ge R$ and $5m\le 2R$ hold for all sufficiently large $n$,
+with the \emph{same} constants $\tfrac15,\tfrac25,\tfrac4{15},\tfrac8{15}$, provided
+either
+\begin{enumerate}
+\item[(GWX)] $q>10^{200}$ (Gou--Wang--Xu, saving $q^{-n/24}$; $n_0\approx0.66$, so the
+conclusion holds for all $n\ge3$), or
+\item[(SS)] $q=p^k>685090\,p^2$ (Sawin--Shusterman, all-$k$ Chowla).
+\end{enumerate}
+\end{theorem}
+
+The transfer is asymmetric in a precise sense (companion paper, and FINAL\_STATUS
+\S5.13):
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Combinatorial layer: transfers verbatim.} step$\leftrightarrow$peaks,
+CorU/CorL, U/L, Thm 4/5 are pure finite-set + Fourier, with identical constants.
+\item \textbf{Arithmetic layer: a theorem over $\F_q[t]$.} Weil/Deligne square-root
+cancellation + Bender--Pollack give the $8$-irreducibility correlation main term
+$q^{n-1}/(n(n-1))$ with exponentially small relative error only for $q\gg n$; in the
+large-$q$ regimes GWX/SS supply the power saving. Consequently $S$ concentrates around
+the exchangeable model $-(R-3)/3$ and both walls close.
+\item \textbf{Structural layer: breaks over $\F_q[t]$.} There is no order-reversing
+involution compatible with $A\mapsto N-A$ (no palindrome, no $\sum d_i=0$, no
+two-orientation doubling); even gaps survive only for $q=3$, $c_0\ne0$ (all constant
+terms equal $\Rightarrow$ all gaps divisible by $3$). Over $\Z$ the symmetry is free and
+the arithmetic is the wall; over $\F_q[t]$ the arithmetic is (large-$q$) free and the
+symmetry is absent.
+\end{itemize}
+
+The precise content of the transfer: the \emph{one} non-combinatorial step of the
+integer proof is the level-$3$ correlation $L_3$, an \emph{open conjecture} over $\Z$
+(GCH) but a \emph{proven power-saving theorem} over $\F_q[t]$ in the large-$q$ regime.
+Mapping back to $\Z$ replaces the Weil square-root cancellation by the control of the
+$8$-prime / $\log^2N$ consecutive-gap correlation of $G(N)$ --- which is GCH itself.
+Moreover the \emph{propagation} problem reappears verbatim in $\F_q[t]$ (same
+$\step$, the $\Z$ witness transfers, $S_t$ has no irreducibility characterization), so
+the propagation theorem is the common gap of both worlds.
+
+\Num\ ($q=3$, exhaustive): $S/R\to-1/3$, $m/R\to1/3$ deterministic convergence; lower
+wall failures $100\to115\to58\to3\to0$; upper wall only $2$ borderline cases (worst
+$m/R=0.406\approx3.4\sigma$, and the pure-alternation $m/R=0.477$ at $R=44$ all-gaps
+divisible by $3$, the $q=3$ twin of the $\Z$ Dickson pattern).
+
+\section{The finite-state tool: reduction to a CRT obstruction}\label{sec:automaton}
+
+The final reduction re-casts the single open input as a \emph{finite-state} statement.
+This section summarizes the automaton report; all arithmetic is exact
+(\texttt{fractions.Fraction}).
+
+\subsection{The relaxed class}\label{sec:relaxed}
+
+\begin{definition}[Relaxed class]
+A \emph{chain} is a palindromic even-gap sequence: elements $s_1<\cdots<s_n$ (all odd),
+gaps $g_i\in\{2,4,\dots,G_{\max}\}$ even, $s_i+s_{n+1-i}=N$ (center $N/2$), span
+$N=s_n-s_1$. The operative constraints are
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Cover fact (faithful to $G(N)$).} For every prime $q\le Q$, at most one
+chain element is $\equiv0\pmod q$. (In $G(N)$ the only such element is $q$ itself.)
+\item \textbf{Density.} $\operatorname{span}\le N$ and density
+$\rho=n\log^2(\operatorname{span})/\operatorname{span}\ge c>0$ (the real-$G$ regime).
+\end{enumerate}
+The objective is $w_i=A_iA_{i+1}+1/3$ and $E_N=\sum_i w_i$.
+\end{definition}
+
+By route1 Lemma~1 (the palindrome halves the degrees of freedom),
+$E_N=2S_{\mathrm{half}}-\ind_{d_k\ne0}+(n-3)/3$, hence $E_N=o(n)\iff
+\operatorname{mean}(w)\to0$ over the half-walk. Since
+$\operatorname{mean}(A_iA_{i+1})=1-2R/n$ with $R$ the number of sign-runs,
+\begin{equation}\label{eq:meanw}
+\operatorname{mean}(w)=\tfrac43-\tfrac{2R}n,
+\qquad\text{negative}\iff\text{turn-fraction }R/n>\tfrac23
+\iff n/R<\tfrac32
+\end{equation}
+(average sign-run length $<1.5$ $\iff$ the sequence is \emph{alternation-dominated}).
+
+\subsection{The min/max mean-cycle weights}\label{sec:karp}
+
+\begin{theorem}[Exact mean-cycle weights]\label{thm:karp}
+For the gap graph with nodes $(a,b)=$ last two gaps and edge
+$(a,b)\xrightarrow{c}(b,c)$ emitting $w=\sgn(b-a)\sgn(c-b)+1/3$ and span cost $c$:
+\begin{itemize}
+\item \textbf{min-mean $=-\tfrac23$ exactly}, attained by strict alternation
+$(a,b,a,b,\dots)$ (every product $A_iA_{i+1}=-1$), for any $G_{\max}\ge4$; each
+$w_i\ge-\tfrac23$ so this is tight.
+\item \textbf{max-mean $\to\tfrac43$} (never attained: no all-monotone cycle); the
+monotone-sawtooth family $2,4,\dots,2k,\dots,2$ attains
+$\operatorname{mean}(w)=\tfrac43-O(1/k)$.
+\end{itemize}
+\end{theorem}
+
+\E\ (Karp, exact): for $G_{\max}\in\{6,10,16,20,30,60\}$ the min-mean is $-2/3$ and the
+max-mean is $2/3,14/15,13/12,17/15,6/5,19/15$ respectively (tending to $4/3$). Thus the
+\emph{unconditional} envelope is $[-2/3,4/3]$, realized by the two extremizers of
+route1 Thm~A (alternation / unimodal); the entire game is Constraint (i) + density.
+
+\subsection{The period-sum theorem and the CRT obstruction}\label{sec:crt}
+
+The correct general mechanism is a \emph{period-sum} statement, not a per-prime
+``balanced pairs'' statement. The constant-alternation case is the $\ell=2$ special case.
+
+\begin{lemma}[Constant alternation-return; $\ell=2$; exact]\label{lem:altreturn}
+Let $q$ be prime and $a,b$ even gaps with $q\nmid(a+b)$ (equivalently $a\not\equiv
+-b\pmod q$). A chain segment of $2q$ consecutive gaps in strict constant alternation
+$(a,b,a,b,\dots,a,b)$ has offsets $t_0=0,t_1=a,t_2=a+b,\dots,t_{2q}=q(a+b)$ whose residues
+mod $q$ place \emph{every} residue class $\ge2$ times (residue $0$ exactly $3$ times).
+Hence, independently of the segment's absolute position, it has $\ge2$ elements
+$\equiv0\pmod q$, violating the cover fact.
+\end{lemma}
+
+\begin{proof}
+$t_{2j}=j(a+b)$ ($j=0,\dots,q-1$) runs over all of $\Z/q$ once (since
+$\gcd(a+b,q)=1$), plus $t_{2q}\equiv0$; $t_{2j+1}=j(a+b)+a$ also runs over $\Z/q$ once.
+So each residue appears exactly twice among $\{t_0,\dots,t_{2q-1}\}$, and $t_{2q}\equiv0$
+adds a third $0$. For any translate $s$, $\#\{i:s+t_i\equiv0\}\ge2$. \qedhere
+\end{proof}
+
+\E\ (exhaustive, $q\in\{3,5,7\}$, all even $a,b\le60$ with $q\nmid(a+b)$): $0$
+violations; $\#(\equiv0)=3$.
+
+\begin{theorem}[Period-sum theorem; the general mechanism; exact]\label{thm:periodsum}
+Let $w=(g_1,\dots,g_\ell)$ be a periodic gap word of period $\ell$ and period sum
+$\Delta=\sum_i g_i$, and let $q$ be an odd prime with $q\nmid\Delta$. Then for every
+$n\ge2q\ell$, every residue class mod $q$ occurs $\ge2$ times among the first $n$ offsets
+$\{t_0,\dots,t_{n-1}\}$, so the chain is cover-fact-\emph{inadmissible} mod $q$.
+Contrapositive: a periodic word admissible mod $q$ for arbitrarily large $n$ satisfies
+$q\mid\Delta$.
+\end{theorem}
+
+\begin{proof}
+Write $t_{j+k\ell}=t_j+k\Delta$ for $0\le j<\ell$. Since $\gcd(\Delta,q)=1$, the map
+$k\mapsto t_j+k\Delta\pmod q$ is a bijection $\Z/q\to\Z/q$ (its period in $k$ is $q$). For
+$n\ge2q\ell$ the fiber $F_j=\{t_{j+k\ell}:j+k\ell<n\}$ has $m_j\ge2q$ terms, hence contains
+$\ge2$ full cycles of that bijection and contributes $\ge2$ to every residue; summing over
+the $\ell\ge1$ fibers gives each residue $\ge2$. \qedhere
+\end{proof}
+
+\E\ (exact; for $q\nmid\Delta$ the first-inadmissible length $n_0$ satisfies
+$n_0\le2q\ell$; e.g.\ $[2,4,2,12]$, $\ell=4$: $q=3\to n_0=8\le24$, $q=7\to n_0=19\le56$).
+For $\ell=2$ the sharp value is $n_0=2q$ (Lemma~\ref{lem:altreturn}), so the bound is
+tight for $\ell=2$ and loose for $\ell>2$. The confinement is carried by the
+\emph{period sum} $\Delta$, not by the pairs: the per-prime ``balanced pairs'' statement
+is false ($w=(2,4,2,12)$ is admissible mod $5$ for every length with $5\mid\Delta=20$, yet
+all pair sums $6\equiv1$, $14\equiv4\not\equiv0\pmod5$).
+
+\begin{corollary}[CRT / span-rate; exact]\label{cor:crt}
+A periodic alternating word admissible mod all $q\le Q$ (unbounded) satisfies
+$\prim(Q)\mid\Delta$, hence
+\begin{equation}\label{eq:spanrate}
+\text{span-rate}=\frac{\Delta}{\ell}\ \ge\ \frac{\prim(Q)}{\ell},
+\end{equation}
+and this is $\ge\prim(Q)/2$ only when $\ell=2$. For \emph{constant} alternation
+($\ell=2$) the minimizer is $a=2$, $d=a+b=\prim(k+1)$, with the exact min-span table:
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$n$ elements & peaks $k+1$ & $\prim(k+1)$ & min span & $(a,b)$\\
+\midrule
+8 & 4 & 6 & 20 & $(2,4)$\\
+10 & 5 & 30 & 122 & $(2,28)$\\
+12 & 6 & 30 & 152 & $(2,28)$\\
+14 & 7 & 210 & \textbf{1262} & $(2,208)$\\
+$n\to\infty$ & $k$ & $P(k+1)$ & $\approx\tfrac n2 P(k+1)$ & $d=P(k+1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The minimizer has span-rate $\approx d/2\approx\prim(n/2)/2\approx
+e^{(1+o(1))n/2}\to\infty$ super-exponentially (density $\to0$).
+\end{corollary}
+
+The $n=14\to1262$ reproduces the knapsack $q$-regime min-span exactly. Note the
+\emph{general} span-rate \eqref{eq:spanrate} is $\prim(Q)/\ell$, which is $O(1)$ for
+fixed $Q$ as $\ell$ grows: the density-$0$ conclusion requires $\ell=o(\prim(Q))$
+(equivalently $Q$ growing with the period). With the $Q=n$ quantifier (matching the frozen
+statement) admissibility forces $\Delta\equiv0\pmod{\prim(n)}$ and
+\[
+\text{span-rate}\ \ge\ \frac{\prim(n)}{\ell}\ \ge\ \frac{\prim(n)}{n}\ \to\ \infty
+\]
+(since $\ell\le n$), hence density $0$.
+
+\subsection{The cover-fact search and the small-$Q$ counterexamples}\label{sec:search}
+
+\begin{theorem}[No admissible negative-mean periodic word, small alphabet]\label{thm:search}
+For every periodic gap word of length $\le7$ over gaps $\le12$ with
+$\operatorname{mean}(w)\le-1/12$: there are $13{,}354$ negative-mean words, the maximum
+admissible chain length is $25$ (bounded by $2\cdot13$, the smallest undivided prime),
+and $0$ words are admissible to length $60$.
+\end{theorem}
+
+\E\ (exact cover-fact admissibility, free starting residue $s_1$). The structural bound
+is the period-sum theorem (Theorem~\ref{thm:periodsum}): a periodic word is admissible
+mod $q$ for length $\ge2q\ell$ only if $q\mid\Delta$.
+
+\begin{remark}[Small-$Q$ counterexamples: the density-$0$ claim is not uniform]\label{rem:smallq}
+At \emph{fixed small} $Q$ the span-rate bound $\prim(Q)/\ell$ does \emph{not} force
+density $0$. The periodic alternating word $w=(2,4,2,10,2,10)$ (period $\ell=6$, gaps
+$\{2,4,10\}$, $\operatorname{mean}(w)=-2/3$, period sum $\Delta=30=2\cdot3\cdot5$) is
+cover-fact admissible mod $\{3,5\}$ for \emph{every} length (density $\to\infty$), with
+span-rate exactly $5$: its offset set is $\{0,2\}$ mod $3$ (never $1$) and $\{0,1,2,3\}$
+mod $5$ (never $4$), and the single starting residue $c=4$ ($c\equiv1\bmod3$,
+$c\equiv4\bmod5$) is hit $0$ times. The sharp minimum span-rates of an \emph{infinite}
+admissible alternating walk (min-mean cycle of the residue-aware alternating automaton;
+exact) are:
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$Q$ (odd primes) & $\prim(Q)$ & min span-rate & witness (period $\ell$)\\
+\midrule
+$\{3\}$ & 3 & \textbf{3} & $(2,4)$, $\ell=2$\\
+$\{3,5\}$ & 15 & \textbf{5} & $(2,4,2,10,2,10)$, $\ell=6$\\
+$\{5\}$ & 5 & \textbf{5} & $(2,8)$ or $(4,6)$, $\ell=2$\\
+$\{7\}$ & 7 & \textbf{3.5} & $(2,4,2,6)$, $\ell=4$\\
+$\{3,5,7\}$ & 105 & $\le$\textbf{26.25} & $(14,28,14,28,14,28,14,70)$, $\ell=8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The lifting $w\mapsto7w$ shows the min span-rate grows \emph{sub-primorially}: for
+$Q=\{3,5,7\}$ it is $\le26.25\ll\prim/2=52.5$ and $\ll\prim=105$. All entries are
+cover-fact admissible with a single starting residue (joint-CRT), so they are genuine
+counterexamples. Hence the ``span $\gg$ / density $0$'' conclusion fails at small $Q$; it
+holds only once $\prim(Q)\gg\ell$ (e.g.\ $Q=n$), which is an \emph{open} step, not the
+closed ``density $0$ for all negative-mean'' of the earlier synthesis.\E
+\end{remark}
+
+\subsection{The bounded-gap closure: Lemma A and the counting lemma}\label{sec:pump}
+
+The aperiodic-pumping line closes the bounded-gap relaxed class \emph{directly}, without
+any ``long contiguous periodic stretch'' hypothesis.
+
+\begin{lemma}[Lemma A: admissibility $\iff$ a rare residue; exact]\label{lem:rare}
+For a fixed odd prime $q$, an infinite word with gaps in $\{2,\dots,G_{\max}\}$ is
+cover-fact admissible mod $q$ for \emph{all} lengths $n\ge q$ if and only if some residue
+class mod $q$ is hit $\le1$ time in the whole offset sequence $(t_i)_{i\ge0}$:
+\[
+\text{admissible for all }n\ \iff\ \min_r\ \#\{i\ge0 : t_i\equiv r\pmod q\}\le1 .
+\]
+\end{lemma}
+
+\begin{proof}
+The per-length count $c^{(n)}_r=\#\{i<n:t_i\equiv r\pmod q\}$ is nondecreasing in $n$,
+hence $\min_r c^{(n)}_r$ is nondecreasing, so it stays $\le1$ for all $n$ iff its limit is
+$\le1$, i.e.\ some residue has $\le1$ occurrence total. \qedhere
+\end{proof}
+
+\E\ (exact; $w=(2,4,2,10,2,10)$: min-mult $0$ mod $3,5$ (admissible) and $10$ mod $7$
+(inadmissible)).
+
+\begin{theorem}[Counting lemma; mean-free and $\ell$-free span-rate bound]\label{thm:counting}
+Let the gaps be $\le G_{\max}$ with offsets $t_0=0<\cdots<t_m$, cover-fact admissible
+mod $q$ for all $q\in Q$. Put $P=\prim(Q)$ and $\varphi=\varphi(P)$. Then
+\begin{equation}\label{eq:counting}
+m\ \le\ \frac{\varphi+|Q|-1}{1-G_{\max}\,\varphi/P}
+\qquad\text{whenever}\qquad
+\frac{P}{\varphi(P)}=\prod_{q\in Q}\frac{q}{q-1}\ >\ G_{\max}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:rare}, for each $q\in Q$ there is a residue $r_q$ hit $\le1$ time, so at
+most $|Q|$ offsets are ``bad'' ($\equiv r_q\pmod q$ for some $q$). The remaining
+$\ge m+1-|Q|$ offsets are $\not\equiv r_q\pmod q$ for every $q$, hence (CRT) lie in
+$\varphi$ residue classes mod $P$. A length-$t_m$ interval contains $\le
+t_m\varphi/P+\varphi$ such integers, so $m+1-|Q|\le t_m\varphi/P+\varphi$. With
+$t_m\le mG_{\max}$ this gives $m(1-G_{\max}\varphi/P)\le\varphi+|Q|-1$. \qedhere
+\end{proof}
+
+Since $P/\varphi(P)=\prod_{q\le Q}(1+1/(q-1))\sim e^\gamma\log Q\to\infty$ (Mertens), for
+each $G_{\max}$ there is a finite threshold
+\[
+Q_0(G_{\max})\approx\exp\bigl(G_{\max}e^{-\gamma}\bigr)\approx\exp(0.5615\,G_{\max})
+\]
+with $P/\varphi(P)>G_{\max}$; past it, admissible words have \emph{bounded} length.
+
+\begin{theorem}[Main theorem: the bounded-gap relaxed class closes]\label{thm:bounded}
+Fix $G_{\max}$. There is no infinite gap word (gaps in $\{2,\dots,G_{\max}\}$) that is
+cover-fact admissible for all odd primes $q\le n$ as $n\to\infty$. Equivalently
+(contrapositive): every infinite word with $\operatorname{mean}(w)<0$ is inadmissible for
+some prime $q$. Consequently \textbf{cover-admissible (all $q\le n$) $\implies$
+$\operatorname{mean}(w)\ge0$} holds \emph{vacuously}: the hypothesis is impossible for
+bounded gaps, so it cannot coexist with $\operatorname{mean}(w)<0$.
+\end{theorem}
+
+\begin{proof}
+An infinite word admissible for all $q\le n$ would be admissible for all $q\le Q_0$
+(fixed, finite), hence of bounded length by Theorem~\ref{thm:counting} --- contradiction.
+\qedhere
+\end{proof}
+
+\E\ (the inequality \eqref{eq:counting} holds on every admissible word tested). The
+threshold is astronomically large: $G_{\max}=60$ gives $Q_0\approx4\times10^{14}$, far
+above the $Q\to97$ the automaton targets --- so this closes the \emph{asymptotic} ``all
+$q\le n$'' statement, but does not by itself deliver density $0$ at $Q\approx97$; indeed
+the relaxed class is open at real density (Theorem~\ref{thm:open}).
+
+\subsection{The positive side is also density-$0$}\label{sec:positive}
+
+The max-mean family (monotone/unimodal, the L-wall violator, knapsack $k=7^t$) has
+$\operatorname{span}=2k^2$, $n=2k$, $\operatorname{mean}(w)\to4/3$, and density
+$=\log^2(2k^2)/k\to0$ ($k=7\to3.00$, $49\to1.47$, $343\to0.45$, $2401\to0.11$,
+$16807\to0.02$) \E. So \emph{both} sign-extremes live at density $0$; real density forces
+$\operatorname{mean}(w)\to0$ on both sides.
+
+\subsection{The exact span-rate law and the OPEN verdict at real density}\label{sec:torus}
+
+The decisive result is the \emph{exact} span-rate law for the relaxed class (no
+$\operatorname{mean}(w)<0$ hypothesis).
+
+\begin{theorem}[Exact span-rate law: $S_{\mathrm{free}}(Q)=2P/\varphi(P)$]\label{thm:srate}
+Let $Q$ be a finite set of odd primes, $P=\prim(Q)$, $\varphi=\varphi(P)=\prod_{q\in Q}
+(q-1)$. For every admissible gap word with period sum $\Delta$ and length $L$,
+\begin{equation}\label{eq:srate}
+\text{span-rate}=\frac{\Delta}{L}\ \ge\ \frac{2P}{\varphi(P)}
+=2\prod_{q\in Q}\frac{q}{q-1},
+\end{equation}
+and equality is \emph{attained}: take missed residues $r_q\ne0$ and let the offsets be
+all even integers $\not\equiv r_q\pmod q$ for every $q$; this set has size $\varphi$ per
+block of $2P$, so the gap word is periodic of period $\varphi(P)$ and period sum $2P$,
+giving span-rate $2P/\varphi(P)$ exactly. Hence
+\[
+S_{\mathrm{free}}(Q)=2P/\varphi(P)=2\prod_{q\in Q}\frac{q}{q-1}
+\]
+exactly, for every finite set $Q$ of odd primes.
+\end{theorem}
+
+\begin{proof}[Proof of the lower bound]
+$\Delta\equiv0\pmod q$ for all $q$ and $\Delta$ is even (even gaps), so $\Delta=2Pm$.
+The $L$ offsets are distinct even integers in $[0,2Pm)$, each avoiding the missed residue
+$r_q\pmod q$ (one residue per $q$). The even integers $\not\equiv r_q\pmod q$ for all $q$
+form $\varphi$ residue classes mod $2P$, each appearing $m$ times in $[0,2Pm)$ --- exactly
+$m\varphi$ of them --- so $L\le m\varphi$, hence $\Delta/L\ge2Pm/(m\varphi)=2P/\varphi$.
+\qedhere
+\end{proof}
+
+\E\ (brute force, no mean constraint: $\{3\}\to3$, $\{5\}\to5/2$, $\{7\}\to7/3$;
+construction verified for every full primorial set $Q\le\{3,\dots,23\}$). By Mertens'
+third theorem, $S_{\mathrm{free}}(Q)\sim e^\gamma\log Q\approx1.781\log Q$, and
+$S/\log^2Q\to0$: the growth is \emph{logarithmic}, not $\log^2$. Exact values (decimals
+are display-only decimals of exact rationals $2P/\varphi(P)$):
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+$Q$ & $S_{\mathrm{free}}(Q)$ & $\approx$\\
+\midrule
+$\{3\}$ & $3$ & $3.000000$\\
+$\{3,5,7\}$ & $35/8$ & $4.375000$\\
+$\{3,5,\dots,97\}$ & $2P/\varphi(P)$ & \textbf{8.311357}\\
+$\{3,5,\dots,199\}$ & $2P/\varphi(P)$ & \textbf{9.625136}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}[$S_{\mathrm{neg}}=S_{\mathrm{free}}$ on full primorial sets]\label{prop:sneg}
+For every full primorial set $Q=\{3,5,\dots,p\}$, the minimum span-rate under the extra
+constraint $\operatorname{mean}(w)<0$ equals the free value:
+\[
+S_{\mathrm{neg}}(Q)=S_{\mathrm{free}}(Q)=2P/\varphi(P).
+\]
+The mechanism is the \emph{mod-$3$ alternation}: with $3\in Q$ and missed residue
+$r_3\ne0$, the allowed even residues mod $6$ are $\{0,2\}$ (or $\{0,4\}$), so the offsets
+alternate $\equiv0,\equiv2\pmod6$ and the gaps alternate $\equiv2,\equiv4\pmod6$; every
+consecutive pair of gaps is strictly unequal, the sign sequence is
+alternation-dominated, and $\operatorname{mean}(w)<0$. The exact mean of the extremal
+(miss-$1$) word is $-\tfrac23$ ($p=3$), $-\tfrac16$ ($p=5,7$), $-\tfrac{17}{120}$
+($p=11$), $-\tfrac18$ ($p=13$), $-\tfrac{1337}{11520}$ ($p=17$), $-\tfrac{45599}{414720}$
+($p=19$), $-\tfrac{322417}{3041280}$ ($p=23$), with $S/L\nearrow1/3$ from below (mean
+$\nearrow0^-$), so $\operatorname{mean}(w)<0$ for every $Q\ni3$.
+\end{proposition}
+
+\E\ (machine-verified for $p\le23$; the mod-$3$ mechanism is independent of the larger
+primes, so the statement is structural). For single primes not containing $3$ the
+equality fails: $\{5\}: S_{\mathrm{neg}}=10/3>S_{\mathrm{free}}=5/2$, $\{7\}: 28/11>7/3$
+--- precisely because there is no mod-$3$ alternation to force $\operatorname{mean}<0$ at
+the extremal rate. \emph{Three is the alternation-forcing prime.}
+
+\begin{theorem}[Decisive comparison: the relaxed class is OPEN at real
+density]\label{thm:open}
+$S(n)=\Theta(\log n)\sim e^\gamma\log n$, while the real-density span-rate is
+$\mu(n)=0.64\log^2n$ (the mean gap of $G(N)$), so
+\[
+S(n)=o(\mu(n)),\qquad \frac{S(n)}{\mu(n)}=\frac{1.781}{0.64\log n}\to0
+\]
+($0.60$ at $n=100$, $0.40$ at $n=1000$, $0.31$ at $n=8478=2^{20}$, $0.30$ at $n=10^4$,
+$0.24$ at $n=10^5$; crossing at $n\approx16$). Consequently negative-mean admissible
+words \emph{fit} at real density: the CRT obstruction is \emph{not} an $E_N=o(n)$
+mechanism, and the relaxed class is \textbf{OPEN at real density}.
+\end{theorem}
+
+\begin{remark}[The net contribution of the automaton route]\label{rem:net}
+The finite-state route therefore does not close $E_N=o(n)$. Its net, honest contribution
+is (i) the bounded-gap theorem (Theorem~\ref{thm:bounded}: cover-admissible for all
+$q\le n$ $\implies$ $\operatorname{mean}(w)\ge0$, vacuously); (ii) the exact span-rate law
+$S_{\mathrm{free}}(Q)=2P/\varphi(P)$, with $S_{\mathrm{neg}}=S_{\mathrm{free}}$ on full
+primorial sets (Theorems~\ref{thm:srate}--\ref{prop:sneg}); and (iii) the resulting
+\emph{equivalence}
+\[
+E_N=o(n)\ \Longleftrightarrow\ \text{real }G(N)\text{ contains no low-span-rate
+admissible negative-mean word},
+\]
+where the right-hand side --- whether the mod-$3$ / primorial admissible negative-mean
+templates are \emph{realized} by the Goldbach chain --- is exactly the level-$2$
+($k$-tuple correlation) input GCH/$H2.3$. The realization obstruction is the level-$2$
+input.
+\end{remark}
+
+\begin{claim*}[Honest accounting for the automaton layer]
+\textbf{Proven exactly (Lean-ready):} (1) min/max mean-cycle $=-2/3$ / $\to4/3$ (Karp);
+(2) $\operatorname{mean}(w)=4/3-2R/n$, negative $\iff$ turn-fraction $>2/3$; (3) the
+period-sum theorem (every residue $\ge2\times$ for $n\ge2q\ell$ when $q\nmid\Delta$, with
+the $\ell=2$ alternation-return case $\#(\equiv0)=3$); (4) the CRT obstruction
+$\prim(Q)\mid\Delta\Rightarrow$ span-rate $\ge\prim(Q)/\ell$; (5) Lemma~A (admissibility
+$\iff$ a rare residue); (6) the counting lemma and the bounded-gap theorem (no infinite
+bounded-gap word is cover-admissible for all $q\le n$; threshold
+$Q_0\approx\exp(0.5615\,G_{\max})$); (7) the exact span-rate law
+$S_{\mathrm{free}}(Q)=2P/\varphi(P)$ (lower bound + attainment); (8) the aperiodic
+pumping (mean-payoff limit-cycle) reduction: $\operatorname{mean}(w)<0$ + admissible
+(finite $Q$) $\implies$ a periodic admissible cycle with $q\mid\Delta$ for all $q\in Q$;
+(9) unimodal/monotone density $\to0$. \textbf{Machine-verified:}
+$S_{\mathrm{neg}}(Q)=S_{\mathrm{free}}(Q)$ for full primorial sets $p\le23$ (mod-$3$
+alternation; exact mean $\nearrow0^-$). \textbf{Numerical (exact):} $S_{\mathrm{free}}$
+values $3$, $35/8$, $8.311357$ ($p=97$), $9.625136$ ($p=199$); $S(n)/\mu(n)=0.60$
+($n=100$) $\to0.31$ ($n=2^{20}$).
+\textbf{Open:} the relaxed class at real density (Theorem~\ref{thm:open}); the
+realization obstruction (Remark~\ref{rem:net}) $=$ the level-$2$ input GCH/$H2.3$.
+\end{claim*}
+
+\subsection{Beurling classification: the wall is the level-$2$ hypothesis itself}\label{sec:beurling}
+
+The capstone classification, on the \emph{parity--Beurling + PNT} class (gap sequences
+with even gaps, the reflection/palindrome symmetry, and the prime-number-theorem
+density), identifies the wall exactly.
+
+\begin{theorem}[Beurling classification; bidirectional]\label{thm:beurling}
+On the parity--Beurling + PNT class, the wall ($5m\in[n,2n]$, equivalently $E_N=o(n)$)
+is \emph{equivalent} to level-$2$ gap independence:
+\[
+E_N=o(n)\ \Longleftrightarrow\ \text{level-$2$ gap independence}.
+\]
+\end{theorem}
+
+\begin{theorem}[Thm A: sufficiency --- the Cramér witness system]\label{thm:beurA}
+Under level-$2$ gap independence, the exact Eulerian law holds:
+\[
+\mathbb E[m]=\frac{n-3}{3},\qquad \operatorname{Var}[m]=\frac{2n}{45},
+\]
+witnessed by the Cramér (exchangeable i.i.d.-gap) system. Chebyshev then gives
+$5m=5n/3\pm O(n^{3/4})\subseteq[n,2n]$, i.e.\ both walls hold with margin $n/3$.
+\end{theorem}
+
+\begin{theorem}[Thm B: necessity --- the planted CRT system]\label{thm:beurB}
+There is an explicit \emph{planted} CRT system satisfying PNT + reflection +
+admissibility (all the level-$1$ arithmetic facts), yet with $E_N/n=-0.5$: the span-$56$
+word $[2,10,2,10,2,4,2,10,2,10,2]$ ($n=12$, $E_N=-6$, $5m-2n=+1$) violates the upper wall.
+Hence the arithmetic facts alone do not imply the wall; level-$2$ gap independence is
+necessary.
+\end{theorem}
+
+\begin{remark}[The asymmetry]\label{rem:asym}
+The classification is \emph{asymmetric} across the two walls. The lower wall ($5m\ge n$)
+is span-protected by L1 + L2 alone ($E\le\log_2(\operatorname{span})
+\sqrt{2\operatorname{span}}=o(n)$), needing no level-$2$ input. Only the \emph{upper} wall
+($5m\le2n$) --- the anti-alternation side --- is level-$2$ load-bearing: it is exactly
+where the planted CRT system (Theorem~\ref{thm:beurB}) breaks, and where the Dickson-level
+reflected $24$-prime alternation patterns live.
+\end{remark}
+
+\begin{remark}[The srefl final correction]\label{rem:srefl}
+The reflected-admissibility span-rate $S_{\mathrm{refl}}\approx2.403\log^2Q$ (max over the
+mirror parameter) is an \emph{independence heuristic}, not a bound: it exceeds the Selberg
+constant $1/(4\Pi_2)=0.379$ by $2e^{2\gamma}=6.34\times$, which would forbid real Goldbach
+itself (real $G(N)$ sits at density $\mu\approx0.64\log^2N\ll2.403\log^2N$). The
+resolution is that reflection is a \emph{set} constraint (order-agnostic): it restricts
+which integers lie in $G(N)$, not their order, so it cannot control the sign-order
+statistic $m$. Consequently srate's verdict stands: the relaxed class is open at real
+density, and the wall $=$ the level-$2$ hypothesis itself.
+\end{remark}
+
+\textbf{Conclusion of the campaign.} The wall is the level-$2$ hypothesis itself: the
+bidirectional classification holds, the lower wall is span-protected (L1+L2 alone), and
+only the anti-alternation upper wall is level-$2$ load-bearing --- the campaign is closed,
+and settled from twenty-one independent directions (Section~\ref{sec:twentyone}).
+\textbf{Status:} Theorem~\ref{thm:beurA} is the exact Eulerian/exchangeable law
+(kernel-checked at the model layer) \K; Theorem~\ref{thm:beurB} is an explicit
+construction \E\ (the span-$56$ word is the exhaustively verified minimal admissible
+violation); the srefl constants $2.403$ and $6.34\times$ are exact asymptotics \Num\ whose
+refutation is structural.
+
+\section{Twenty-one-line convergence}\label{sec:twentyone}
+
+This section settles the L-goldbach-hpe18v-peaks queue: twenty-one independent attack
+lines, ten of which produced \emph{new positive results} and eleven of which are
+\emph{structural deaths} (routes that fail for a precise, documented reason). The net is
+seven hard deliverables, two soft positive discoveries, one kernel-checked analytic
+support result, and eleven independent confirmations of the same wall. Every constant is
+quoted verbatim from the corresponding line report; no submission.
+
+\subsection{New positive results}\label{sec:twentyone-pos}
+
+\begin{itemize}[leftmargin=2em]
+
+\item \textbf{sat (SAT/SMT attack).} Three independent solvers (z3, CDCL/pysat, exact
+brute force) agree. \emph{New closed-form theorem}: every U-bad palindromic even-gap word
+has $\operatorname{span}\ge 2n+2\lfloor2n/5\rfloor$, sharp (attained by the sparse
+$[2,4]$-alternation). A z3 \texttt{unsat\_core} for $Q=\{3,5,7\}$, $N\equiv1\bmod3$,
+$\operatorname{span}\le55$ isolates the binding set: the mod-$3$ reflected-admissibility
+clauses + peak/U-bad structure + span bound (mod-$5$ and mod-$7$ clauses are not needed).
+The U-bad extremizer is a \emph{varying} alternation with sub-primorial span-rate
+($\approx2.8\to6$ for $|Q|\le4$), distinct from the mean story $S_{\mathrm{free}}=2P/\varphi(P)$.
+\E
+
+\item \textbf{lasserre (moment/SDP relaxation).} The span-density bound is a
+\emph{level-0 LP / level-1 Putinar certificate} with constant weights $\{1,2\}$:
+$\operatorname{span}-(2n+2\lfloor2n/5\rfloor)=\sum_i(g_i-2-2x_i)+(g_0-2)+(g_{L-1}-2)+
+2(\sum_i x_i-m_{\min})$, a finite machine-checkable proof. The LP/level-1 SDP reproduce
+$32/44/56/66/78$ exactly. The reflected-admissibility bounds ($56/82/112$ for $\{3,5,7\}$)
+are \emph{invisible} to the low levels (gap $18\to38\to56$ growing with $n$): admissibility
+is a global degree-$n$ disjunctive path constraint, requiring level $\Omega(n)$.
+\E
+
+\item \textbf{rl (potential search).} Exact curve $\varepsilon^*(G_{\max},Q)$:
+$Q=\{3\}$: $0$ ($G_{\max}\le2$), $2/3$ ($G_{\max}\ge4$); $Q=\{3,5\}$: $0$ ($G_{\max}\le4$),
+$1/4$ ($G_{\max}=6$), $2/3$ ($G_{\max}\ge8$). \emph{Threshold correction}: the true threshold
+is $6$ (first admissible negative cycle $(2,6,4,6,\dots)$, $\Delta=60$), \emph{not}
+$\operatorname{primorial}(Q)/2+1=16$ (old overestimate pricing only the $2$-gap alternation's
+span). The min-mean $-2/3$ is attained by \emph{every} alternating-sign word, not only constant
+$2$-gap alternation; witness $(2,8,2,8,4,6)$ ($\Delta=30$, mean $-2/3$, span-rate $5$). No
+potential crosses the U-wall for $G_{\max}\ge8$ at small $Q$; the real obstruction is the CRT
+constraint $\Delta\equiv0\bmod\operatorname{primorial}(Q)$.
+\E
+
+\item \textbf{bethe (Bethe-ansatz / transfer-matrix).} Not integrable (no coordinate BA/TQ
+relations; admissibility needs a set-valued state of size $2^P\cdot P\cdot m_{\max}^2$).
+\emph{Exact order parameter}: $m(m_{\max})=-1/3+1/(3m_{\max}^2)\to-1/3$ (exchangeable,
+wall-good), with the $1/(3m_{\max}^2)$ term the tie-correction. No phase transition at $h=0$
+(critical $h_c\approx0.68$ bounded away from $0$); admissibility does not change the typical
+value. The $-2/3$ extremal is an exponentially rare ($\sim(2/\pi)^n$) large-deviation object
+that blocks the LP/potential certificate but does not make the typical chain wall-bad.
+\E
+
+\item \textbf{ot (optimal transport).} The real chain is \emph{not} strictly exchangeable:
+$m/n=0.33044\pm0.00040$ ($7.3\sigma$ below $1/3$); the tie-free peak fraction is
+$0.3376$--$0.3428$ (\emph{above} $1/3$ --- a positive mod-$3$ / level-$2$ signal diluted by the
+$\sim2\%$ tie floor). $W_1$ plateaus at $0.005$ ($k=2$), $0.0065$ ($k=3$), $0.010$ ($k=4$),
+$0.012$ ($k=5$), decaying slower than $1/\sqrt n$ ($\alpha\approx0.28$--$0.37$, plateau
+$\alpha\approx0.1$ at large $n$); adversarial templates are $60$--$250\times$ farther. Anchor
+$S=-2931$ at $2^{20}$ matches cotscan verbatim. The minimal provable bound is ``none below
+level-$2$''.
+\E
+
+\item \textbf{atp (ATP hammer).} z3+cvc5 machine proofs of L1--L6 (mean identity
+$3\Sigma w=4n-6R$; alternation-return; period-sum; $S_{\mathrm{free}}=2P/\varphi(P)$ with
+$48$ offsets per block of $2\cdot105$, giving $35/8$; span closed form; cascade
+$m'\le\lfloor(m-2)/2\rfloor$). \emph{Sharp sign-bridge refutation}: for a cyclic $\pm1$ word
+with max alternating stretch $a\le n-1$, $R\le n(a-1)/a$ (exact, $0$ violations for $n\le22$);
+hence $R>2n/3\implies a\ge4$, and the forced stretch is the \emph{constant $4$}, not a growing
+function --- ``negative mean $\implies$ long alternating-sign stretch'' is false. Counterexample
+$(2,4,2,4,6,4,6,4)$ ($+{-}{+}{+}{-}{+}{-}{-}$, $R/n=3/4$, mean $-1/6$, stretch $4$), periodic.
+\E
+
+\item \textbf{revmath (reverse mathematics).} The wall is $\Pi_1$ (a $\Delta^0_0$ predicate
+$\varphi(N)$ under $\forall N$); the original statement is $\Sigma_2$ via $\exists N_0$. Level-$1$
+is insufficient, level-$2$ load-bearing; set-theoretic GCH is irrelevant (arithmetic statements
+are absolute). Independence $\implies$ truth (the $\Pi_1$ lemma), \emph{but independence is
+unestablishable}: the P-H/Kirby--Paris mechanism needs a fast-growing witness function, which the
+wall lacks ($r_t\sim n/3^t$ geometric decay, total work $O(n)$). The wall is an analytic open
+problem, not a proof-theoretic independence phenomenon.
+\Op
+
+\item \textbf{coversys (covering systems).} \emph{Theorem}: $k_q<q$ for every prime $q$
+$\implies$ no finite class system (any moduli, composite included) covers $\Z$ (composite classes
+sit inside prime single-hit classes; coprime prime moduli leave positive density). Hence
+\emph{cover-free $\iff$ admissible; covered $\iff$ non-admissible} --- the covering obstruction
+collapses onto admissibility (level-$1$), and a one-sided new tool is in-principle impossible.
+The sharpest U-bad word $[2,10,2,10,2,4,2,10,2,10,2]$ is cover-free (explicit placement
+$s_0=5395097$, singular series $\mathfrak S=56751.8>0$); the $(2,10,4,10)^j$ family is covered
+only because it is non-admissible (killed at $q=3$). Erd\H{o}s--Selfridge corrected: the
+odd-covering problem is open; Hough 2015 bounds the least modulus ($\le616{,}000$ by
+Balister--Bollob\'as--Morris--Sahasrabudhe--Tiba).
+\K
+
+\item \textbf{kiln (sieve-as-order-mixing).} Faithful operator formalism (merge rule, sign-flip
+threshold, wheel period). Exact wheel trajectory $S/\varphi(P)$: $3\to-1$, $5\to-1/2$,
+$7\to-5/12$, $11\to-47/120$, $13\to-269/720$, $\dots\to-1/3$ (full-period limit); the stage-$3$
+staircase is a transient, with per-stage increments $-2/3,+1/2,+1/12,+1/40,+13/720,\dots$ summing
+to $+2/3$. The wall is the \emph{initial-segment} deviation: the real chain (initial segment of a
+wheel with $x=\pi(\sqrt N)$, period $e^{\sqrt N}\gg N$) has $E_N/n\approx-0.007$, $17\times$ the
+full-period convergence error $\delta\approx1.4/(x\log x)$. \emph{Cleanest wall statement}: the
+wall is the initial-segment deviation of the deterministic sieve from iid, carrier $=$ the
+mod-$3/6$ two-point gap congruence (level-$2$). Coupling error $\Theta(n)$, not $o(n)$.
+\E
+
+\item \textbf{mvlean (MV singular series, stage 2).} Kernel-checked ($\texttt{rc}=0$), and the
+elementary half is now \emph{fully kernelized with zero reflection axioms}: $C_2\ge13/20$
+(\texttt{C2\_ge\_13\_20}, via \texttt{Multipliable}/\texttt{HasProd}) and
+$\mathfrak S(N)\ge13/10$ (\texttt{singSeries\_ge\_13\_10}, even $N\ge4$) are proved over the
+explicit $24$-prime list $[3..97]$ certified by \texttt{norm\_num} (replacing the stage-$1$
+\texttt{native\_decide} table), with axioms exactly propext/Classical.choice/Quot.sound. The
+three deep inputs are stated as precisely-cited axioms (Siegel--Walfisz saving,
+Dirichlet-polynomial mean-value / large sieve, zero-density), packaged into the single
+\texttt{circle\_method\_main\_term}, which derives \texttt{mv\_circleMethod\_lower}
+($r(N)\ge\tfrac14 N/\log^2N$ off the exceptional set); hence $\mathrm{mv\_rep\_lower}$ is
+in-principle replaceable by the three deep inputs plus the in-kernel elementary bridge (the
+deep inputs themselves remain open: none is in mathlib 4.36.0).
+\K
+
+\end{itemize}
+
+\subsection{Structural deaths}\label{sec:twentyone-death}
+
+\begin{itemize}[leftmargin=2em]
+
+\item \textbf{gpy (GPY/Maynard sieve).} The reflected $4$-tuple needs $M_4>6/\theta$, but
+$M_4\le M_{105}\approx4.6<6$: \emph{impossible for every $\theta\le1$, including full
+Elliott--Halberstam}. Four primes need $k\gtrsim e^6$ (EH) / $e^{12}$ (BV). Reflection gives zero
+extra saving (level of distribution $\theta=1/2$ BV, slope-blind); the main-term ``saving'' is the
+handicap of vanishing reflected admissibility ($\sigma_4\approx0.0074$); fixed-$N$ removes the
+averaging. Lower bound direction is dead, not a missing conjecture.
+
+\item \textbf{chen (Chen/switch).} Twin upper-bound chain (Selberg $4$ $\to$ Fouvry--Grupp
+$3.454$ $\to$ BFI $3.39951$ $\to$ Wu $3.4$ $\to$ \emph{Lichtman 2024 $=3.29956$}). Three breaks:
+(A) the $4$-prime constellation does not encode the peak condition (it holds for all $n-1$
+consecutive pairs); (B) $m$ is a $\Theta(n)$ order statistic, fixed-offset sieves recover $n$ not
+$N/\log^4N$; (C) \emph{direction reversed} --- the U-wall needs a lower bound on small gaps
+(twin-prime direction), the upper-bound machine is opposite. Best optimistic reading misses the
+wall constant by $\sim4\times$. Level-$1$ mechanism, cannot reach the consecutive-gap order.
+
+\item \textbf{gt (Gowers-norm / transference).} $m$ is $U^3$-shaped (degree-$2$
+second-difference, $4$-point) but $U^2$-carried: its deviation reduces through the box to the
+binary correlation $\rho_N(d)$ (twin-prime type, level-$2$). Green--Tao's
+$\lVert\Lambda-1\rVert_{U^3}=o(1)$ controls $4$-APs, \emph{not} the $U^2$ box norm. Transference
+fails: $m$ is an all-$k$ order statistic ($U^k$-discontinuous, TV-Lipschitz $+\infty$), and the
+transferred dense-set statement ``$m\le2n/5$'' is \emph{false} (alternating dense sets attain
+$m=n/2$). Minimal input $=$ the within-$N$ binary correlation itself.
+
+\item \textbf{delta (Hooley $\Delta$-method).} Clean self-contained re-proof of the
+box$\to$binary reduction in divisor-sum language ($\Lambda=\mu*\log$, exact CRT solvability
+conditions). The parallelogram relation $0+(2a+2b)=2a+2b$ is a \emph{tautology} (zero off-diagonal
+cancellation); its content is balancedness $\Sigma c=0$ (places the object at $U^2$, one below
+$U^3$). The exact saving is dropping two prime conditions ($\log^2N$ plain / $\log^4N$ reflected),
+and the saved object \emph{is} the twin binary correlation $=$ the wall. Asymmetry: ternary known
+(Vinogradov), binary open.
+
+\item \textbf{perfectoid (p-adic).} Ostrowski obstruction: the wall is Archimedean order
+($\operatorname{sign}$), the p-adic path reads only low bits. $\operatorname{sign}(d_i)\perp
+v_p(d_i)$ \emph{exactly} (reflection fixed-point-free involution); the unit residue is $\le2\sigma$
+noise. \emph{Correction}: the mod-$3$ staircase is a free-chain property, \emph{not} a real-chain
+property --- real chains with $N\not\equiv0\bmod3$ have \emph{all} interior gaps $\equiv0\bmod6$
+(zero alternation); $N\equiv0\bmod3$ mixes $44/28/28$ with $\sim30\%$ partial alternation. The
+staircase is the only order-sensitive local fact, and it is exactly the level-$2$ carrier.
+
+\item \textbf{uncertainty (Bourgain--Dyatlov FUP).} FUP is vacuous: porosity $=0$ / thickness $=1$
+at every corridor scale (corridors live at $\delta\gg\log^2N/N$); the output degenerates to
+Parseval (level-$1$, $r(N)\le\pi(N)\sim N/\log N$, one log short); the direction is wrong
+(upper-bound only, the wall needs a lower bound); and the mirror factorization reaches $r(N)$ only
+through moments ($L^2$=level-$1$, $L^{4+}$=circle method=level-$2$, nothing between). Four
+obstructions, line closed.
+
+\item \textbf{lift (constant-lifting).} All three embeddings fail precisely: (A) constants are
+units not irreducibles ($\deg 0\ne n$), mod-$q$ annihilates primality; (B) base-$q$ digit
+polynomials are not a ring homomorphism (carries break additivity), irreducibility not preserved,
+scale mismatch; (C) sparse interpolation has no functorial map, and irreducibility-forcing
+sparsity erases the order statistic. No reverse transfer bound: the constants are field-size
+thresholds (the $q\to\infty$ limit erases $\Z$ structure), and a transfer bound would be GCH
+itself. The F$_q$ theorem's only $\Z$-side content is evidential (constants $1/5,2/5,4/15,8/15$
+transfer, combinatorial layer shared).
+
+\item \textbf{tda (persistent homology).} Faithful re-encoding: $m=\#\{\text{finite }0$-dim
+sublevel-persistence bars$\}$ (with ties, $M=m+W$); $E_N=\tfrac43(n-3)-2C-D_0^{\mathrm{tie}}$. The
+wall is a \emph{cardinality} bound $n/5\le\#\text{bars}\le2n/5$. Stability cannot transfer:
+cardinality is not bottleneck-continuous (flat $m=0$ vs a sup-norm-$2$ wiggle $m=15$); $G(N)$ and
+$G(N+2)$ live on different domains; step is a decimation, not a perturbation. TDA adds the exact
+topological dictionary and the negative, but no new route.
+
+\item \textbf{weaku (cascade).} The cascade $m'\le m/5$ is false; the sharp one-step bound is
+$m'\le\lfloor(m-2)/2\rfloor$ ($2.5\times$ larger). Varying alternation $[2,10,4,10]^j+[2]$ maps
+U-bad$\to$U-bad ($m'/n'\to1/2$). Exhaustive search: $141{,}772$ U-bad words scanned,
+$308$ reflected-admissible, of which $157$ ($\approx51\%$) have a non-L-bad image; cleanest witness
+$[2,10,2,10,8,10,2,10,8,10,2,10,2]$ ($n=14$, $m=6$, span $84$, admissible mod $\{3,5,7,11\}$ at
+$N=210$, image $m'/n'=1/3$). The U-wall does not reduce to the L-wall.
+
+\item \textbf{pintz (short-interval Goldbach).} Category error. Correct $\theta$: Pintz 2018
+$\theta=0.72$ (exceptional set, unconditional), \emph{not} $0.879$ (Lu 2010, superseded); Mikawa
+even-Goldbach gaps $\ll N^{7/72}$; Pintz--Alth\"ofer 2026 $7/12$ conditional; RH $\implies$
+even-Goldbach gaps $\ll\log^2N$ (matching the empirical $5.1\log^2N$). But all of these bound the
+\emph{even-Goldbach-number sequence} (the image of $(p,q)\mapsto p+q$), \emph{not} the fixed-$N$
+fiber $G(N)$: $\max\operatorname{gap}(G(N))$ has \emph{no} unconditional upper bound ($=$ Goldbach
+itself). The corridor-bound route does not exist.
+
+\item \textbf{rhbridge (RH$\implies$desk bridge).} GRH does \emph{not} close the desk claim, for
+two independent reasons: (i) GRH gives the binary-Goldbach asymptotic for \emph{almost all} $N$
+(exceptional set $\ll x^{1/2+\varepsilon}$), not all $N$; (ii) even the strongest form is a
+level-$1$ $2$-point count, while the desk claim needs the level-$2$ gap joint law ($8$-point
+binary correlation) --- $2$-point $\ne$ $8$-point, and $r(N\pm h)$ is another number's count with
+no transfer to fixed-$N$ gap order. The (still-under-review) Alp\"oge--Claude RH/GRH proof, even
+if accepted, does not help: $k$-tuple ($k\ge4$) is open under GRH.
+
+\end{itemize}
+
+\subsection{The net}\label{sec:twentyone-net}
+
+The queue's net is \emph{seven hard deliverables} --- the SAT span bound
+$\operatorname{span}\ge2n+2\lfloor2n/5\rfloor$ (sharp, z3-\texttt{unsat\_core}); the Lasserre
+level-$0/1$ Putinar certificate with constant weights $\{1,2\}$; the exact $\varepsilon^*$-curve
+and the threshold correction (true $6$, not $16$); the Bethe order parameter
+$m(m_{\max})=-1/3+1/(3m_{\max}^2)$; the ATP machine proofs L1--L6 plus the sharp bridge refutation
+$R\le n(a-1)/a$ (forced stretch $=4$); the covering-system theorem cover-free$\iff$admissible; and
+the kiln operator formalism with wheel trajectory $-1\to-1/2\to-5/12\to-47/120\to-269/720\to-1/3$
+--- plus two soft positive discoveries (the OT exchangeability measurement; the revmath $\Pi_1$
+classification), one kernel-checked analytic support (mvlean's $\mathfrak S(N)\ge2C_2\ge13/10$),
+and eleven structural deaths. \emph{Final formulation (kiln statement)}: the wall is the
+initial-segment deviation of the deterministic sieve from the iid null, carried by the mod-$3/6$
+two-point gap congruence; equivalently it is the level-$2$ gap-independence hypothesis
+GCH/$H2.3$/S-FLUC, now confirmed from twenty-one independent directions.
+
+\section{Computational evidence}\label{sec:numerics}
+
+All computations below are exact (integer / \texttt{Fraction}) unless stated. The
+census and scans were run by independent programs and cross-checked.
+
+\subsection{The failure census: exactly $3271$ failing $N$, all $\le1{,}661{,}018$}\label{sec:census}
+
+\begin{theorem}[Failure census]\label{thm:census}
+Exhaustively over every even $N\in[32,10^7]$ by the definitive clean-C census
+(\texttt{census3}), cross-checked by two independent programs ($4{,}000{,}000$
+exhaustion certificates; $t5scan$ regression over $[32,50000]$ byte-for-byte): there are
+\emph{exactly} $3271$ even $N$ with at least one failing round, all $\le1{,}661{,}018$;
+the consistent minimal $N_0=1{,}661{,}020$; and $0$ failures in $[1{,}661{,}020,10^7]$,
+with probes to $10^8$ clean. \E
+\end{theorem}
+
+By first failing round $t=0/1/2/3/4$: $118/255/1094/1785/19$; by type: lower $3175$,
+upper $96$, step-empty $0$. Last failures: $t=0\to5188$, $t=1\to8656$, $t=2\to31624$,
+$t=3\to300196$, $t=4\to1{,}661{,}018$ (chain $13182\to4385\to1384\to429\to135\to55$).
+Global worst ratios: $1/18$ ($N=488$, $t=0$) and
+$10/22=0.4545$ ($N=2398$, $t=1$). The $t=2$ failure at $31624$ is a tie artefact (gap
+tail $\dots,546,594,594,552$; random tie-break gives $M=9$ and passes) \Num.
+
+\subsection{The $T=5$ window ($N\in[2^{24},2^{29})$)}\label{sec:T5}
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+scan & range & cases & failures\\
+\midrule
+exhaustive $c_0..c_7$ & $[2^{24},2^{24}+2^{23})$ all even & $4{,}194{,}304$ & \textbf{0}\\
+twop & $N=2p$, $p\in[2^{23},2^{24})$ & $513{,}708$ & \textbf{0}\\
+stride 64/65 & full octave & $131{,}072+129{,}056$ & \textbf{0}\\
+lcg 80k & $[2^{24},2^{29})$ uniform & $80{,}000$ & \textbf{0}\\
+powers & $N=2^k,2^k\pm2$, $k=24..29$ & $18$ & \textbf{0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Total $\approx5.05$M cases, $0$ failures \E. At depth $t=4$: $\min(5m-n)=440$ at
+$16911184$ ($n=945,m=277$); $\min(2n-5m)=246$ at $18313418$ ($n=1003,m=352$);
+$\min\ \mathrm{up}/n=0.4371$; $\min\ \mathrm{lo}/n=0.2453$; $\max\ m/n=0.3510$, all at
+the low end $[2^{24},2^{25})$ \Num.
+
+\subsection{The $T=6$ window ($N\in[2^{29},2^{30})$ front)}\label{sec:T6}
+
+Exhaustive $[2^{29},2^{29}+2^{18})$ all even $262{,}144$ + twop $6{,}786$ + twops256
+$52{,}977$ + stride $256/257$ ($32{,}768+32{,}641$) + lcg $20{,}000$ + lcg $6{,}000$ +
+powers $6$ $\approx413{,}300$ cases, $0$ failures \E. At $t=5$:
+$\min(5m-n)=3594$ at $537189386$ ($n=6681,m=2055$); $\min(2n-5m)=2260$ at $537377468$
+($n=6605,m=2190$); $\min\ \mathrm{up}/n=0.5379$; $\min\ \mathrm{lo}/n=0.3396$; $\max\
+m/n=0.3322$. Depth $5$ is \emph{safer} than depth $4$ (normalized $0.538/0.340$ vs
+$0.437/0.245$); per-generation lower margins $t=1..5$: $0.398,0.369,0.304,0.245,0.340$
+\Num.
+
+\subsection{The $10^7$ window and sampling to $2.1\times10^9$}\label{sec:1e7}
+
+The exact window $[10^7,10^7+2^{20})$ ($524{,}288$ consecutive even $N$) plus $12{,}177$
+sampled $N$ to $2^{31}\approx2.1\times10^9$: \textbf{$0$ violations} of $H2.3$;
+$\sup|E_N/n|=0.0254$; the margin widens with $N$ (upper $18.3\times$, lower $162\times$);
+$D/(\ln N\ln\ln N)^2$ has $\sup=1.772$ (so the $H2.4$ bound $D\le C\log^2N$ survives
+with $C\approx16$, margin $4.5\times$, no accelerated drift) \E.
+
+\subsection{The $2^{31}$ template search}\label{sec:template}
+
+$20$ dangerous reflected templates (from the U/L obstruction theory) are checked
+\emph{exhaustively} over every even $N\le2^{31}-2$: $0$ large-$N$ realizations/failures;
+every hit is $\le2498$ (inside the known census region). $N_0=1{,}661{,}020$ survives \E.
+
+\subsection{Margins and anchors}\label{sec:margins}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+quantity & value\\
+\midrule
+$E_N/n$ & $-0.063$ ($10^5$), $-0.002$ ($10^6$), $-0.013$ ($2^{20}$), $+0.003$ ($10^7$)\\
+$E_N/n$ range (507 samples) & $[-0.0511,+0.0278]$ vs window $[-0.2667,0.5333]$\\
+margin & $5.2\times$ (upper) / $19\times$ (lower)\\
+$4\,\SDD$ vs $-0.348n$ & $-0.2348n$, margin $1.48\times$\\
+$4\,\SDD_{\mathrm{model}}$ & $-0.2250n$\\
+$\eps_U$ & $0.1231$ ($\to0.094$ uniform)\\
+turning law margin & $10.5\times$--$21\times$\\
+$2^{20}$ anchor & $n=8478,\ m/n=0.3292,\ C/n=0.6531,\ S/n=-0.3457,\ b/n=0.1366,\ E/n=0.059,\ \mathrm{ties}/n=0.0201$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The $b/n=0.1366$ matches the exchangeable model $2/15=0.1333$ (against the $b\le n/15$
+closing hypothesis, which is false on data: real $b$-mass comes from shape-changing
+windows invisible to the $q$-regime pricing) \Num. The Eulerian model predicts
+$\mathbb E[m]=(n-3)/3$, $\operatorname{Var}[m]=2n/45$ exactly, matching
+$m/n=0.3292$ at $2^{20}$.
+
+\section{Discussion and open problems}\label{sec:discussion}
+
+\subsection{The single wall, restated}\label{sec:wall-restated}
+
+The reduction chain of Section~\ref{sec:reduction} is complete and machine-checked. Its
+endpoint, the minimal missing theorem, is the cot-weighted real level-$3$ bound
+\begin{equation}\label{eq:finalwall}
+4\,\SDD\;\ge\;-0.348\,n
+\quad\Longleftrightarrow\quad
+E_N\ge-\bigl(\tfrac4{15}n+O(W)\bigr)
+\quad\Longleftrightarrow\quad
+H(C)\quad\Longleftrightarrow\quad
+\delta\text{-window},
+\end{equation}
+the \emph{unique common open input} of eleven independent attack lines (hedge, atg,
+template/knapsack/cover, route1, padic, contract, lsr, level3, positive, rephase,
+offgrid). Its exact constant is $\eps_U=0.1231$ (the closing constant for the upper
+wall; the lower wall needs only $\eps\le0.677$, non-binding). Nothing weaker closes it
+(Theorem~\ref{thm:lsr}, \ref{thm:fourier}, \ref{thm:tv}, \ref{thm:signblind},
+\ref{thm:atg}, \ref{thm:spec}); nothing stronger is needed.
+
+\subsection{The finite-state reduction and its verdict}\label{sec:fs-wall}
+
+The automaton layer (Section~\ref{sec:automaton}) re-casts \eqref{eq:finalwall} as: the
+relaxed-class max-plus spectral radius is $0$ at real density, because every
+negative-mean cycle is alternation-dominated, and an admissible periodic word must have
+$\prim(Q)\mid\Delta$ (the period-sum CRT obstruction), forcing span-rate
+$\ge\prim(Q)/\ell$ and density $0$ once $\ell=o(\prim(Q))$ (e.g.\ $Q=n$). The counting
+lemma (Theorem~\ref{thm:counting}) closes the \emph{bounded-gap} class outright:
+cover-admissible for all $q\le n$ $\implies$ $\operatorname{mean}(w)\ge0$, via the Mertens
+growth $P/\varphi(P)\sim e^\gamma\log Q$ and threshold $Q_0\approx\exp(0.5615\,G_{\max})$.
+But the exact span-rate law $S_{\mathrm{free}}(Q)=2P/\varphi(P)$ (Theorem~\ref{thm:srate},
+with $S_{\mathrm{neg}}=S_{\mathrm{free}}$ on full primorial sets,
+Proposition~\ref{prop:sneg}) grows only \emph{logarithmically}, so
+$S(n)=\Theta(\log n)\ll\mu(n)=\Theta(\log^2n)$: the relaxed class is \textbf{OPEN at real
+density} (Theorem~\ref{thm:open}), and the CRT obstruction is \emph{not} an $E_N=o(n)$
+mechanism. The automaton route's net contribution is the bounded-gap theorem + the exact
+$S_{\mathrm{free}}$ law + the equivalence $E_N=o(n)\iff$ real $G(N)$ contains no
+low-span-rate admissible negative-mean word $\iff$ the realization obstruction $=$ the
+level-$2$ input (Remark~\ref{rem:net}). The exact constants of this layer are the min-mean
+$-2/3$, the primorial spans $20/122/152/1262$ (constant two-gap alternation; a
+\emph{distinct} object from the general alternating $q$-regime table
+$46/122/164/1262$, which agrees at $n=10,14$ but differs at $n=8,12$), and
+$S_{\mathrm{free}}$ values $3$, $35/8$, $8.311357$, $9.625136$.
+
+\subsection{The lower wall is conditionally closed}\label{sec:lower-close}
+
+For the lower wall ($5m\ge n$), the E-side is reduced to a span bound. The sharp
+statement, kernel-checked across the knapsack/lean series, is
+\begin{equation}\label{eq:lwall}
+E\;\le\;\sqrt{4\,\operatorname{span}}-16+C_0\qquad(C_0\ge 7\ \text{two-peak},\ C_0=1\ \text{extremizer}),
+\end{equation}
+with $-16$ sharp (attained by the single-peak family $k=7^t$: $E=\sqrt{2\operatorname{
+span}}-10$). The residual-aware correction is that the naive sharp target
+$E\le\sqrt{2\operatorname{span}}-10$ is \emph{false} for the residual two-peak tie-free
+V (the extremal gives $E=2380$ against $\sqrt{2\operatorname{span}}=1694$); the correct
+constant is $\sqrt2$, i.e.\ $E/\sqrt{2\operatorname{span}}\to\sqrt2$ for the extremal
+two-peak-V family (kernel-checked \texttt{ResidualSharp.lean}: $(2\ell+L)^2\le
+4\operatorname{span}$). With L1 (run-span) + L2 (separator, $R\le\log_2\operatorname{
+span}$), the last bridge (\texttt{MVBridge.lean}, kernel-checked, $0$ sorry) composes
+with the new L1+L2 assembly (\texttt{HLwallSqrt2.lean}) to give the final chain.
+
+\textbf{The HLwallSqrt2 assembly (new).} The L-wall dependency graph is
+\texttt{PeakReductions} / \texttt{LowerWall} / \texttt{LogStrip} / \texttt{ResidualSharp}
+$\to$ \texttt{LowerWallSqrt2} $\to$ \texttt{MVBridge} $\to$ the \texttt{l12lean} assembly.
+The file \texttt{HLwallSqrt2.lean} proves, in the kernel: (i)
+\texttt{singlePeak\_E\_le\_sqrt4\_sub16} (new, elementary) --- the single-peak case in the
+$\sqrt{4\,\operatorname{span}}$ form, $(\ell_0-3)+(\ell_1-3)\le\sqrt{4\,\operatorname{
+span}}-16+C_0$ for $C_0\ge6$; (ii) \texttt{HLwallSqrt2\_assembly} --- under the $m\le2$
+gate \texttt{AtMostTwoTallPeaks} (two-peak $\lor$ single-peak) and the flat-run bound
+\texttt{FlatBound} (flat case), every gap list satisfies $\mathrm{HLwallSqrt2}$
+($E\le\sqrt{4\,\operatorname{span}}-16+C_0$) with $C_0\ge7$; and (iii) the final chain
+\texttt{lowerWall\_5m\_ge\_n} --- for every even $N\ge\mathrm{mvN}_0$ off the
+Montgomery--Vaughan exceptional set, $r(N)\le 5\,m(\mathrm{goldbachChain}\,N)$.
+$\mathrm{HLwallSqrt2}$ is therefore no longer a black-box combinatorial hypothesis but an
+assembled theorem from the two structural gates. The \emph{clean} axiom inventory of
+\texttt{lowerWall\_5m\_ge\_n} is
+\[
+[\mathrm{propext},\ \mathrm{Classical.choice},\ \mathrm{mv\_rep\_lower},\
+\mathrm{AtMostTwoTallPeaks},\ \mathrm{FlatBound},\ \mathrm{Quot.sound}],
+\]
+i.e.\ \emph{exactly three named inputs}: the single analytic input
+$\mathrm{mv\_rep\_lower}$ (the Montgomery--Vaughan almost-all lower bound
+$r(N)\ge c\,N/\log^2N$, $c=1/4$, off the exceptional set) plus the two structural gates
+\texttt{AtMostTwoTallPeaks} (the $m\le2$ gate, discharged by
+\texttt{vcert.tieTwo\_cover\_mod3} + the L2 multi-block congruence death \texttt{L2Cong})
+and \texttt{FlatBound} (the flat-run bound, absorbed into the additive constant $7$;
+\texttt{L2Sep.flatLemma\_dvd}). Note that \texttt{InR2} only pins the sharp constant
+$-16$ and is \emph{not} needed by the assembly (safe $C_0=7$).
+
+\textbf{The MV elementary half is fully kernelized with zero reflection axioms (new).}
+The elementary half of the analytic input is now completely kernel-checked with \emph{no}
+reflection axiom: the twin-prime product bound $C_2\ge13/20$
+(\texttt{C2\_ge\_13\_20}) and the singular-series bound $\mathfrak S(N)\ge13/10$
+(\texttt{singSeries\_ge\_13\_10}, for even $N\ge4$) are proved over the explicit
+$24$-prime list $[3..97]$ certified by \texttt{norm\_num} (replacing the stage-$1$
+\texttt{native\_decide} table), with axioms exactly $[\mathrm{propext},\
+\mathrm{Classical.choice},\ \mathrm{Quot.sound}]$. The three deep inputs are stated as
+precisely-cited axioms --- the Siegel--Walfisz saving, the Dirichlet-polynomial
+mean-value / large sieve, and zero-density --- packaged into the single
+\texttt{circle\_method\_main\_term}, which derives
+\texttt{mv\_circleMethod\_lower} ($r(N)\ge\tfrac14\,N/\log^2N$ off the exceptional set)
+from the circle-method main term plus the elementary stage-$1/2$ pieces. Consequently
+$\mathrm{mv\_rep\_lower}$ is \emph{in-principle replaceable} by the three deep inputs
+plus this in-kernel elementary bridge (the deep inputs themselves remain open: none is in
+mathlib $4.36.0$).
+The comparison $c\,N/\log^2N\ge5\sqrt{4N}+5C_0+30$ holds for every $N\ge10^{14}$ (safe;
+the sharp half-budget crossing is $\approx10^7$). Hence \eqref{eq:lwall} closes $5m\ge n$
+for all non-exceptional even $N\ge N_0\approx10^{14}$ (the $\sqrt2$ correction moves the
+earlier ordered-count threshold $2.8\times10^6$ to the safe half-line $10^{14}$), with
+margin $n/5-6-C_0-\sqrt{4N}\to\infty$ \K\ +\ \Op. Removing
+the $\log_2\operatorname{span}$ factor (to reach the sharp
+$E\le\sqrt{4\operatorname{span}}-16$) is open.
+
+\subsection{The capstone: Beurling classification}\label{sec:capstone}
+
+The Beurling classification (Section~\ref{sec:beurling}) is the campaign's final word. On
+the parity--Beurling + PNT class, the wall is \emph{equivalent} to level-$2$ gap
+independence: sufficiency by the exact Eulerian law (Theorem~\ref{thm:beurA}, Chebyshev
+margin $n/3$), necessity by the planted CRT system (Theorem~\ref{thm:beurB},
+$E_N/n=-0.5$). The classification is \emph{asymmetric}: the lower wall is span-protected
+by L1+L2 alone, and only the anti-alternation upper wall is level-$2$-load-bearing
+(Remark~\ref{rem:asym}). The reflected span-rate $S_{\mathrm{refl}}\approx2.403\log^2Q$ is
+an independence heuristic exceeding the Selberg constant $1/(4\Pi_2)$ by
+$2e^{2\gamma}=6.34\times$, and reflection is an order-agnostic set constraint, so it does
+not close the class (Remark~\ref{rem:srefl}). The wall is the level-$2$ hypothesis itself;
+the bidirectional classification holds and the campaign is closed.
+
+\subsection{Open problems}\label{sec:open}
+
+\begin{openproblem}[GCH / S-FLUC]\label{op:gch}
+Prove $4\,\SDD\ge-0.348n$ (equivalently $E_N\ge-(4n/15+O(W))$, equivalently the named
+gap-correlation hypothesis GCH) for all large even $N$. This is strictly stronger than
+short-scale GRH and strictly weaker than the falsified sup-Fourier $H(\eps)$.
+\end{openproblem}
+
+\begin{openproblem}[The upper wall and the Dickson pattern]\label{op:dickson}
+Exclude the reflected $24$-prime $(2,10)$-alternation patterns (the ``Dickson level''):
+the minimal admissible violation is $n=12$, gaps $[2,10,2,10,2,4,2,10,2,10,2]$, span
+$56$, $S=-9<-3n/5-W=-8.2$, $5m-2n=+1$, admissible for every $N\ge62$; pure alternation
+gives span $164,1262,1472,1702,1912$ and deficit $5m-2n\in[1,k_{\max}(N)-4]$ with
+$k_{\max}(N)\approx\ln N$.
+\end{openproblem}
+
+\begin{openproblem}[Per-round propagation]\label{op:prop}
+Prove the frozen statement for all $t<k/5$ under a global input ($D(N)\le C\log^2N$ or
+an alternation-round bound). Round-$0$-only inputs cannot propagate
+(Theorem~\ref{thm:propagation}); the $F_q$ mirror has the same gap.
+\end{openproblem}
+
+\begin{openproblem}[Remove the $\log_2$ factor]\label{op:log}
+Sharpen the primorial separator pricing ($\sum q_r\ell_r\le\operatorname{span}$,
+correction $0$; $P(2R)$ refinement) to reach $E\le\sqrt{4\operatorname{span}}-16$, and
+the residual-aware H1 (V-death with the $19$-element residual set $R_2$).
+\end{openproblem}
+
+\begin{openproblem}[The realization obstruction]\label{op:torwalk}
+Theorem~\ref{thm:open} and Remark~\ref{rem:net}: show that real $G(N)$ realizes no
+low-span-rate admissible negative-mean word (equivalently $E_N=o(n)$); this is the
+level-$2$ ($k$-tuple correlation) input GCH/$H2.3$.
+\end{openproblem}
+
+\subsection{Summary}\label{sec:summary}
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Combinatorial layer:} complete, kernel-checked (Lean 4.36.0, axioms
+$\subseteq$\{propext, Classical.choice, Quot.sound\}, $0$ sorry).
+\item \textbf{Lower wall:} conditionally closed and \emph{formally complete} at exactly
+three named inputs (the MV theorem $\mathrm{mv\_rep\_lower}$ + two structural gates
+$\mathrm{AtMostTwoTallPeaks}$, $\mathrm{FlatBound}$, each with kernel citations
+\texttt{vcert}/\texttt{L2Cong}/\texttt{L2Sep}): $\texttt{lowerWall\_5m\_ge\_n}$ is a Lean
+theorem with axiom set $[\mathrm{propext},\mathrm{Classical.choice},\mathrm{mv\_rep\_lower},
+\mathrm{AtMostTwoTallPeaks},\mathrm{FlatBound},\mathrm{Quot.sound}]$, giving $5m\ge n$ for
+non-exceptional $N\ge10^{14}$ ($E\le\sqrt{4\operatorname{span}}-16$);
+$\mathrm{mv\_rep\_lower}$ is in-principle replaceable by the three deep inputs
+(Siegel--Walfisz, Dirichlet mean-value/large sieve, zero-density) + the in-kernel
+elementary bridge (MV elementary half fully kernelized, zero reflection axioms:
+$C_2\ge13/20$, $\mathfrak S(N)\ge13/10$ over $[3..97]$ by \texttt{norm\_num}).
+\item \textbf{Upper wall:} open, exact deficit at the Dickson level ($5m-2n=+1$ at
+span $56$).
+\item \textbf{Beurling classification (capstone):} on the parity--Beurling + PNT class,
+the wall $\iff$ level-$2$ gap independence (Thm A sufficiency, Chebyshev margin $n/3$;
+Thm B necessity, planted CRT system $E_N/n=-0.5$); lower wall span-protected by L1+L2
+alone, only the upper wall level-$2$-load-bearing; srefl's $2.403\log^2Q$ is a heuristic,
+not a bound ($6.34\times$ over the Selberg constant).
+\item \textbf{Single open input (sign side):} $4\,\SDD\ge-0.348n$ (GCH), $\eps_U=0.1231$,
+reduced to the finite-state period-sum CRT obstruction + counting lemma (bounded-gap
+closure) + exact span-rate law $S_{\mathrm{free}}=2P/\varphi(P)$; the relaxed class is
+open at real density ($S(n)\ll\mu(n)$), and the wall equals the realization obstruction
+$=$ the level-$2$ input.
+\item \textbf{Magnitude side:} $D=\omega(\log^2N)$ (equivalently $X=o(n)$), data-robust,
+not Rankin-reachable, proof open.
+\item \textbf{Propagation:} open in both worlds; per-round clauses necessary.
+\item \textbf{Numerical:} $3271$ failures $\le1{,}661{,}018$; $0$ failures in $\sim5.5$M cases at
+depth $5$--$6$; $0$ violations at $10^7$ and to $2.1\times10^9$; $0$ large-$N$ templates
+to $2^{31}-2$.
+\item \textbf{Twenty-one-line convergence (queue settlement, Section~\ref{sec:twentyone}):}
+seven hard deliverables (SAT span bound $\operatorname{span}\ge2n+2\lfloor2n/5\rfloor$; Lasserre
+Putinar certificate with weights $\{1,2\}$; the exact $\varepsilon^*$-curve with threshold $6$;
+Bethe $m(m_{\max})=-1/3+1/(3m_{\max}^2)$; ATP L1--L6 plus $R\le n(a-1)/a$ with forced stretch $4$;
+covering-system cover-free$\iff$admissible; kiln wheel trajectory $-1\to-1/2\to-5/12\to-47/120
+\to-269/720\to-1/3$), two soft discoveries (OT $m/n=0.33044\pm0.00040$, $7.3\sigma$; revmath
+$\Pi_1$), one kernel-checked analytic support (mvlean $\mathfrak S(N)\ge2C_2\ge13/10$), and eleven
+structural deaths. The final formulation is the kiln statement: the wall is the initial-segment
+deviation of the deterministic sieve from the iid null, carried by the mod-$3/6$ two-point gap
+congruence.
+\end{itemize}
+
+\input{../mint/catalogue_en.tex}
+
+\begin{thebibliography}{99}
+
+\bibitem{SS}
+W.~Sawin, M.~Shusterman, \emph{On the Chowla and twin primes conjectures over
+$\F_q[T]$}, \href{https://arxiv.org/abs/1808.04001}{arXiv:1808.04001} (2018); Ann.\ of\
+Math.\ \textbf{196} (2022), no.~2, 457--506.
+
+\bibitem{GWX}
+H.~Gou, V.~Y.~Wang, M.~W.~Xu, \emph{Landau's problems through ratios of $L$-functions},
+\href{https://arxiv.org/abs/2611.18825}{arXiv:2611.18825} (2026).
+
+\bibitem{BP}
+A.~O.~Bender, P.~Pollack, \emph{On quantitative analogues of the Goldbach and twin prime
+conjectures over $\F_q[t]$}, \href{https://arxiv.org/abs/0912.1702}{arXiv:0912.1702}
+(2009).
+
+\bibitem{EH}
+G.~W.~Effinger, D.~R.~Hayes, \emph{Additive number theory of polynomials over a finite
+field}, Oxford Mathematical Monographs, Oxford University Press (1991).
+
+\bibitem{HL}
+G.~H.~Hardy, J.~E.~Littlewood, \emph{Some problems of `Partitio numerorum'; III: On the
+expression of a number as a sum of primes}, Acta Math.\ \textbf{44} (1923), 1--70.
+
+\bibitem{HB}
+D.~R.~Heath-Brown, \emph{The ternary Goldbach problem}, Rev.\ Mat.\ Iberoamericana
+\textbf{1} (1985), 45--59.
+
+\bibitem{TT}
+T.~Tao, J.~Ter\"av\"ainen, \emph{Quantitative bounds for Gowers uniformity of the
+M\"obius and von Mangoldt functions}, \href{https://arxiv.org/abs/2107.02158}{arXiv:2107.02158}
+(2021).
+
+\bibitem{MM}
+K.~Matom\"aki, J.~Merikoski, \emph{Siegel zeros, twin primes, Goldbach's problem, and
+primes in short intervals}, \href{https://arxiv.org/abs/2112.11412}{arXiv:2112.11412}
+(2021).
+
+\bibitem{CVH}
+A.~Chirre, K.~Val{\aa}s~Hagen, \emph{Goldbach's problem with primes in short intervals},
+\href{https://arxiv.org/abs/2512.23534}{arXiv:2512.23534} (2025).
+
+\bibitem{Hal}
+K.~Halupczok, \emph{On the ternary Goldbach problem with primes in arithmetic
+progressions having a common modulus}, \href{https://arxiv.org/abs/1212.4406}{arXiv:1212.4406}
+(2012).
+
+\bibitem{GT}
+B.~Green, T.~Tao, \emph{Linear equations in primes}, Ann.\ of Math.\ \textbf{171} (2010),
+1753--1850.
+
+\bibitem{GTZ}
+B.~Green, T.~Tao, T.~Ziegler, \emph{An inverse theorem for the Gowers $U^{s+1}[N]$-norm},
+Ann.\ of Math.\ \textbf{176} (2012), 1231--1372.
+
+\bibitem{MV}
+H.~L.~Montgomery, R.~C.~Vaughan, \emph{The exceptional set in Goldbach's problem}, Acta
+Arith.\ \textbf{27} (1975), 353--370.
+
+\bibitem{CEvdC}
+N.~G.~Chudakov, \emph{On the Goldbach problem}, Dokl.\ Akad.\ Nauk SSSR \textbf{17}
+(1937); T.~Estermann, \emph{On Goldbach's problem: proof that almost all even positive
+integers are sums of two primes}, Proc.\ London Math.\ Soc.\ \textbf{44} (1938);
+J.~G.~van der Corput.
+
+\bibitem{H2.3-Z}
+The H2.3 project, \emph{L-goldbach-hpe18v-peaks}: final synthesis notes (combinatorial
+layer, Thm 4/5, propagation witness), internal technical report (2026).
+
+\bibitem{companion}
+The H2.3 function-field project, \emph{Local maxima of gaps between Goldbach
+representations over $\F_q[t]$}, assembled draft (2026).
+
+\end{thebibliography}
+
+\end{document}

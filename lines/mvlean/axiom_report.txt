@@ -1,0 +1,8 @@
+'MVSingularSeries.C2_ge_13_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MVSingularSeries.singSeries_ge_13_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MVSingularSeries.twinTable_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MVSingularSeries.multipliable_twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MVSingularSeries.mv_circleMethod_lower' depends on axioms: [propext,
+ Classical.choice,
+ MVSingularSeries.circle_method_main_term,
+ Quot.sound]

@@ -1,0 +1,10 @@
+_t3.lean:6:54: error: unsolved goals
+⊢ 30 = 11
+_t3.lean:10:59: error: unsolved goals
+⊢ 785882 = 0
+_t3.lean:16:70: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMod ℕ ℕ (ZMod 887)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+_t3.lean:16:99: error: unsolved goals
+⊢ 277178 = 277178 % 887

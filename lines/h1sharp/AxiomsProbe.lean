@@ -1,0 +1,5 @@
+import ResidualSharp
+
+#print axioms KnapsackResidualSharp.twoPeak_span_convex
+#print axioms KnapsackResidualSharp.twoPeak_E_sqrt
+#print axioms KnapsackResidualSharp.E_le_sqrt4span

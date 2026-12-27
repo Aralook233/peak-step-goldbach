@@ -1,0 +1,47 @@
+# --- Lean build artifacts ---
+*.olean
+*.olean.lock
+lake-packages/
+.build/
+.lean/
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+
+# --- C / C# builds ---
+*.exe
+*.obj
+*.dll
+
+# --- LaTeX ---
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+
+# --- Logs and raw scan dumps ---
+*.log
+*.jsonl
+# raw exhaustive scan outputs were excluded at build time (files > 1 MB)
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# --- Secrets (belt-and-suspenders; none are included) ---
+.env
+*.pem
+id_rsa*
+*secret*
+*token*
+*.key

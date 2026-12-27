@@ -1,0 +1,35 @@
+== extended falsification frontier (upper side), alphabet (2, 4, 6, 8, 10) ==
+  n=18: mmax=8  upper-violators=16886  best admissible up_margin=3.20  tpl=(2, 10, 8, 10, 2, 10, 2, 10, 8, 10, 2, 10, 2, 10, 8, 10, 2)
+  n=20: mmax=9  upper-violators=48620  best admissible up_margin=4.00  tpl=(2, 10, 8, 10, 2, 10, 2, 10, 2, 4, 2, 10, 2, 10, 2, 10, 8, 10, 2)
+  n=22: mmax=10  upper-violators=1074944  best admissible up_margin=4.80  tpl=(4, 8, 6, 10, 6, 8, 6, 10, 2, 10, 2, 10, 2, 10, 6, 8, 6, 10, 6, 8, 4)
+
+== alternation q-regime theorem vs exact local analysis (a,b <= 300) ==
+   MISMATCH n=8 a=6 b=4: exact=IMPOSSIBLE pred=ADMISSIBLE reason=None
+   MISMATCH n=8 a=6 b=14: exact=IMPOSSIBLE pred=ADMISSIBLE reason=None
+   MISMATCH n=8 a=6 b=44: exact=IMPOSSIBLE pred=ADMISSIBLE reason=None
+  n= 8 (k=3): 2028/22350 admissible, min span=46 (a,b)=(10, 2), mismatches=1347
+   MISMATCH n=10 a=6 b=14: exact=IMPOSSIBLE pred=ADMISSIBLE reason=None
+   MISMATCH n=10 a=6 b=44: exact=IMPOSSIBLE pred=ADMISSIBLE reason=None
+   MISMATCH n=10 a=6 b=64: exact=IMPOSSIBLE pred=ADMISSIBLE reason=None
+  n=10 (k=4): 748/22350 admissible, min span=122 (a,b)=(2, 28), mismatches=1502
+   MISMATCH n=12 a=6 b=64: exact=IMPOSSIBLE pred=ADMISSIBLE reason=None
+   MISMATCH n=12 a=6 b=134: exact=IMPOSSIBLE pred=ADMISSIBLE reason=None
+   MISMATCH n=12 a=6 b=274: exact=IMPOSSIBLE pred=ADMISSIBLE reason=None
+  n=12 (k=5): 311/22350 admissible, min span=164 (a,b)=(14, 16), mismatches=634
+   MISMATCH n=14 a=6 b=134: exact=IMPOSSIBLE pred=ADMISSIBLE reason=None
+   MISMATCH n=14 a=6 b=274: exact=IMPOSSIBLE pred=ADMISSIBLE reason=None
+   MISMATCH n=14 a=10 b=116: exact=IMPOSSIBLE pred=ADMISSIBLE reason=None
+  n=14 (k=6): 102/22350 admissible, min span=1262 (a,b)=(2, 208), mismatches=524
+   MISMATCH n=16 a=6 b=134: exact=IMPOSSIBLE pred=ADMISSIBLE reason=None
+   MISMATCH n=16 a=6 b=274: exact=IMPOSSIBLE pred=ADMISSIBLE reason=None
+   MISMATCH n=16 a=10 b=116: exact=IMPOSSIBLE pred=ADMISSIBLE reason=None
+  n=16 (k=7): 59/22350 admissible, min span=1472 (a,b)=(2, 208), mismatches=315
+   MISMATCH n=18 a=6 b=274: exact=IMPOSSIBLE pred=ADMISSIBLE reason=None
+   MISMATCH n=18 a=14 b=16: exact=IMPOSSIBLE pred=ADMISSIBLE reason=None
+   MISMATCH n=18 a=20 b=22: exact=IMPOSSIBLE pred=ADMISSIBLE reason=None
+  n=18 (k=8): 26/22350 admissible, min span=1702 (a,b)=(22, 188), mismatches=136
+   MISMATCH n=20 a=30 b=124: exact=IMPOSSIBLE pred=ADMISSIBLE reason=None
+   MISMATCH n=20 a=30 b=278: exact=IMPOSSIBLE pred=ADMISSIBLE reason=None
+   MISMATCH n=20 a=42 b=288: exact=IMPOSSIBLE pred=ADMISSIBLE reason=None
+  n=20 (k=9): 5/22350 admissible, min span=1912 (a,b)=(22, 188), mismatches=28
+  theorem vs exact analysis: MISMATCHES FOUND

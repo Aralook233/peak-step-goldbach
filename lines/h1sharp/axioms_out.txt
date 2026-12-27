@@ -1,0 +1,3 @@
+'KnapsackResidualSharp.twoPeak_span_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnapsackResidualSharp.twoPeak_E_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnapsackResidualSharp.E_le_sqrt4span' does not depend on any axioms

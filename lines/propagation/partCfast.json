@@ -1,0 +1,212 @@
+{
+ "census": {
+  "worst": {
+   "U1": 226,
+   "L1": 56,
+   "Sup1": 6,
+   "Slo1": 12
+  },
+  "n_violations_t1": 231,
+  "rows": [
+   [
+    276,
+    32,
+    8,
+    8,
+    1,
+    0,
+    0,
+    {
+     "npos": true,
+     "U": true,
+     "L": false,
+     "Sup": true,
+     "Slo": false
+    }
+   ],
+   [
+    318,
+    30,
+    9,
+    9,
+    2,
+    1,
+    0,
+    {
+     "npos": true,
+     "U": false,
+     "L": false,
+     "Sup": true,
+     "Slo": true
+    }
+   ],
+   [
+    420,
+    60,
+    17,
+    17,
+    4,
+    2,
+    0,
+    {
+     "npos": true,
+     "U": false,
+     "L": false,
+     "Sup": true,
+     "Slo": true
+    }
+   ],
+   [
+    432,
+    38,
+    11,
+    11,
+    3,
+    2,
+    0,
+    {
+     "npos": true,
+     "U": false,
+     "L": false,
+     "Sup": true,
+     "Slo": true
+    }
+   ],
+   [
+    510,
+    64,
+    21,
+    21,
+    6,
+    2,
+    1,
+    {
+     "npos": true,
+     "U": false,
+     "L": false,
+     "Sup": true,
+     "Slo": true
+    }
+   ],
+   [
+    558,
+    46,
+    14,
+    14,
+    2,
+    0,
+    1,
+    {
+     "npos": true,
+     "U": true,
+     "L": false,
+     "Sup": true,
+     "Slo": false
+    }
+   ],
+   [
+    582,
+    50,
+    13,
+    13,
+    3,
+    0,
+    0,
+    {
+     "npos": true,
+     "U": true,
+     "L": false,
+     "Sup": true,
+     "Slo": true
+    }
+   ],
+   [
+    610,
+    40,
+    10,
+    10,
+    2,
+    0,
+    0,
+    {
+     "npos": true,
+     "U": true,
+     "L": false,
+     "Sup": true,
+     "Slo": true
+    }
+   ],
+   [
+    666,
+    62,
+    15,
+    15,
+    4,
+    1,
+    0,
+    {
+     "npos": true,
+     "U": true,
+     "L": false,
+     "Sup": true,
+     "Slo": true
+    }
+   ],
+   [
+    672,
+    66,
+    21,
+    21,
+    2,
+    0,
+    7,
+    {
+     "npos": true,
+     "U": true,
+     "L": false,
+     "Sup": true,
+     "Slo": false
+    }
+   ],
+   [
+    682,
+    32,
+    9,
+    9,
+    2,
+    0,
+    0,
+    {
+     "npos": true,
+     "U": true,
+     "L": false,
+     "Sup": true,
+     "Slo": true
+    }
+   ],
+   [
+    696,
+    60,
+    18,
+    18,
+    5,
+    2,
+    0,
+    {
+     "npos": true,
+     "U": false,
+     "L": false,
+     "Sup": true,
+     "Slo": true
+    }
+   ]
+  ]
+ },
+ "rnd": {
+  "trials": 40000,
+  "round0valid_bad1": 105,
+  "bad_admissible": 0,
+  "bad_impossible": 105,
+  "admissible_examples": []
+ }
+}

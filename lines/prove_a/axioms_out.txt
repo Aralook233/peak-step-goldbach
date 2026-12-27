@@ -1,0 +1,5 @@
+'PeakReduce.tiebreak_peak_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeakReduce.corL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeakReduce.corU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeakReduce.tieFree_vshape' depends on axioms: [propext, Quot.sound]
+'PeakReduce.monotone_run_sqrt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

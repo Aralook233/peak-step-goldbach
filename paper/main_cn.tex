@@ -1,0 +1,1500 @@
+\documentclass[11pt]{ctexart}
+
+% ===========================================================================
+%  Goldbach 表示上的峰值步游戏：到一个有限状态 CRT 障碍的精确归约
+%  完整汇编稿。不提交。作者占位。编译：xelatex（两次，处理交叉引用）。
+% ===========================================================================
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\step}{\mathrm{step}}
+\newcommand{\SDD}{\mathrm{SDD}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\prim}{\mathrm{primorial}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{conjecture}[theorem]{猜想}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{hypothesis}[theorem]{假设}
+\newtheorem{setup}[theorem]{设定}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注记}
+\newtheorem{openproblem}[theorem]{开放问题}
+\newtheorem*{claim*}{诚实的账}
+
+% 状态标记
+\newcommand{\K}{\,\textbf{[内核机检]}}
+\newcommand{\E}{\,\textbf{[引擎认证]}}
+\newcommand{\Num}{\,\textbf{[数值]}}
+\newcommand{\Op}{\,\textbf{[开放]}}
+
+\title{\bfseries Goldbach 表示上的峰值步游戏：\\[2pt]
+到一个有限状态 CRT 障碍的精确归约}
+
+\author{L-goldbach-hpe18v-peaks 协作组\\[2pt]
+\small（汇编稿；作者占位；不提交）}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+对偶数 $N$ 记 $G(N)=\{p\in[3,N-3]: p$ 与 $N-p$ 均为素数$\}$ 为 Goldbach 表示的\emph{全反足
+集}，按大小排列，$g_i$ 为其相邻间隙。我们研究\emph{峰值步游戏}：算子 $\step$ 恰好保留那些
+间隙为严格局部最大的元素，以及命题：对所有充分大的偶 $N$，峰数 $m$ 满足
+$\tfrac15 n\le m\le\tfrac25 n$（$n=|G(N)|$），且同样的两面墙对 $\step$ 的每一次迭代成立。
+我们给出该问题的完整精确归约。组合层——$\step$ 等于曲率变号；tie 恒等式 $M=m+W$；刚性引理
+CorU/CorL；精确 U/L 等价（$b\le n/15$，$E\le n/5-6$）；符号自相关墙
+$5m\le 2n\iff S\ge-\tfrac35n-W$ 与 $5m\ge n\iff S\le\tfrac15n-W$；余切坍缩
+$S=4\,\SDD+X$；以及中心化墙
+$E_N=S+(n-3)/3\in[-\tfrac4{15}n-O(W),\tfrac8{15}n-O(W)]$——是纯有限集组合加 Fourier 分析，
+并已在 Lean~4 中内核机检。我们记录唯一剩余墙的六个等价形式，含精确常数
+$\eps_U=0.1231$、余切墙 $4\,\SDD\ge-0.348\,n$、以及尖锐下界墙
+$E\le\sqrt{4\,\operatorname{span}}-16$。我们证明一族\emph{负结构}定理：没有任何严格更弱
+的假设能闭合此墙（LSR-2 不足；sup-Fourier 形式被证伪；TV 形式为假；sign-blind 统计不可能；
+无全局输入则逐轮传播不可能；ATG/包含-排除路线发散；谱与 Burgess 重装只是同一墙的重述）。
+函数域类比在两个大 $q$ regime 下是\emph{定理}（同伴论文），从而隔离出 $\Z$ 上唯一缺失的算术
+输入。最后我们把该输入归约为一个\emph{有限状态}陈述：一个宽松类自动机，其最小/最大平均环权
+为 $-2/3$ 与 $\to4/3$，一个精确的周期和定理（周期 $\ell$、和为 $\Delta$ 的周期字在 $q\nmid\Delta$
+时于长 $\ge2q\ell$ 处模 $q$ 覆盖不可容）、一个 CRT 障碍，以及一个计数引理（Mertens 增长
+$P/\varphi(P)\sim e^\gamma\log Q$），它闭合有界 gap 宽松类：对所有 $q\le n$ 覆盖可容
+$\implies$ $\operatorname{mean}(w)\ge0$；以及精确跨度率定律 $S_{\mathrm{free}}(Q)=2P/\varphi(P)$
+（可达、对数增长，全素数阶乘集上经模 $3$ 交错有 $S_{\mathrm{neg}}=S_{\mathrm{free}}$）。因
+$S(n)=\Theta(\log n)\ll\mu(n)=\Theta(\log^2n)$，宽松类在真密度下\textbf{开放}：CRT 障碍不是
+$E_N=o(n)$ 机制，automaton 路线把墙归约为实现障碍——真 $G(N)$ 是否实现低跨度率可容负平均字——即
+level-$2$（$k$-元组相关）输入 GCH/$H2.3$。收官 Beurling 分类收口战役：在 parity--Beurling + PNT
+类上，墙\emph{等价于} level-$2$ gap 独立（充分性经精确 Eulerian 律 $\mathbb E[m]=(n-3)/3$、
+$\operatorname{Var}[m]=2n/45$ 以 Chebyshev 余量 $n/3$；必要性经一个 planted CRT 系统
+$E_N/n=-0.5$ 违上墙），下墙由 L1+L2 单独护住、只有反交替上墙承重 level-$2$；且反射跨度率
+$S_{\mathrm{refl}}\approx2.403\log^2Q$ 只是独立启发值，超 Selberg 常数 $1/(4\Pi_2)$ 达
+$2e^{2\gamma}=6.34\times$，故与序无关的反射（集合约束）不闭合类。我们报告穷举
+计算证据：恰好 $3271$ 个失败 $N$，全部 $\le 1{,}661{,}018$；深度 $5$ 的 $>500$ 万例与深度 $6$ 的
+$>40$ 万例中 $0$ 失败；$10^7$ 处 $524{,}288$ 个连续 $N$ 与抽样至 $2.1\times10^9$ 的
+$0$ 违例；以及全部偶 $N\le 2^{31}-2$ 上 $20$ 个危险模板的 $0$ 个大 $N$ 实现。
+最后（第 \ref{sec:twentyone} 节）我们结算本战役的\emph{二十一线}队列：十个新正面结果与
+十一个结构性死，其净额为\emph{七项硬交付}（闭式或机检的新定理）、两项软正发现、以及十一项
+独立确认墙即 level-$2$ 假设本身。最干净的最后表述是\emph{kiln 陈述}：墙是确定性筛相对
+iid 零点的初段偏差，由 mod-$3/6$ 两点 gap 同余承载。
+\end{abstract}
+
+\tableofcontents
+
+\section{引言与冻结命题}\label{sec:intro}
+
+\subsection{峰值步游戏}\label{sec:game}
+
+对偶数 $N\ge4$ 记
+\begin{equation}\label{eq:G}
+G(N)\;=\;\bigl\{\,p\in[3,N-3]\;:\; p \text{ 素数且 } N-p \text{ 素数}\,\bigr\},
+\qquad n=n(N)=|G(N)| .
+\end{equation}
+这是\emph{全反足}集：对合 $p\mapsto N-p$ 是 $G(N)$ 到自身的无不动点映射，故 $n$ 把每个无序
+表示 $\{p,N-p\}$ 计两次。将其元素递增排列为 $s_1<s_2<\cdots<s_n$，并记
+\begin{equation}\label{eq:gaps}
+g_i=s_{i+1}-s_i\quad(1\le i\le n-1)
+\end{equation}
+为间隙。$G(N)$ 中除对角线 $p=N/2$ 外的每个元素都是奇素数，故每个 $g_i$ 都是偶数。\emph{曲率}
+（二阶差）为
+\begin{equation}\label{eq:d}
+d_i=g_i-g_{i-1}\quad(2\le i\le n-1),\qquad A_i=\sgn(d_i)\in\{-1,0,+1\},
+\end{equation}
+其中 $A_i=0$ 记录 tie（$g_i=g_{i-1}$）。间隙序列的一个\emph{局部最大}（峰）是指标
+$i\in[2,n-2]$ 满足 $d_i>0>d_{i+1}$，即 $g_i>g_{i-1}$ 且 $g_i>g_{i+1}$。对有限有序集
+$X=\{x_1<\cdots<x_{|X|}\}$（间隙 $g^X_i=x_{i+1}-x_i$），\emph{step 算子}为
+\begin{equation}\label{eq:step}
+\step(X)=\{x_i : i\in[2,|X|-2],\ g^X_i>g^X_{i-1}\text{ 且 }g^X_i>g^X_{i+1}\}.
+\end{equation}
+故 $\step$ 恰好保留间隙为严格局部最大的那些元素。
+
+\begin{definition}[冻结命题]\label{def:frozen}
+存在 $N_0\ge 32$，使对所有偶 $N\ge N_0$ 成立：记 $k=1+\lfloor\log_2 N\rfloor$、
+$S_t=\step^t G(N)$。则对所有整数 $t<k/5$：
+\begin{equation}\label{eq:frozen}
+0<|S_t|,\qquad |S_t|\le 5|S_{t+1}|,\qquad 5|S_{t+1}|\le 2|S_t| .
+\end{equation}
+\end{definition}
+
+\begin{remark}[$t$-范围：向下取整 vs 实对数]\label{rem:trange}
+桌任务把量词写作 $t<(1+\log_2N)/5$（实 $\log_2$）；Lean 的
+\texttt{hpeStatement}/\texttt{HpeInput} 把它形式化为 $t<k/5$，$k=1+\lfloor\log_2N\rfloor$。
+对整数 $t$ 两个界至多差 $1$，且仅在 $\log_2N$ 在边界附近非整数时发生，故冻结命题对非 $2$ 的
+幂的 $N$（边缘地）弱于桌任务表述。在 $N=2^{20}$ 锚点 $\log_2N$ 精确、两者一致。
+\end{remark}
+
+记 $n=|S|$、$m=|\step S|$，则单轮断言即 $n/5\le m\le 2n/5$（外加非空）。两个不等式分别是
+\emph{下界墙}（$n\le 5m$，即 $5m\ge n$）与\emph{上界墙}（$5m\le 2n$）。一个标准论证（记录在
+综合笔记中）表明冻结命题蕴含 $r(N)\ge c\,N^{0.2643856\dots}$ 对所有大偶 $N$，指数
+$\alpha=\tfrac15\log_2(5/2)\approx 0.2643856$，从而蕴含（二元）Goldbach。问题因此严格位于
+``Goldbach'' 之上、完整 Hardy--Littlewood $k$-元组层级之下（第 \ref{sec:negative} 节）。
+
+\subsection{状态标记与诚实}\label{sec:markers}
+
+本文只做汇编、不提交。每条陈述都带四个标记之一：
+
+\begin{itemize}[leftmargin=2em]
+\item \K ：陈述经 Lean 4.36.0 内核机检（编译 rc$=0$、零警告、公理仅限
+\texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound}；无
+\texttt{sorry}/\texttt{admit}/\texttt{axiom}）。
+\item \E ：陈述由确定性精确计算（穷举、精确整数 DP、或 $0$ 违例的精确证书）认证。
+\item \Num ：有限数值测量，\emph{不是}证明。
+\item \Op ：未证明的假设/定理。
+\end{itemize}
+
+判定为\emph{开放}：无证明、无无界失败族。归约链完整成型并逐环机检；两面墙收敛到同一个最小缺失
+定理（第 \ref{sec:sixforms} 节）；下界墙有条件性闭合定理。全部计算证据（$\le 10^7$ 穷举、
+$T=5/6$ 窗口约 $5.5$M 例）$0$ 失败，$3271$ 个失败 $N$ 全部 $\le 1{,}661{,}018$。
+
+\section{设定与记号}\label{sec:setup}
+
+\begin{setup}[组合层]\label{setup:combinatorics}
+下文中 $S=\{s_1<\cdots<s_n\}$ 是任意有限全序相异整数集，间隙 $g_i=s_{i+1}-s_i>0$；对
+Goldbach 问题取 $S=G(N)$（\eqref{eq:G}）。对 $i\in[2,n-2]$ 定义：
+\begin{align*}
+m   &= \#\{i : d_i>0>d_{i+1}\}=\#\{i:A_i=+1,A_{i+1}=-1\} &&\text{（峰）},\\
+m_v &= \#\{i : d_i<0<d_{i+1}\} &&\text{（谷）},\\
+C   &= m+m_v &&\text{（转向点）},\\
+S_{\mathrm{sgn}} &= \sum_{i=2}^{n-2} A_i A_{i+1} &&\text{（符号自相关）},\\
+B   &= A_2-A_{n-1},\\
+T_0 &= \#\{i : A_i=A_{i+1}=0\},\\
+T_1 &= \#\{i : (A_i,A_{i+1})\in\{(+1,0),(0,-1)\}\},\\
+D_0 &= \#\{i : A_iA_{i+1}=0\},\\
+W   &= 3-B+2T_1+T_0 .
+\end{align*}
+最后 $E_N:=S_{\mathrm{sgn}}+(n-3)/3$。为省记号，在不致混淆时把 $S_{\mathrm{sgn}}$ 记为 $S$。
+\end{setup}
+
+\begin{remark}[$W$ 修正]\label{rem:W}
+$D_0$ 是含零的相邻符号对数；$T_1$ 计``下降'' tie 邻接；$T_0$ 计 tie--tie 邻接。tie-free 情形
+$D_0=T_1=T_0=0$、$W=3-B$。一般 $|B|\le 2$、$0\le 2T_1+T_0\le 2\cdot\#\{tie\}$，故
+\[
+W=O\bigl(1+\#\{i\in[2,n-1]:d_i=0\}\bigr).
+\]
+\end{remark}
+
+\section{归约链}\label{sec:reduction}
+
+本节是 $\Z$ 上的纯有限集组合；除非另有标记，每条带编号的陈述均已内核机检（\K）。链条为：
+$\step\longleftrightarrow$ 曲率变号 $\to$ tie 恒等式 $\to$ CorU/CorL $\to$ U/L 等价 $\to$
+S-墙 $\to$ 余切坍缩 $\to$ $E_N$-墙。
+
+\subsection{step $\longleftrightarrow$ 曲率变号}\label{sec:step}
+
+\begin{lemma}[峰恰为 step 像]\label{lem:step}
+$|\step(G(N))|=m$，且 $\step(S)$ 的保留元素恰为严格峰间隙的左端点。
+\end{lemma}
+
+\begin{proof}
+$s_i\in\step(G(N))$ 当且仅当 $g_i>g_{i-1}$ 且 $g_i>g_{i+1}$ 当且仅当 $d_i>0$ 且
+$d_{i+1}<0$ 当且仅当 $i$ 是局部最大。这是双射。\qedhere
+\end{proof}
+
+\K（Lean \texttt{HpeGlue.lean}：\texttt{step\_eq\_image}、\texttt{step\_card\_eq}）。
+
+\subsection{tie 恒等式 $M=m+W$}\label{sec:tie}
+
+记 $M$ 为\emph{规范 tie-break}（向左端打破）下的峰数。则：
+
+\begin{lemma}[tie 恒等式]\label{lem:tie}
+记 $W$ 为左升 tie-run 数，则 $M=m+W$，且 $m\le M\le m+T$、$W\le T$、$W_b\le T$、
+$W_b\le W+1$（$T=\#\{d_i=0\}$，$W_b$ 为弱最大 run 数）。
+\end{lemma}
+
+\K（Lean \texttt{PeakReduce.lean}：\texttt{tiebreak\_peak\_identity}、
+\texttt{peaks\_le\_tiebreak}、\texttt{tiebreak\_le\_peaks\_add\_ties}、
+\texttt{leftRiseRuns\_le\_ties}、\texttt{weakMaxRuns\_le\_ties}、
+\texttt{weakMaxRuns\_le\_leftRise\_plus\_one}）；在 $70{,}763$ 个轮实例上 $0$ 违例 \E。朴素
+的``任意扰动给 $M=m+W$''为假：一个 tie-run 在任意扰动下可获多个严格峰；精确版本仅对规范
+tie-break 成立。
+
+\subsection{CorU / CorL：失败 $\Rightarrow$ 刚性素数构型}\label{sec:cor}
+
+\begin{lemma}[CorU，上墙]\label{lem:corU}
+若 $5m>2n$，则存在两个距离 $2$ 的峰（$b\ge1$），即严格交错的 $5$-间隙窗口
+$g_{j-1}<g_j>g_{j+1}<g_{j+2}>g_{j+3}$。$t=0$ 时这是反射 $12$-素数镜面交错。
+\end{lemma}
+
+\begin{proof}
+两个相异峰不相邻（$d_i>0>d_{i+1}$ 与 $d_{i+1}>0>d_{i+2}$ 不能在指标 $i+1$ 同时成立），故峰两两
+距离 $\ge2$，于是 $3m\le n$。若又 $5m>2n$ 则 $3m\le n<5m/2$，矛盾。故某两个峰距离恰为 $2$。
+\qedhere
+\end{proof}
+
+\K（Lean \texttt{corU}、\texttt{corU\_distance\_two\_peaks}）。
+
+\begin{lemma}[CorL，下墙]\label{lem:corL}
+若 $n\ge30$ 且 $5m<n$，则存在 $\ge4$ 个连续非峰内部间隙的 run（$6$ 元素窗口；$t=0$ 时
+$12$ 素数）。run 有两种形状：平顶丘/谷（含 tie，即 $6$ 素数的镜面 $3$-AP），或 tie-free 单 V
+/单调 run（凸/凹素数 run，$\ge8$ 素数）。
+\end{lemma}
+
+\begin{proof}
+$n-3-m$ 个非峰位落入 $\le m+1$ 个 run；若每个 run 长 $\le3$ 则 $n\le4m+6$，与 $5m<n$（$n\ge30$）
+矛盾。\qedhere
+\end{proof}
+
+\K（Lean \texttt{corL}、\texttt{corL\_run\_shape}、\texttt{tieFree\_vshape}）；在 $74$ 个
+$n\ge30$ 的下失败实例上 $0$ 违例 \E。辅助跨度律
+\texttt{monotone\_even\_run\_span} / \texttt{monotone\_run\_sqrt\_bound} 给出：单调 run 的
+$s$ 个正偶间隙有跨度 $\ge s(s+1)$，故 $s\le\lfloor\sqrt{\operatorname{span}}\rfloor\le\sqrt N$
+（$87{,}381$ 序列 $0$ 违例 \E）。
+
+\subsection{U/L 精确等价（$b\le n/15$、$E\le n/5-6$）}\label{sec:ul}
+
+把峰按邻接 $i\sim i+2$ 分成 $c$ 个分量；$b$ 为距离-$2$ 峰对数（= 交错 $5$-间隙窗口数）；非峰
+run 长 $\ell_k$（$R$ 个 run）、$E=\sum_k(\ell_k-3)_+$、$\mathrm{lam}=\sum_{\ell\le2}(3-\ell)$。
+
+\begin{lemma}[上侧]\label{lem:upper}
+$m=c+b$；$c\le(n-4)/3+1\le(n-1)/3$；$5m>2n\iff b>2n/5-c$；
+$5m>2n\implies b\ge\lfloor n/15\rfloor+1$；且 $b\le n/15\implies 5m\le 2n$。
+\end{lemma}
+
+\begin{lemma}[下侧]\label{lem:lower}
+$n-3-m=3R+E-\mathrm{lam}$（精确恒等式）；$R\le m+1\implies E\ge n-4m-6$；
+$5m<n\iff 3R+E-\mathrm{lam}>4n/5-3$；$E\le n/5-6\implies 5m\ge n$；且
+$5m<n\implies E>n/5-6$（上一行的逆否，因 $E\ge n-4m-6\ge n/5-26/5$）。
+\end{lemma}
+
+\K（Lean \texttt{PeakReductions.lean}：\texttt{upper\_m\_eq\_c\_add\_b}、
+\texttt{upper\_c\_bound}、\texttt{upper\_equiv\_z}、\texttt{upper\_equiv\_rat}、
+\texttt{upper\_sufficient}、\texttt{upper\_failure}、\texttt{corU}、
+\texttt{lower\_identity}、\texttt{lower\_equiv\_z}、\texttt{lower\_equiv\_rat}、
+\texttt{lower\_sufficient}、\texttt{lower\_failure} 及全部 \texttt{*\_S} 版本）；Python 穷举
+$524{,}593$ 实例 $0$ 违例 \E。精确形式用 $\Z$-算术（$b>2n/5-c\iff 5b>2n-5c$；$b\le n/15\iff
+15b\le n$；$E\le n/5-6\iff 5E+30\le n$）避免 $\N$-截断。
+
+\subsection{S-墙（Thm 4）：墙 $\iff$ 转向数 $\iff$ 符号自相关}\label{sec:walls}
+
+\begin{theorem}[墙 $\iff$ 符号自相关；精确，含 ties]\label{thm:walls}
+记 $W=3-B+2T_1+T_0$：
+\begin{align}
+5m\le 2n &\;\Longleftrightarrow\; S\ge-\tfrac35 n-W &&\text{（上墙）},\label{eq:U}\\
+5m\ge n  &\;\Longleftrightarrow\; S\le \tfrac15 n-W &&\text{（下墙）}.\label{eq:L}
+\end{align}
+等价地，记 $E_N:=S+(n-3)/3$：
+\begin{equation}\label{eq:ENwall}
+-\bigl(\tfrac4{15}n+1+W\bigr)\;\le\; E_N \;\le\; \tfrac8{15}n-1-W .
+\end{equation}
+\end{theorem}
+
+\begin{proof}[证明梗概]
+精确恒等式（已机检）为
+\begin{align}
+I_3:\quad 2(m-m_v)&=B+D_0-2T_1-T_0,\label{eq:I3}\\
+I_4:\quad m&=\tfrac C2+\tfrac{B+D_0-2T_1-T_0}{4},\label{eq:I4}\\
+I_{11}:\quad 2C&=(n-3)-D_0-S,\label{eq:I11}
+\end{align}
+及中心化形式 $E_N=S+(n-3)/3=\tfrac43(n-3)-2C-D_0$（``atg T3'' 形式）。合并
+\eqref{eq:I4} 与 \eqref{eq:I11} 得 $S=(n-3)+(B-2T_1-T_0)-4m$，由此经初等运算推出
+\eqref{eq:U}、\eqref{eq:L}。\qedhere
+\end{proof}
+
+\K（\texttt{PeakReductions.lean}）；\E\ 于所有 $N\le60000$ 及 $59{,}969$ 个偶
+$N\le120000$（$0$ 违例）。模型值为 $S=-n/3$（余量 $0.267n/0.533n$）\Num；失败实例恰好贴在墙上
+（$4834{:}\ S=-84<-76$ 纯交错；$5188{:}\ S=-83<-71.8$；$4078{:}\ S=-26>-26.8$，$W=47$
+tie 密集）\Num。
+
+\subsection{余切坍缩（Thm 5）到 level-3 指数和}\label{sec:cot}
+
+\begin{lemma}[离散锯齿核]\label{lem:kernel}
+对所有整数 $x$（$|x|<q$），
+\[
+D_q(x):=\frac1{2q}\sum_{a=1}^{q-1}\cot\Bigl(\frac{\pi a}q\Bigr)\sin\Bigl(\frac{2\pi
+ax}q\Bigr)=\frac{\sgn(x)}2-\frac xq .
+\]
+\end{lemma}
+
+\K\ 穷举 $q\le37$（$0$ 违例）\E。
+
+\begin{theorem}[余切坍缩；精确]\label{thm:collapse}
+设 $q\ge3$ 为奇数且 $q>2\max_i|d_i|$，$\zeta=e^{2\pi i/q}$。定义 level-$3$ 指数和
+\begin{equation}\label{eq:L3}
+L_3(k,l)=\sum_{i=2}^{n-2}\zeta^{kd_i+ld_{i+1}},\qquad 1\le k,l\le q-1,
+\end{equation}
+并记
+\begin{equation}\label{eq:X}
+X=\frac2q\sum_{i=2}^{n-2}\bigl[d_i A_{i+1}+d_{i+1}A_i\bigr]
+-\frac4{q^2}\sum_{i=2}^{n-2}d_i d_{i+1}.
+\end{equation}
+则（$\SDD=\sum_i D_q(d_i)D_q(d_{i+1})$）
+\begin{equation}\label{eq:collapse}
+S=4\,\SDD+X,
+\qquad
+\SDD=-\frac1{4q^2}\sum_{a,b=1}^{q-1}\cot\Bigl(\frac{\pi a}q\Bigr)\cot\Bigl(\frac{\pi
+b}q\Bigr)L_3(a,b).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+由 $A_i=\sgn(d_i)=2D_q(d_i)+2d_i/q$（引理 \ref{lem:kernel}），展开 $S=\sum_i A_iA_{i+1}$
+并合并得 \eqref{eq:collapse}；再对 $D_q$ 做 Fourier 展开得 $L_3$ 形式（完整推导见同伴论文）。
+右端经配对 $(a,b)\leftrightarrow(-a,-b)$ 为实数。\qedhere
+\end{proof}
+
+\K / \E ：在 $N=10^5,2^{20}$ 处恒等式 \eqref{eq:collapse} 误差 $\le3\times10^{-13}$；在
+$q=N/2+1$ 处 $|S-4\,\SDD|=|X|\le 4N/q+2N^2/q^2\le 16$（但该模下 $L_3\approx n$ 恒成立，坍缩为空）。
+在\emph{信息模} $q_{\mathrm{obs}}=2D+1$（$D=\max_i|d_i|$）恒等式仍精确，但 $X=O(n)$：实测
+$X/n\approx-0.18$（$10^5$），模型 $X_{\mathrm{model}}/n\approx-0.147$ \Num。
+
+\begin{remark}[实性：只有余切权实部进入]\label{rem:real}
+配对 $(a,b)\leftrightarrow(-a,-b)$ 与 cot 奇性给出
+\begin{equation}\label{eq:SDDreal}
+4\,\SDD=-\frac1{q^2}\sum_{a,b=1}^{q-1}\cot\Bigl(\frac{\pi a}q\Bigr)\cot\Bigl(\frac{\pi
+b}q\Bigr)\,\operatorname{Re}L_3(a,b);
+\end{equation}
+虚部精确相消（$\overline{L_3(a,b)}=L_3(b,a)$ + cot 奇性）。故墙只消费 $L_3$ 的\emph{低频余切权
+实部}加 level-$1$ 项 $X$；不消费 $\operatorname{Im}L_3$、也不消费全频率的 sup。
+\end{remark}
+
+\subsection{$E_N$-墙与 $\delta=D_0/6-E_N/2$}\label{sec:EN}
+
+中心化量 $E_N=S+(n-3)/3=\tfrac43(n-3)-2C-D_0$ 是墙 \eqref{eq:ENwall} 的对象。引入转向亏缺
+\begin{equation}\label{eq:delta}
+\delta:=C-C_{\mathrm{exch}},\qquad C_{\mathrm{exch}}=\tfrac23(n-3-D_0),
+\end{equation}
+即转向点超出其可交换值 $C_{\mathrm{exch}}$ 的量。则：
+
+\begin{lemma}[$\delta$ 恒等式；精确]\label{lem:delta}
+$E_N=D_0/3-2\delta$，等价地 $\delta=D_0/6-E_N/2$。
+\end{lemma}
+
+\begin{proof}
+$E_N=\tfrac43(n-3)-2C-D_0=\tfrac43(n-3-D_0)+D_0/3-2C$（用 $-\tfrac43D_0+D_0=D_0/3$），而
+$\tfrac43(n-3-D_0)-2C=-2(C-\tfrac23(n-3-D_0))=-2\delta$。\qedhere
+\end{proof}
+
+\E（$636{,}448$ 行 $0$ 违例；vcsc）。在 $\delta$-坐标下两面墙 \eqref{eq:ENwall} 读作
+\begin{equation}\label{eq:deltawall}
+-\tfrac4{15}n+\tfrac12\bigl(1+W+\tfrac{D_0}3\bigr)\;\le\;\delta\;\le\;
+\tfrac2{15}n+\tfrac12\bigl(1+W+\tfrac{D_0}3\bigr),
+\end{equation}
+一个宽 $2n/5$ 的窗口。经验 $\delta\approx+0.30\,D_0$（跨八度 $2^{24}\to2^{31}$ 稳定，非 $1/3$
+非 $0$），等价 $E_N\approx-0.27\,D_0$；且对大 $N$ 有 $\delta>0$ 者 $\ge99.8\%$ \Num。关键：
+$\delta$ \emph{不是} tie 计数 $(D_0,T_1,T_0,B)$ 的函数：交错符号序列 $C=n-3$、
+$\delta=(n-3)/3$，而单转向序列 $C=1$、$\delta=1-\tfrac23(n-3)$，二者 tie-free 且相差
+$\Theta(n)$。故任何 tie 计数界都不能闭合任一面墙。
+
+\section{唯一墙的六个等价形式}\label{sec:sixforms}
+
+整个归约终止于\emph{一个}开放陈述，它有六张面孔，彼此精确等价、或严格充分、或被证伪，如下所述。
+
+\begin{definition}[最小缺失定理；$H2.3$ / S-FLUC，单轮]
+对所有充分大的偶 $N$：
+\begin{equation}\label{eq:H23}
+-\bigl(\tfrac4{15}n+1+W\bigr)\le E_N\le\tfrac8{15}n-1-W,
+\quad\text{即}\quad
+\Bigl|S+\tfrac{n-3}{3}\Bigr|\le\tfrac4{15}n+O(W).
+\end{equation}
+\end{definition}
+
+这是\emph{单轮}（$t=0$）墙。完整冻结命题（定义 \ref{def:frozen}）要求同一不等式对每个迭代
+$S_t=\step^tG(N)$ 成立，是严格更强的要求，其传播开放（第 \ref{sec:neg-prop} 节）。
+
+\begin{proposition}[六个形式]\label{prop:sixforms}
+以下是单墙 \eqref{eq:H23} 的六张面孔：
+
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item\label{form:operational} \textbf{操作形式。} \eqref{eq:H23}：$E_N$ 在窗口
+$[-\tfrac4{15}n-1-W,\ \tfrac8{15}n-1-W]$ 内。
+
+\item\label{form:turn} \textbf{转向数形式 $H(C)$（精确等价）。}
+\[
+\Bigl|C-\tfrac23(n-3-D_0)\Bigr|\le\tfrac2{15}n-O(W)\ (\text{U})\quad\text{且}\quad
+\le\tfrac4{15}n-O(W)\ (\text{L}),
+\]
+等价地
+\[
+\tfrac25 n-\tfrac32+\tfrac W2\;\le\;C+\tfrac{D_0}2\;\le\;\tfrac45 n-\tfrac32+\tfrac W2 .
+\]
+
+\item\label{form:cot} \textbf{余切权实 level-$3$ 形式 $H_{\operatorname{Re}}$（精确等价）。}
+\[
+4\,\SDD\ge-0.348\,n,
+\quad\text{等价地}\quad
+|4\,\SDD-4\,\SDD_{\mathrm{model}}|\le\eps n\text{ 且 }\eps\le\eps_U=0.1231 .
+\]
+
+\item\label{form:delta} \textbf{转向亏缺形式（精确等价）。}
+\eqref{eq:deltawall}：$\delta=D_0/6-E_N/2$ 在宽 $2n/5$ 的窗口内。
+
+\item\label{form:fourier} \textbf{sup-Fourier 形式（被证伪）。}
+$\sup_{|k|,|l|\le2D+1}|L_3(k,l)-n\mu(k,l)|\le\eps n$，$\mu(k,l)=\widehat
+G(-k)\widehat G(k-l)\widehat G(l)$。实测 $\sup=0.198$（$(2,-2)$ 处；$(-62,0)$ 处
+$0.1866$），平台 $0.21$--$0.24$，而所需 $\eps\le0.0129$--$0.0289$：\emph{为假}，且不控制
+$X$ 项。
+
+\item\label{form:tv} \textbf{TV 形式（严格充分，为假）。}
+$\TV(\text{经验对律},\text{可交换律})\le2/15\ (U),\ 4/15\ (L)$。实测
+$\TV=0.35$--$0.45\gg0.133$：对律确实不可交换；只有其\emph{符号投影}吻合（即 $H(C)$ 本身）。
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[为什么没有更弱的陈述]\label{rem:minimal}
+精确等价 $H2.3\iff H(C)\iff H_{\operatorname{Re}}\iff\delta$-窗口是恒等式级的（定理
+\ref{thm:walls} + 引理 \ref{lem:delta} + 定理 \ref{thm:collapse}）；route1 Thm~E 表明\emph{任何}
+蕴含单轮断言的假设都被迫蕴含 $H2.3$（且被其蕴含），故没有严格更弱的闭合假设。sup-Fourier 形式
+\eqref{form:fourier} \emph{既非等价也非充分}（被证伪，且对 $X$ 盲）；TV 形式
+\eqref{form:tv} 严格充分但经验为假。最小定理严格介于可证层（level-$1$ 小弧；定理
+\ref{thm:collapse} 的 $O(1)$ 部分）与不可证层（固定 $h$ Hardy--Littlewood）之间，强于短尺度
+GRH、弱于（已失败的）sup-Fourier $H(\eps)$。
+\end{remark}
+
+\E / \Num ：实测 $|E_N|\le0.0511n\ll0.2667n$（余量 $5.2\times$ 上 / $19\times$ 下）；
+$4\,\SDD=-0.2348n\ge-0.348n$（余量 $1.48\times$）；转向律余量 $10.5\times$--$21\times$，
+随 $N$ 变宽；$10^7$ 处 $524{,}288$ 个连续 $N$ 上 $0$ 违例 \E。
+
+\section{负结构定理}\label{sec:negative}
+
+以下定理从下方划界：每个候选的``更弱''假设都被证为不足或为假，故第
+\ref{sec:sixforms} 节的墙是真正的最小输入。
+
+\subsection{LSR-2 不足（相位自由）}\label{sec:neg-lsr}
+
+\begin{theorem}[LSR-2 不蕴含 $H_{\operatorname{Re}}$]\label{thm:lsr}
+二阶矩假设 LSR-2（控制 $|L_3|^2=\sum_h A_h$，即 $L_3$ 的\emph{模}）不蕴含余切权实界
+\eqref{form:cot}，对任何 $\eps=o(1)$ 均不。
+\end{theorem}
+
+\begin{proof}[证明梗概]
+LSR-2 只固定 $|L_3(a,b)|$。对称 $L_3(a,b)=L_3(-b,-a)$ 与 $\overline{L_3(a,b)}=L_3(b,a)$ 把每个
+$4$-轨道 $\{(a,b),(-b,-a),(-a,-b),(b,a)\}$ 约束到单个复数：一个自由模（被 LSR-2 固定）与
+\emph{一个自由相位}（未被固定）。对角 $L_3(a,a)$ 恰为实数；翻转每个对角符号（轨道一致：
+$(a,a)$ 与 $(-a,-a)$ 一起）保持 $|L_3|$、每个 $A_h$（LSR-2 逐字）、及两条对称，却把 $4\,\SDD$
+移动 $-0.4514\,n$ \Num（$O(n)\gg\eps n$）。故 LSR-2$\not\vdash H_{\operatorname{Re}}$。
+\qedhere
+\end{proof}
+
+cot 核 $|\cot(\pi a/q)|\sim q/(\pi a)$ 有对数（全）支撑：$|a|>K$ 之外尾部的分数
+$\approx\log(q/K)/(\pi L_q)$，要压到 $\eps=0.015$ 之下需 $K>0.997\,q$ \Num——\emph{有限}低频
+相位集不足。
+
+\subsection{sup-Fourier 形式被证伪}\label{sec:neg-fourier}
+
+\begin{theorem}[sup-$H(\eps)$ 为假]\label{thm:fourier}
+对 sup 形式 \eqref{form:fourier}，$\sup|L_3-n\mu|/n=0.198$（$(2,-2)$ 处；$(-62,0)$ 处
+$0.1866$），在 $10^5\le N\le10^7$ 上平台 $0.21$--$0.24$，且 $\sup\cdot\sqrt n$ \emph{增长}。
+失败在低频 $(2,-2)$，$99.7\%$ 的质量来自不相交的远窗口——是系统偏差（链的 lag-$1$ gap 依赖），
+不是 $1/\sqrt n$ 涨落。
+\end{theorem}
+
+\Num（证伪）。所需 $\eps$ 为 $0.0129$--$0.0159$（U）/ $0.0225$--$0.0289$（L）；实测大
+$14$--$18\times$。且 sup 形式不控制 $X$（sign$\cdot$magnitude 混合矩）。在 cot 路线实际消费的
+低频区，模型正确：$|L_2(1)|/n=0.75$--$0.94$，匹配 $n|\widehat G(1)|^2$。
+
+\subsection{TV 形式为假}\label{sec:neg-tv}
+
+\begin{theorem}[TV 同质化为假]\label{thm:tv}
+经验对律 $(d_i,d_{i+1})$ 与可交换（i.i.d.-gap）律之间的全变差距离为 $0.35$--$0.45$，远高于闭合
+阈值 $2/15=0.1333$（U）与 $4/15=0.2667$（L）。
+\end{theorem}
+
+\Num（证伪）。对律确实不可交换；只有其符号投影——即 $H(C)$ \eqref{form:turn}——吻合。朴素 TV
+传输 $|E_N|\le2\,\TV\,n\sim1.1n$（$10^5$ 处）把实际传输代价高估了 $17\times$。
+
+\subsection{sign-blind 统计不可能}\label{sec:neg-signblind}
+
+\begin{theorem}[sign-blind 统计不能约束 $S$]\label{thm:signblind}
+任何关于间隙\emph{幅值}的假设（$\sum d_i^2$、$\sum d_id_{i+1}$、$\TV$、span、gap 值阈值）都是
+sign-blind 的，不能闭合任一面墙。
+\end{theorem}
+
+\begin{proof}[证明梗概]
+route1 Thm~B：交错与单峰符号序列在\emph{同一个} $|d_i|$ 多重集上达到 $S_{\mathrm{alt}}
+=-(n-3)+D_0$ 与 $S_{\mathrm{uni}}=n-5-D_0+2\cdot\ind_{d_k=0}$（在 $2^{20}$ 数据上实现
+$-8143/+8141$，对照墙 $-5332/+1451$）。route1 Thm~D：gap 值阈值在数据上失败 $10^2$--$10^4\times$。
+符号投影 $\delta$（第 \ref{sec:EN} 节）是真正的 level-$2$ 符号相关。\qedhere
+\end{proof}
+
+\subsection{无全局输入则传播不可能}\label{sec:neg-prop}
+
+\begin{theorem}[逐轮条款必要；第 0 轮不传播]\label{thm:propagation}
+单轮 $H2.3$（$t=0$）不蕴含 $t\ge1$ 处的墙。具体：
+\end{theorem}
+
+\begin{itemize}[leftmargin=2em]
+\item 见证 $[2,4,2,2,12,2,\dots]$（$n=31$，$m=10$，$b=0$，$E=0$，第 0 轮条件全过）的
+step-gaps 为 $[8,16,8,16,8,16,8,8,8]$（$n'=10$，$m'=3$，$b'=2$），\emph{第 $1$ 轮上墙失败}
+（$15\cdot2=30\nleq10$）。\K
+\item $200{,}000$ 条偶 gap 表的随机扫描发现 $603$ 条第 0 轮有效但第 1 轮失败。\E
+\item 无条件族 $[2,4,2]^k$ 合并为全平（$m'=0$，$n/\log_2(\operatorname{span})\to\infty$，无
+primorial 需求）：任何密度假设 $D(N)\le C\log^2N$ 都不能闭合它。\E
+\item 可容真数据 $G(8656)$（$n/\log_2\operatorname{span}=13.31$）第 0 轮过、第 1 轮下侧挂。\E
+\item 峰映射的 $TV$-Lipschitz 连续性为 $+\infty$：存在输入律 $P,Q$，输入 TV$=0$、像律距离
+$0.2651$。\E
+\end{itemize}
+
+故冻结命题（全轮）要求逐轮条款 $0<|S_t|$、$15\,b(S_t)\le|S_t|$、$5E(S_t)+30\le|S_t|$ 对\emph{每个}
+$t<k/5$ 成立，且任何只约束 $G(N)$ 的输入都不能证 $t$ 范围，除非先证真正的传播定理。粘合是内核
+机检的条件归约：\texttt{HpeGlue.lean} 证 \texttt{hpe18vPeaks\_of\_HpeInput : HpeInput →
+hpeStatement} \K。
+
+\subsection{ATG 与包含-排除发散}\label{sec:neg-atg}
+
+\begin{theorem}[路线 3 死（DEAD）：ATG 双证书与自由变量包含-排除皆发散]\label{thm:atg}
+\end{theorem}
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{ATG。} 可证部分是 $T_1$ 的 level-$1$ 渐近
+$\sum_{N\le X}\tbinom{C(n,4)}4=\alpha_\infty\prod_p\alpha_p\,X^5/\log^8X\,(1+o(1))$
+（Green--Tao 2010，复杂度 $\le3$）与 $T_2{:}\ \sum r(N)^2\sim c_2X^3/\log^4X$，全程不用逐点
+$r(N)$；但窗口和是\emph{最近邻 / 顺序统计量}，非有限复杂度系统，且尺度缺口
+$X^3/\log^6X\approx6.8\times10^9$（$2^{20}$）对比所需 $O(n)$，$12$-素数对偶证书
+$\approx6.9\times10^{13}$，最优上界筛 $\approx64.5\times$ 目标。矛盾力为零：任何失败密度
+$\rho\in[0,1]$ 与一切可证事实相容。\E
+\item \textbf{包含-排除（自由变量）。} 第 $k$ 项是 $d=5+k$ 变量、$t=8+2k$ 形式、复杂度 $3+k$
+的线性素数系统，每个 $T_k=\mathfrak S_k X^{5+k}/\log^{8+2k}X(1+o(1))$ 无条件可证（Green--Tao
+2010 + Green--Tao--Ziegler 2012）；但级数 $\sum(-1)^k z^k/k!\cdot X^5/\log^8X$
+（$z=X/\log^2X\approx5456$，$2^{20}$）是交错的且\emph{发散}，最大项 $10^{2369.6}$ 需 $2370$ 位
+相消才落到 $5.7\times10^9$。\E
+\end{itemize}
+
+\subsection{谱与 Burgess 重装只是墙的重述}\label{sec:neg-spec}
+
+\begin{theorem}[谱 / Burgess / Kuznetsov 重装]\label{thm:spec}
+以下对墙的重装\emph{不}归约它：
+\end{theorem}
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{几何 Burgess（$\Z$ 类比）。} 目标——对二元权特征和 $\sum\Lambda(n)\chi(n)$ 做
+shift-uniform 的幂次节省，level $Q\le X^{1/2}$——是墙的 level-of-distribution
+$W_{\mathrm{GB}}$ 化身，非归约。经典 Burgess（$13/32$）到不了素数；KMS 只对迹函数；Petrow--Young
+是点子凸性；BV 无符号。数值上 $\ind_G,\ind_P$ 都坐在支撑平方根（$\delta\approx0.54/0.49$）。
+\Num
+\item \textbf{Kuznetsov / 谱。} 反射把秩 $2k\to1$ 而度仍 $2k$；两面墙是双线性的（$\Q$ 上没有
+all-$k$ 谱大筛——那是 $\F_q$ 的 Chowla 引擎），且二元权非自守。标量闭合
+$S_{\mathrm{GB}}=\delta_{\mathrm{GB}}=1/2-\eps$（位移卷积，uniform $h\le N^{1/2}$、全
+$k\le O(\log^2N)$）不存在、深度等价于 $W_{\mathrm{GB}}$/GCH；其价值是把无限族 $\{R_k\}$ 重装成
+一个可证伪的标量指数。$10^7$ 处需 $\delta\ge0.495\approx1/2$；Deshouillers--Iwaniec 的 $1/3$
+差 $5.8\times$。\Num
+\item \textbf{$W_{\mathrm{GB}}\equiv$ GCH。} F$_q$-引擎转录给出定义级的
+$W_{\mathrm{GB}}\equiv$ GCH（$\delta>0$、$k\le\lfloor C\log^2N/2\rfloor+4$、预算
+$\eps_U=0.1231$、每频 $\eps_{\mathrm{per}}\approx0.006$），且蕴含格 $W_{\mathrm{GB}}\to$ S-FLUC
+$\iff H2.3\iff H(C)\iff H_{\operatorname{Re}}(\eps\le0.1231)$，LSR-2 / sup-$H(\eps)$ /
+level-$1$ / TV 全部不足。
+\end{itemize}
+
+\section{函数域原型}\label{sec:fq}
+
+唯一非组合输入在 $\F_q[t]$ 上有精确原型，在同伴论文（``Local maxima of gaps between Goldbach
+representations over $\F_q[t]$''）中完成。此处只记录转移的不对称性。
+
+\begin{theorem}[$H2.3_{\F_q}$ 在两个大 $q$ regime 下是定理]\label{thm:fq}
+设 $q$ 为奇数。把 $G_{\F_q}(N)$（首一不可约 $A$ 度 $n$ 且 $N-A$ 不可约，$\operatorname{lc}
+(N)=2$）按 base-$q$ 值排列，$R=|G(N)|$、$m$ 为峰数。则 $5m\ge R$ 与 $5m\le 2R$ 对所有充分大
+$n$ 成立，且常数\emph{相同} $\tfrac15,\tfrac25,\tfrac4{15},\tfrac8{15}$，只要
+\begin{enumerate}
+\item[(GWX)] $q>10^{200}$（Gou--Wang--Xu，节省 $q^{-n/24}$；$n_0\approx0.66$，故结论对所有
+$n\ge3$ 成立），或
+\item[(SS)] $q=p^k>685090\,p^2$（Sawin--Shusterman，all-$k$ Chowla）。
+\end{enumerate}
+\end{theorem}
+
+转移在精确意义下不对称（同伴论文，及 FINAL\_STATUS \S5.13）：
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{组合层：逐字转移。} step$\leftrightarrow$峰、CorU/CorL、U/L、Thm 4/5 是纯有限集
++ Fourier，常数相同。
+\item \textbf{算术层：在 $\F_q[t]$ 是定理。} Weil/Deligne 平方根消去 + Bender--Pollack 给
+$8$-不可约相关主项 $q^{n-1}/(n(n-1))$ 加指数小相对误差（仅 $q\gg n$）；在大 $q$ regime 下
+GWX/SS 提供幂次节省。故 $S$ 围绕可交换模型 $-(R-3)/3$ 集中，两面墙闭合。
+\item \textbf{结构层：在 $\F_q[t]$ 断裂。} 没有与 $A\mapsto N-A$ 相容的反序对合（无回文、无
+$\sum d_i=0$、无双取向加倍）；偶间隙仅在 $q=3$、$c_0\ne0$ 时存续（全部常数项相等
+$\Rightarrow$ 全间隙被 $3$ 整除）。$\Z$ 上对称免费、算术是墙；$\F_q[t]$ 上算术（大 $q$）免费、
+对称反而没有。
+\end{itemize}
+
+转移的精确内容：整数证明的\emph{唯一}非组合步骤是 level-$3$ 相关 $L_3$，它在 $\Z$ 上是\emph{开放
+猜想}（GCH）、在大 $q$ regime 的 $\F_q[t]$ 上是\emph{已证的幂次节省定理}。映射回 $\Z$ 就是把
+Weil 平方根消去换成对 $G(N)$ 的 $8$-素数 / $\log^2N$ 连续 gap 相关的控制——即 GCH 本身。且
+\emph{传播}问题在 $\F_q[t]$ 逐字重现（同一 $\step$、$\Z$ 见证转移、$S_t$ 无不可约刻画），故传播
+定理是两世界的共同缺口。
+
+\Num（$q=3$，穷举）：$S/R\to-1/3$、$m/R\to1/3$ 确定性收敛；下墙失败 $100\to115\to58\to3\to0$；
+上墙仅 $2$ 个边界例（最坏 $m/R=0.406\approx3.4\sigma$，及 $R=44$ 处纯交错 $m/R=0.477$、全间隙
+被 $3$ 整除——$\Z$ Dickson 模式的 $q=3$ 孪生）。
+
+\section{有限状态工具：归约到 CRT 障碍}\label{sec:automaton}
+
+最后的归约把唯一开放输入重铸为一个\emph{有限状态}陈述。本节概括 automaton 报告；所有算术精确
+（\texttt{fractions.Fraction}）。
+
+\subsection{宽松类}\label{sec:relaxed}
+
+\begin{definition}[宽松类]
+一条\emph{链}是回文偶间隙序列：元素 $s_1<\cdots<s_n$（全奇），间隙
+$g_i\in\{2,4,\dots,G_{\max}\}$ 偶，$s_i+s_{n+1-i}=N$（中心 $N/2$），跨度 $N=s_n-s_1$。操作性约束
+为
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{覆盖事实（忠实于 $G(N)$）。} 对每个素数 $q\le Q$，至多一个链元素
+$\equiv0\pmod q$。（在 $G(N)$ 中唯一这样的元素是 $q$ 本身。）
+\item \textbf{密度。} $\operatorname{span}\le N$ 且密度
+$\rho=n\log^2(\operatorname{span})/\operatorname{span}\ge c>0$（真 $G$ regime）。
+\end{enumerate}
+目标为 $w_i=A_iA_{i+1}+1/3$、$E_N=\sum_i w_i$。
+\end{definition}
+
+由 route1 引理 1（回文使自由度减半），$E_N=2S_{\mathrm{half}}-\ind_{d_k\ne0}+(n-3)/3$，故
+$E_N=o(n)\iff\operatorname{mean}(w)\to0$（在半游走上）。因
+$\operatorname{mean}(A_iA_{i+1})=1-2R/n$（$R$ 为符号 run 数），
+\begin{equation}\label{eq:meanw}
+\operatorname{mean}(w)=\tfrac43-\tfrac{2R}n,
+\qquad\text{为负}\iff\text{转向分数 }R/n>\tfrac23
+\iff n/R<\tfrac32
+\end{equation}
+（平均符号 run 长 $<1.5$ $\iff$ 序列\emph{交错主导}）。
+
+\subsection{最小/最大平均环权}\label{sec:karp}
+
+\begin{theorem}[精确平均环权]\label{thm:karp}
+对 gap 图（节点 $(a,b)=$ 最近两 gap；边 $(a,b)\xrightarrow{c}(b,c)$ 发出
+$w=\sgn(b-a)\sgn(c-b)+1/3$ 及跨度代价 $c$）：
+\begin{itemize}
+\item \textbf{最小平均 $=-\tfrac23$ 精确}，由严格交错 $(a,b,a,b,\dots)$ 达到（每个积
+$A_iA_{i+1}=-1$），对任何 $G_{\max}\ge4$；每个 $w_i\ge-\tfrac23$，故紧。
+\item \textbf{最大平均 $\to\tfrac43$}（达不到：无全单调环）；单调锯齿族
+$2,4,\dots,2k,\dots,2$ 达到 $\operatorname{mean}(w)=\tfrac43-O(1/k)$。
+\end{itemize}
+\end{theorem}
+
+\E（Karp，精确）：对 $G_{\max}\in\{6,10,16,20,30,60\}$ 最小平均为 $-2/3$，最大平均分别为
+$2/3,14/15,13/12,17/15,6/5,19/15$（趋向 $4/3$）。故\emph{无条件}包络为 $[-2/3,4/3]$，由 route1
+Thm~A 的两个极值（交错 / 单峰）实现；整个游戏就是约束 (i) + 密度。
+
+\subsection{周期和定理与 CRT 障碍}\label{sec:crt}
+
+正确的一般机制是\emph{周期和}陈述，而非逐素数的``平衡对''陈述。常交错情形是 $\ell=2$ 特例。
+
+\begin{lemma}[常交错返回；$\ell=2$；精确]\label{lem:altreturn}
+设 $q$ 为素数、$a,b$ 为偶间隙且 $q\nmid(a+b)$（等价 $a\not\equiv-b\pmod q$）。一个严格常交错
+$(a,b,a,b,\dots,a,b)$ 的 $2q$ 个连续间隙段有偏移 $t_0=0,t_1=a,t_2=a+b,\dots,t_{2q}=q(a+b)$，
+其模 $q$ 剩余把\emph{每个}剩余类放 $\ge2$ 次（剩余 $0$ 恰 $3$ 次）。故独立于该段的绝对位置，它
+有 $\ge2$ 个元素 $\equiv0\pmod q$，违反覆盖事实。
+\end{lemma}
+
+\begin{proof}
+$t_{2j}=j(a+b)$（$j=0,\dots,q-1$）跑遍整个 $\Z/q$ 一次（因 $\gcd(a+b,q)=1$），另加
+$t_{2q}\equiv0$；$t_{2j+1}=j(a+b)+a$ 也跑遍 $\Z/q$ 一次。故每个剩余在 $\{t_0,\dots,t_{2q-1}\}$
+中出现恰两次，$t_{2q}\equiv0$ 加第三个 $0$。对任何平移 $s$，$\#\{i:s+t_i\equiv0\}\ge2$。
+\qedhere
+\end{proof}
+
+\E（穷举，$q\in\{3,5,7\}$，所有偶 $a,b\le60$ 且 $q\nmid(a+b)$）：$0$ 违例；$\#(\equiv0)=3$。
+
+\begin{theorem}[周期和定理；一般机制；精确]\label{thm:periodsum}
+设 $w=(g_1,\dots,g_\ell)$ 为周期 $\ell$、周期和 $\Delta=\sum_i g_i$ 的周期 gap 字，$q$ 为奇素数且
+$q\nmid\Delta$。则对所有 $n\ge2q\ell$，前 $n$ 个偏移 $\{t_0,\dots,t_{n-1}\}$ 中每个模 $q$ 剩余类
+出现 $\ge2$ 次，故该链模 $q$ 覆盖事实\emph{不可容}。逆否：模 $q$ 对任意大 $n$ 可容的周期字满足
+$q\mid\Delta$。
+\end{theorem}
+
+\begin{proof}
+记 $t_{j+k\ell}=t_j+k\Delta$（$0\le j<\ell$）。因 $\gcd(\Delta,q)=1$，映射
+$k\mapsto t_j+k\Delta\pmod q$ 是双射 $\Z/q\to\Z/q$（在 $k$ 中周期为 $q$）。对 $n\ge2q\ell$，纤维
+$F_j=\{t_{j+k\ell}:j+k\ell<n\}$ 有 $m_j\ge2q$ 项，故含 $\ge2$ 个该双射的完整周期，对每个剩余贡献
+$\ge2$；对 $\ell\ge1$ 个纤维求和得每个剩余 $\ge2$。\qedhere
+\end{proof}
+
+\E（精确；对 $q\nmid\Delta$ 首次不可容长 $n_0$ 满足 $n_0\le2q\ell$；如 $[2,4,2,12]$、$\ell=4$：
+$q=3\to n_0=8\le24$，$q=7\to n_0=19\le56$）。对 $\ell=2$ 尖锐值 $n_0=2q$（引理
+\ref{lem:altreturn}），故界对 $\ell=2$ 紧、对 $\ell>2$ 松。约束由\emph{周期和} $\Delta$ 承载，非由
+对承载：逐素数``平衡对''陈述为假（$w=(2,4,2,12)$ 模 $5$ 对每个长可容且 $5\mid\Delta=20$，但所有对
+和 $6\equiv1$、$14\equiv4\not\equiv0\pmod5$）。
+
+\begin{corollary}[CRT / 跨度率；精确]\label{cor:crt}
+模所有 $q\le Q$（无界）可容的周期交错字满足 $\prim(Q)\mid\Delta$，故
+\begin{equation}\label{eq:spanrate}
+\text{跨度率}=\frac{\Delta}{\ell}\ \ge\ \frac{\prim(Q)}{\ell},
+\end{equation}
+且仅在 $\ell=2$ 时 $\ge\prim(Q)/2$。对\emph{常}交错（$\ell=2$）最小化者为 $a=2$、
+$d=a+b=\prim(k+1)$，精确最小跨度表为：
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$n$ 元素 & 峰 $k+1$ & $\prim(k+1)$ & 最小跨度 & $(a,b)$\\
+\midrule
+8 & 4 & 6 & 20 & $(2,4)$\\
+10 & 5 & 30 & 122 & $(2,28)$\\
+12 & 6 & 30 & 152 & $(2,28)$\\
+14 & 7 & 210 & \textbf{1262} & $(2,208)$\\
+$n\to\infty$ & $k$ & $P(k+1)$ & $\approx\tfrac n2 P(k+1)$ & $d=P(k+1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+最小化者跨度率 $\approx d/2\approx\prim(n/2)/2\approx e^{(1+o(1))n/2}\to\infty$ 超指数增长（密度
+$\to0$）。
+\end{corollary}
+
+$n=14\to1262$ 精确重现 knapsack 的 $q$-regime 最小跨度。注意\emph{一般}跨度率 \eqref{eq:spanrate}
+为 $\prim(Q)/\ell$，对固定 $Q$ 随 $\ell$ 增长是 $O(1)$：密度 $0$ 结论需要
+$\ell=o(\prim(Q))$（等价 $Q$ 随周期增长）。以 $Q=n$ 量词（匹配冻结命题）可容性迫使
+$\Delta\equiv0\pmod{\prim(n)}$ 且
+\[
+\text{跨度率}\ \ge\ \frac{\prim(n)}{\ell}\ \ge\ \frac{\prim(n)}{n}\ \to\ \infty
+\]
+（因 $\ell\le n$），故密度 $0$。
+
+\subsection{覆盖事实搜索与小 $Q$ 反例}\label{sec:search}
+
+\begin{theorem}[无可容负平均周期字（小字母表）]\label{thm:search}
+对所有长 $\le7$、gap $\le12$、$\operatorname{mean}(w)\le-1/12$ 的周期 gap 字：有 $13{,}354$ 个负
+平均字，最大可容链长 $25$（被 $2\cdot13$ 所界，$13$ 是最小的未整除素数），$0$ 个字可容到长
+$60$。
+\end{theorem}
+
+\E（精确覆盖事实可容性，自由起始剩余 $s_1$）。结构性界是周期和定理（定理 \ref{thm:periodsum}）：
+周期字模 $q$ 可容到长 $\ge2q\ell$ 仅当 $q\mid\Delta$。
+
+\begin{remark}[小 $Q$ 反例：密度 $0$ 结论非一致]\label{rem:smallq}
+在\emph{固定小} $Q$ 下，跨度率界 $\prim(Q)/\ell$ \emph{不}迫使密度 $0$。周期交错字
+$w=(2,4,2,10,2,10)$（周期 $\ell=6$、gaps $\{2,4,10\}$、$\operatorname{mean}(w)=-2/3$、周期和
+$\Delta=30=2\cdot3\cdot5$）模 $\{3,5\}$ 对\emph{每个}长覆盖事实可容（密度 $\to\infty$），跨度率恰为
+$5$：其偏移集模 $3$ 为 $\{0,2\}$（永无 $1$）、模 $5$ 为 $\{0,1,2,3\}$（永无 $4$），单个起始剩余
+$c=4$（$c\equiv1\bmod3$、$c\equiv4\bmod5$）被命中 $0$ 次。一个\emph{无限}可容交错游走的尖锐最小
+跨度率（剩余感知交错自动机的最小平均环；精确）为：
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$Q$（奇素数） & $\prim(Q)$ & 最小跨度率 & 见证（周期 $\ell$）\\
+\midrule
+$\{3\}$ & 3 & \textbf{3} & $(2,4)$，$\ell=2$\\
+$\{3,5\}$ & 15 & \textbf{5} & $(2,4,2,10,2,10)$，$\ell=6$\\
+$\{5\}$ & 5 & \textbf{5} & $(2,8)$ 或 $(4,6)$，$\ell=2$\\
+$\{7\}$ & 7 & \textbf{3.5} & $(2,4,2,6)$，$\ell=4$\\
+$\{3,5,7\}$ & 105 & $\le$\textbf{26.25} & $(14,28,14,28,14,28,14,70)$，$\ell=8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+提升 $w\mapsto7w$ 表明最小跨度率\emph{亚素数阶乘}增长：对 $Q=\{3,5,7\}$ 它 $\le26.25\ll\prim/2=52.5$
+且 $\ll\prim=105$。所有条目以单个起始剩余（联合 CRT）覆盖事实可容，故是真反例。故``跨度 $\gg$ /
+密度 $0$''结论在小 $Q$ 失败；仅当 $\prim(Q)\gg\ell$（如 $Q=n$）时成立，这是\emph{开放}步骤，而非
+早先综合中的``对全部负平均密度 $0$''闭合结论。\E
+\end{remark}
+
+\subsection{有界 gap 闭合：引理 A 与计数引理}\label{sec:pump}
+
+非周期泵送线\emph{直接}闭合有界 gap 宽松类，无需任何``长连续周期段''假设。
+
+\begin{lemma}[引理 A：可容 $\iff$ 稀有剩余；精确]\label{lem:rare}
+对固定奇素数 $q$，gap 在 $\{2,\dots,G_{\max}\}$ 中的无限字模 $q$ 对\emph{所有}长 $n\ge q$ 覆盖事实
+可容当且仅当某个模 $q$ 剩余类在整个偏移序列 $(t_i)_{i\ge0}$ 中被命中 $\le1$ 次：
+\[
+\text{对所有 }n\text{ 可容}\ \iff\ \min_r\ \#\{i\ge0 : t_i\equiv r\pmod q\}\le1 .
+\]
+\end{lemma}
+
+\begin{proof}
+逐长计数 $c^{(n)}_r=\#\{i<n:t_i\equiv r\pmod q\}$ 对 $n$ 非降，故 $\min_r c^{(n)}_r$ 非降，所以它
+对所有 $n$ 保持 $\le1$ 当且仅当其极限 $\le1$，即某剩余总共出现 $\le1$ 次。\qedhere
+\end{proof}
+
+\E（精确；$w=(2,4,2,10,2,10)$：模 $3,5$ 最小重数 $0$（可容）、模 $7$ 最小重数 $10$（不可容））。
+
+\begin{theorem}[计数引理；与 mean 无关、与 $\ell$ 无关的跨度率下界]\label{thm:counting}
+设 gap $\le G_{\max}$、偏移 $t_0=0<\cdots<t_m$，模所有 $q\in Q$ 覆盖事实可容。记 $P=\prim(Q)$、
+$\varphi=\varphi(P)$。则
+\begin{equation}\label{eq:counting}
+m\ \le\ \frac{\varphi+|Q|-1}{1-G_{\max}\,\varphi/P}
+\qquad\text{只要}\qquad
+\frac{P}{\varphi(P)}=\prod_{q\in Q}\frac{q}{q-1}\ >\ G_{\max}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+由引理 \ref{lem:rare}，对每个 $q\in Q$ 有剩余 $r_q$ 被命中 $\le1$ 次，故至多 $|Q|$ 个偏移``坏''
+（对某 $q$ 满足 $\equiv r_q\pmod q$）。其余 $\ge m+1-|Q|$ 个偏移对每个 $q$ 都 $\not\equiv
+r_q\pmod q$，故（CRT）落在模 $P$ 的 $\varphi$ 个剩余类中。一个长 $t_m$ 的区间含 $\le
+t_m\varphi/P+\varphi$ 个这样的整数，故 $m+1-|Q|\le t_m\varphi/P+\varphi$。用 $t_m\le mG_{\max}$
+得 $m(1-G_{\max}\varphi/P)\le\varphi+|Q|-1$。\qedhere
+\end{proof}
+
+因 $P/\varphi(P)=\prod_{q\le Q}(1+1/(q-1))\sim e^\gamma\log Q\to\infty$（Mertens），对每个
+$G_{\max}$ 有有限阈值
+\[
+Q_0(G_{\max})\approx\exp\bigl(G_{\max}e^{-\gamma}\bigr)\approx\exp(0.5615\,G_{\max})
+\]
+使 $P/\varphi(P)>G_{\max}$；越过它，可容字有\emph{有界}长度。
+
+\begin{theorem}[主定理：有界 gap 宽松类闭合]\label{thm:bounded}
+固定 $G_{\max}$。不存在无限 gap 字（gap 在 $\{2,\dots,G_{\max}\}$ 中）对 $n\to\infty$ 时所有奇素数
+$q\le n$ 覆盖事实可容。等价地（逆否）：每个 $\operatorname{mean}(w)<0$ 的无限字对某素数 $q$ 不可容。
+故\textbf{覆盖可容（所有 $q\le n$）$\implies$ $\operatorname{mean}(w)\ge0$} \emph{空洞地}成立：假设
+对有界 gap 不可能，故不能与 $\operatorname{mean}(w)<0$ 共存。
+\end{theorem}
+
+\begin{proof}
+对所有 $q\le n$ 可容的无限字必对所有 $q\le Q_0$（固定、有限）可容，故由定理 \ref{thm:counting}
+长度有界——矛盾。\qedhere
+\end{proof}
+
+\E（不等式 \eqref{eq:counting} 在每个测试的可容字上成立）。阈值天文大：$G_{\max}=60$ 给
+$Q_0\approx4\times10^{14}$，远高于 automaton 目标的 $Q\to97$——故它闭合\emph{渐近}``所有 $q\le n$''
+陈述，但不自身在 $Q\approx97$ 处交付密度 $0$；事实上宽松类在真密度下开放（定理
+\ref{thm:open}）。
+
+\subsection{正侧也是密度 $0$}\label{sec:positive}
+
+最大平均族（单调/单峰，L 墙违例者，knapsack $k=7^t$）有 $\operatorname{span}=2k^2$、$n=2k$、
+$\operatorname{mean}(w)\to4/3$、密度 $=\log^2(2k^2)/k\to0$（$k=7\to3.00$、$49\to1.47$、
+$343\to0.45$、$2401\to0.11$、$16807\to0.02$）\E。故\emph{两侧}符号极值都住在密度 $0$；真密度
+迫使两侧 $\operatorname{mean}(w)\to0$。
+
+\subsection{精确跨度率定律与真密度下的开放判定}\label{sec:torus}
+
+决定性结果是宽松类（无 $\operatorname{mean}(w)<0$ 假设）的\emph{精确}跨度率定律。
+
+\begin{theorem}[精确跨度率定律：$S_{\mathrm{free}}(Q)=2P/\varphi(P)$]\label{thm:srate}
+设 $Q$ 为有限奇素数集，$P=\prim(Q)$、$\varphi=\varphi(P)=\prod_{q\in Q}(q-1)$。对每个周期和
+$\Delta$、长 $L$ 的可容 gap 字，
+\begin{equation}\label{eq:srate}
+\text{跨度率}=\frac{\Delta}{L}\ \ge\ \frac{2P}{\varphi(P)}
+=2\prod_{q\in Q}\frac{q}{q-1},
+\end{equation}
+且等号\emph{可达}：取错失剩余 $r_q\ne0$，令偏移为所有对每个 $q$ 都 $\not\equiv r_q\pmod q$ 的偶
+整数；该集合每 $2P$ 块含 $\varphi$ 个，故 gap 字周期为 $\varphi(P)$、周期和为 $2P$，跨度率恰为
+$2P/\varphi(P)$。故
+\[
+S_{\mathrm{free}}(Q)=2P/\varphi(P)=2\prod_{q\in Q}\frac{q}{q-1}
+\]
+对每个有限奇素数集 $Q$ 精确成立。
+\end{theorem}
+
+\begin{proof}[下界证明]
+$\Delta\equiv0\pmod q$ 对所有 $q$ 且 $\Delta$ 为偶（偶间隙），故 $\Delta=2Pm$。$L$ 个偏移是
+$[0,2Pm)$ 中相异偶数，每个都避开错失剩余 $r_q\pmod q$（每 $q$ 一个剩余）。对所有 $q$ 都
+$\not\equiv r_q\pmod q$ 的偶数形成模 $2P$ 的 $\varphi$ 个剩余类，在 $[0,2Pm)$ 中每类出现 $m$ 次
+——恰 $m\varphi$ 个——故 $L\le m\varphi$，从而 $\Delta/L\ge2Pm/(m\varphi)=2P/\varphi$。\qedhere
+\end{proof}
+
+\E（暴力、无 mean 约束：$\{3\}\to3$、$\{5\}\to5/2$、$\{7\}\to7/3$；构造对每个全素数阶乘集
+$Q\le\{3,\dots,23\}$ 验证）。由 Mertens 第三定理，$S_{\mathrm{free}}(Q)\sim e^\gamma\log
+Q\approx1.781\log Q$，且 $S/\log^2Q\to0$：增长是\emph{对数}的，非 $\log^2$。精确值（小数为精确
+有理数 $2P/\varphi(P)$ 的显示小数）：
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+$Q$ & $S_{\mathrm{free}}(Q)$ & $\approx$\\
+\midrule
+$\{3\}$ & $3$ & $3.000000$\\
+$\{3,5,7\}$ & $35/8$ & $4.375000$\\
+$\{3,5,\dots,97\}$ & $2P/\varphi(P)$ & \textbf{8.311357}\\
+$\{3,5,\dots,199\}$ & $2P/\varphi(P)$ & \textbf{9.625136}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}[全素数阶乘集上 $S_{\mathrm{neg}}=S_{\mathrm{free}}$]\label{prop:sneg}
+对每个全素数阶乘集 $Q=\{3,5,\dots,p\}$，在额外约束 $\operatorname{mean}(w)<0$ 下的最小跨度率等于
+自由值：
+\[
+S_{\mathrm{neg}}(Q)=S_{\mathrm{free}}(Q)=2P/\varphi(P).
+\]
+机制是\emph{模 $3$ 交错}：$3\in Q$ 且错失剩余 $r_3\ne0$ 时，允许的模 $6$ 偶剩余为 $\{0,2\}$（或
+$\{0,4\}$），故偏移交错 $\equiv0,\equiv2\pmod6$、gap 交错 $\equiv2,\equiv4\pmod6$；每对连续 gap
+严格不等、符号序列交错主导、$\operatorname{mean}(w)<0$。极值（错 $1$）字的精确均值为 $-\tfrac23$
+（$p=3$）、$-\tfrac16$（$p=5,7$）、$-\tfrac{17}{120}$（$p=11$）、$-\tfrac18$（$p=13$）、
+$-\tfrac{1337}{11520}$（$p=17$）、$-\tfrac{45599}{414720}$（$p=19$）、$-\tfrac{322417}{3041280}$
+（$p=23$），$S/L\nearrow1/3$ 从下方（均值 $\nearrow0^-$），故对每个 $Q\ni3$ 都有
+$\operatorname{mean}(w)<0$。
+\end{proposition}
+
+\E（对 $p\le23$ 机检；模 $3$ 机制独立于更大素数，故陈述是结构性的）。对不含 $3$ 的单素数等式失败：
+$\{5\}: S_{\mathrm{neg}}=10/3>S_{\mathrm{free}}=5/2$、$\{7\}: 28/11>7/3$——恰因没有模 $3$ 交错在
+极值率处强制 $\operatorname{mean}<0$。\emph{$3$ 是强制交错的素数。}
+
+\begin{theorem}[决定性比较：宽松类在真密度下开放]\label{thm:open}
+$S(n)=\Theta(\log n)\sim e^\gamma\log n$，而真密度跨度率为 $\mu(n)=0.64\log^2n$（$G(N)$ 的平均
+gap），故
+\[
+S(n)=o(\mu(n)),\qquad \frac{S(n)}{\mu(n)}=\frac{1.781}{0.64\log n}\to0
+\]
+（$n=100$ 时 $0.60$、$n=1000$ 时 $0.40$、$n=8478=2^{20}$ 时 $0.31$、$n=10^4$ 时 $0.30$、
+$n=10^5$ 时 $0.24$；交叉点在 $n\approx16$）。故负平均可容字在真密度下\emph{放得下}：CRT 障碍
+\emph{不是} $E_N=o(n)$ 机制，宽松类在真密度下\textbf{开放}。
+\end{theorem}
+
+\begin{remark}[automaton 路线的净贡献]\label{rem:net}
+故有限状态路线不闭合 $E_N=o(n)$。其净、诚实贡献为（i）有界 gap 定理（定理 \ref{thm:bounded}：对
+所有 $q\le n$ 覆盖可容 $\implies$ $\operatorname{mean}(w)\ge0$，空洞地）；（ii）精确跨度率定律
+$S_{\mathrm{free}}(Q)=2P/\varphi(P)$，及全素数阶乘集上 $S_{\mathrm{neg}}=S_{\mathrm{free}}$（定理
+\ref{thm:srate}--\ref{prop:sneg}）；（iii）由此得到的\emph{等价}
+\[
+E_N=o(n)\ \Longleftrightarrow\ \text{真 }G(N)\text{ 不含低跨度率可容负平均字},
+\]
+其中右端——模 $3$ / 素数阶乘可容负平均模板是否被 Goldbach 链\emph{实现}——恰是 level-$2$
+（$k$-元组相关）输入 GCH/$H2.3$。实现障碍就是 level-$2$ 输入。
+\end{remark}
+
+\begin{claim*}[automaton 层的诚实账]
+\textbf{精确已证（Lean-ready）：}（1）最小/最大平均环 $=-2/3$ / $\to4/3$（Karp）；（2）
+$\operatorname{mean}(w)=4/3-2R/n$，为负 $\iff$ 转向分数 $>2/3$；（3）周期和定理（$q\nmid\Delta$ 时
+$n\ge2q\ell$ 处每剩余 $\ge2\times$，含 $\ell=2$ 交错返回情形的 $\#(\equiv0)=3$）；（4）CRT 障碍
+$\prim(Q)\mid\Delta\Rightarrow$ 跨度率 $\ge\prim(Q)/\ell$；（5）引理 A（可容 $\iff$ 稀有剩余）；（6）
+计数引理与有界 gap 定理（不存在对 $n\to\infty$ 时所有 $q\le n$ 覆盖可容的无限有界 gap 字；阈值
+$Q_0\approx\exp(0.5615\,G_{\max})$）；（7）精确跨度率定律 $S_{\mathrm{free}}(Q)=2P/\varphi(P)$（下界
++ 可达）；（8）非周期泵送（平均收益极限环）归约：$\operatorname{mean}(w)<0$ + 可容（有限 $Q$）
+$\implies$ 一个 $q\mid\Delta$（对所有 $q\in Q$）的周期可容环；（9）单峰/单调密度 $\to0$。
+\textbf{机检：}全素数阶乘集 $p\le23$ 上 $S_{\mathrm{neg}}(Q)=S_{\mathrm{free}}(Q)$（模 $3$ 交错；精确
+均值 $\nearrow0^-$）。\textbf{数值（精确）：}$S_{\mathrm{free}}$ 值 $3$、$35/8$、$8.311357$
+（$p=97$）、$9.625136$（$p=199$）；$S(n)/\mu(n)=0.60$（$n=100$）$\to0.31$（$n=2^{20}$）。
+\textbf{开放：}真密度下的宽松类（定理 \ref{thm:open}）；实现障碍（注记 \ref{rem:net}）$=$
+level-$2$ 输入 GCH/$H2.3$。
+\end{claim*}
+
+\subsection{Beurling 分类：墙就是 level-$2$ 假设本身}\label{sec:beurling}
+
+收官分类定理，在\emph{parity--Beurling + PNT} 类（偶 gap、反射/回文对称、素数定理密度的 gap 序列）
+上，精确识别出墙。
+
+\begin{theorem}[Beurling 分类；双向]\label{thm:beurling}
+在 parity--Beurling + PNT 类上，墙（$5m\in[n,2n]$，等价 $E_N=o(n)$）\emph{等价于} level-$2$ gap
+独立：
+\[
+E_N=o(n)\ \Longleftrightarrow\ \text{level-$2$ gap 独立}.
+\]
+\end{theorem}
+
+\begin{theorem}[Thm A：充分性——Cramér 见证系统]\label{thm:beurA}
+在 level-$2$ gap 独立下，精确 Eulerian 律成立：
+\[
+\mathbb E[m]=\frac{n-3}{3},\qquad \operatorname{Var}[m]=\frac{2n}{45},
+\]
+见证为 Cramér（可交换 i.i.d.-gap）系统。Chebyshev 然后给
+$5m=5n/3\pm O(n^{3/4})\subseteq[n,2n]$，即两面墙以余量 $n/3$ 成立。
+\end{theorem}
+
+\begin{theorem}[Thm B：必要性——planted CRT 系统]\label{thm:beurB}
+存在显式 \emph{planted} CRT 系统，满足 PNT + 反射 + 可容（全部 level-$1$ 算术事实），却有
+$E_N/n=-0.5$：span-$56$ 词 $[2,10,2,10,2,4,2,10,2,10,2]$（$n=12$、$E_N=-6$、$5m-2n=+1$）违上墙。
+故算术事实单独不蕴含墙；level-$2$ gap 独立是必要的。
+\end{theorem}
+
+\begin{remark}[不对称性]\label{rem:asym}
+分类跨两面墙\emph{不对称}。下墙（$5m\ge n$）由跨度律 L1+L2 单独护住
+（$E\le\log_2(\operatorname{span})\sqrt{2\operatorname{span}}=o(n)$），无需 level-$2$ 输入。只有
+\emph{上}墙（$5m\le2n$）——反交替侧——承重 level-$2$：它恰是 planted CRT 系统（定理
+\ref{thm:beurB}）破裂之处，也是 Dickson 级反射 $24$-素数交错模式所在之处。
+\end{remark}
+
+\begin{remark}[srefl 终审判错]\label{rem:srefl}
+反射可容跨度率 $S_{\mathrm{refl}}\approx2.403\log^2Q$（对镜面参数取最大）是\emph{独立启发值}，非界：
+它超 Selberg 常数 $1/(4\Pi_2)=0.379$ 达 $2e^{2\gamma}=6.34\times$，会把真实哥猜自己禁掉（真 $G(N)$
+坐密度 $\mu\approx0.64\log^2N\ll2.403\log^2N$）。解决之道：反射是\emph{集合}约束（与序无关）——它限制
+哪些整数在 $G(N)$ 中、不限制其顺序，故不能控制符号序统计量 $m$。故 srate 的判定成立：宽松类在真密度
+开放，墙 $=$ level-$2$ 假设本身。
+\end{remark}
+
+\textbf{战役收口。} 墙就是 level-$2$ 假设本身：双向分类成立，下墙由 L1+L2 单独护住，只有反交替上墙
+承重 level-$2$——战役收口，并从二十一个独立方向结算（第 \ref{sec:twentyone} 节）。\textbf{状态：}定理 \ref{thm:beurA} 是精确 Eulerian/可交换律（模型层内核
+机检）\K；定理 \ref{thm:beurB} 是显式构造 \E（span-$56$ 词是穷举验证的最小可容违例）；srefl 常数
+$2.403$ 与 $6.34\times$ 是精确渐近 \Num，其否决是结构性的。
+
+\section{二十一线收敛}\label{sec:twentyone}
+
+本节结算 L-goldbach-hpe18v-peaks 队列：二十一条独立攻击线，其中十条产生\emph{新正面结果}、
+十一条为\emph{结构性死}（路线因精确、可记录的原因失败）。净额为七项硬交付、两项软正发现、
+一项内核机检的解析支撑结果、以及十一项对同一墙的独立确认。所有常数逐字引自对应线报告；不提交。
+
+\subsection{新正面结果}\label{sec:twentyone-pos}
+
+\begin{itemize}[leftmargin=2em]
+
+\item \textbf{sat（SAT/SMT 攻击）。} 三个独立求解器（z3、CDCL/pysat、精确穷举）一致。
+\emph{新闭式定理}：每个 U 坏回文偶 gap 字都有 $\operatorname{span}\ge 2n+2\lfloor2n/5\rfloor$，
+锐（由稀疏 $[2,4]$ 交错取到）。z3 \texttt{unsat\_core}（$Q=\{3,5,7\}$、$N\equiv1\bmod3$、
+$\operatorname{span}\le55$）隔离出绑定集：模 $3$ 反射可容条款 + 峰/U 坏结构 + 跨度界（模
+$5$、$7$ 条款不需要）。U 坏极值者是\emph{变}交错，亚素数阶乘跨度率（$|Q|\le4$ 时
+$\approx2.8\to6$），异于平均故事 $S_{\mathrm{free}}=2P/\varphi(P)$。\E
+
+\item \textbf{lasserre（矩/SDP 松弛）。} 跨度密度界是\emph{level-0 LP / level-1 Putinar
+证书}，常数权 $\{1,2\}$：$\operatorname{span}-(2n+2\lfloor2n/5\rfloor)=\sum_i(g_i-2-2x_i)+
+(g_0-2)+(g_{L-1}-2)+2(\sum_i x_i-m_{\min})$，有限可机检证明。LP/level-1 SDP 精确复现
+$32/44/56/66/78$。反射可容界（$\{3,5,7\}$ 的 $56/82/112$）对低层\emph{不可见}（缺口
+$18\to38\to56$ 随 $n$ 增长）：可容是全局度 $n$ 析取路径约束，需 level $\Omega(n)$。\E
+
+\item \textbf{rl（势函数搜索）。} 精确曲线 $\varepsilon^*(G_{\max},Q)$：$Q=\{3\}$：
+$0$（$G_{\max}\le2$）、$2/3$（$G_{\max}\ge4$）；$Q=\{3,5\}$：$0$（$G_{\max}\le4$）、$1/4$
+（$G_{\max}=6$）、$2/3$（$G_{\max}\ge8$）。\emph{阈值修正}：真阈值是 $6$（首个可容负环
+$(2,6,4,6,\dots)$，$\Delta=60$），\emph{非} $\operatorname{primorial}(Q)/2+1=16$（旧高估，只
+给 $2$-gap 交错的跨度定价）。最小平均 $-2/3$ 由\emph{每个}交错符号字取到，非仅常 $2$-gap
+交错；见证 $(2,8,2,8,4,6)$（$\Delta=30$、平均 $-2/3$、跨度率 $5$）。小 $Q$ 且 $G_{\max}\ge8$
+时无势函数跨 U 墙；真障碍是 CRT 约束 $\Delta\equiv0\bmod\operatorname{primorial}(Q)$。\E
+
+\item \textbf{bethe（Bethe 拟设 / 转移矩阵）。} 不可积（无坐标 BA/TQ 关系；可容需集合值态，
+规模 $2^P\cdot P\cdot m_{\max}^2$）。\emph{精确序参量}：$m(m_{\max})=-1/3+1/(3m_{\max}^2)\to
+-1/3$（可交换、墙-好），$1/(3m_{\max}^2)$ 项即 tie 修正。$h=0$ 无相变（临界 $h_c\approx0.68$
+远离 $0$）；可容不改典型值。$-2/3$ 极值是$\sim(2/\pi)^n$ 指数稀有的大偏差对象，挡住
+LP/势证书但不使典型链变坏。\E
+
+\item \textbf{ot（最优传输）。} 真实链\emph{非}严格可交换：$m/n=0.33044\pm0.00040$（低于
+$1/3$ 达 $7.3\sigma$）；tie-free 峰占比 $0.3376$--$0.3428$（\emph{高于} $1/3$——正 mod-$3$ /
+level-$2$ 信号，被 $\sim2\%$ tie 地板稀释）。$W_1$ 平台于 $0.005$（$k=2$）、$0.0065$（$k=3$）、
+$0.010$（$k=4$）、$0.012$（$k=5$），衰减慢于 $1/\sqrt n$（全范围 $\alpha\approx0.28$--$0.37$，
+大 $n$ 平台 $\alpha\approx0.1$）；对抗模板远 $60$--$250\times$。$2^{20}$ 锚点 $S=-2931$ 与
+cotscan 逐字一致。最小可证界 = ``level-$2$ 之下无''。\E
+
+\item \textbf{atp（ATP 锤）。} z3+cvc5 机证 L1--L6（平均恒等式 $3\Sigma w=4n-6R$；交错返回；
+周期和；$S_{\mathrm{free}}=2P/\varphi(P)$（每 $2\cdot105$ 块 $48$ 偏移，给 $35/8$）；跨度闭式；
+级联 $m'\le\lfloor(m-2)/2\rfloor$）。\emph{锐符号桥证伪}：循环 $\pm1$ 字最大交错段 $a\le n-1$
+则 $R\le n(a-1)/a$（精确，$n\le22$ 时 $0$ 违例）；故 $R>2n/3\implies a\ge4$，强制段长为
+\emph{常数 $4$} 而非增长函数——``负平均 $\implies$ 长交错符号段''为假。反例
+$(2,4,2,4,6,4,6,4)$（$+{-}{+}{+}{-}{+}{-}{-}$，$R/n=3/4$，平均 $-1/6$，段长 $4$），周期。\E
+
+\item \textbf{revmath（反数学）。} 墙是 $\Pi_1$（$\Delta^0_0$ 谓词 $\varphi(N)$ 在 $\forall N$
+下封装）；原命题经 $\exists N_0$ 为 $\Sigma_2$。level-$1$ 不足、level-$2$ 承重；集合论 GCH 无关
+（算术语句绝对）。独立性 $\implies$ 真（$\Pi_1$ 引理），\emph{但独立性不可建立}：P-H/Kirby--Paris
+机制需快速增长见证函数，而墙没有（$r_t\sim n/3^t$ 几何衰减、总工 $O(n)$）。墙是解析开放问题，
+非证明论独立性现象。\Op
+
+\item \textbf{coversys（覆盖系统）。}\emph{定理}：对每个素数 $q$ 有 $k_q<q$ $\implies$ 无任何
+有限类系（任意模、含合数）覆盖 $\Z$（合数类坐于素数单击类内；互素素数模留正密度）。故
+\emph{cover-free $\iff$ 可容；covered $\iff$ 不可容}——覆盖障碍塌缩到可容（level-$1$），单侧新
+工具原则上不可能。最锐 U 坏词 $[2,10,2,10,2,4,2,10,2,10,2]$ cover-free（显式放置
+$s_0=5395097$、奇异级数 $\mathfrak S=56751.8>0$）；$(2,10,4,10)^j$ 族被覆盖只因不可容
+（$q=3$ 击杀）。Erd\H{o}s--Selfridge 纠错：奇覆盖问题开放；Hough 2015 最小模有界
+（Balister--Bollob\'as--Morris--Sahasrabudhe--Tiba 达 $\le616{,}000$）。\K
+
+\item \textbf{kiln（筛即序混合）。} 忠实算子形式化（merge 规则、符号翻转阈值、轮周期）。
+精确轮轨迹 $S/\varphi(P)$：$3\to-1$、$5\to-1/2$、$7\to-5/12$、$11\to-47/120$、
+$13\to-269/720$、$\dots\to-1/3$（全周期极限）；stage-$3$ 阶梯是暂态，逐级增量
+$-2/3,+1/2,+1/12,+1/40,+13/720,\dots$ 和为 $+2/3$。墙是\emph{初段}偏差：真实链（$x=\pi(\sqrt N)$
+轮的初段 $[1,N]$，周期 $e^{\sqrt N}\gg N$）$E_N/n\approx-0.007$，为全周期收敛误差
+$\delta\approx1.4/(x\log x)$ 的 $17\times$。\emph{最干净的墙陈述}：墙是确定性筛相对 iid 的
+初段偏差，载体 $=$ mod-$3/6$ 两点 gap 同余（level-$2$）。耦合误差 $\Theta(n)$，非 $o(n)$。\E
+
+\item \textbf{mvlean（MV 奇异级数，stage 2）。} 内核机检（$\texttt{rc}=0$），且初等半边现在
+\emph{完全内核化、零反射公理}：$C_2\ge13/20$（\texttt{C2\_ge\_13\_20}，经
+\texttt{Multipliable}/\texttt{HasProd}）与 $\mathfrak S(N)\ge13/10$
+（\texttt{singSeries\_ge\_13\_10}，偶 $N\ge4$）在显式 $24$ 素数表 $[3..97]$ 上由
+\texttt{norm\_num} 证出（替代 stage-$1$ 的 \texttt{native\_decide} 表），公理恰为
+propext/Classical.choice/Quot.sound。三条深输入陈述为精确引用的公理（Siegel--Walfisz 节省、
+Dirichlet 多项式均值 / 大筛、零密度），打包进单个 \texttt{circle\_method\_main\_term}，由其导出
+\texttt{mv\_circleMethod\_lower}（$r(N)\ge\tfrac14 N/\log^2N$，例外集外）；故
+$\mathrm{mv\_rep\_lower}$ 原则上可被三条深输入 + 内核初等桥替代（深输入本身仍开放：mathlib
+4.36.0 中皆无）。\K
+
+\end{itemize}
+
+\subsection{结构性死}\label{sec:twentyone-death}
+
+\begin{itemize}[leftmargin=2em]
+
+\item \textbf{gpy（GPY/Maynard 筛）。} 反射 $4$-元组需 $M_4>6/\theta$，但 $M_4\le M_{105}
+\approx4.6<6$：\emph{对一切 $\theta\le1$（含全 Elliott--Halberstam）不可能}。四素数需
+$k\gtrsim e^6$（EH）/ $e^{12}$（BV）。反射零额外节省（level of distribution $\theta=1/2$ BV、
+斜率盲）；主项``节省''是反射可容消失的障碍（$\sigma_4\approx0.0074$）；固定 $N$ 去掉平均。
+下界方向死，非缺猜想。
+
+\item \textbf{chen（Chen/switch）。} 孪生上界链（Selberg $4$ $\to$ Fouvry--Grupp $3.454$ $\to$
+BFI $3.39951$ $\to$ Wu $3.4$ $\to$ \emph{Lichtman 2024 $=3.29956$}）。三处破绽：（A）$4$-素数
+星座不编码峰条件（对所有 $n-1$ 连续对成立）；（B）$m$ 是 $\Theta(n)$ 序统计量，固定偏移筛恢复
+$n$ 非 $N/\log^4N$；（C）\emph{方向反}——U 墙需小 gap 数下界（孪生方向），上界机器正好反向。
+最乐观读法差墙常数 $\sim4\times$。level-$1$ 机制，够不到连续 gap 序。
+
+\item \textbf{gt（Gowers 范数 / 转移）。} $m$ 是 $U^3$ 形状（度 $2$ 二阶差、$4$ 点）但 $U^2$
+承载：其偏差经 box 归约到二元相关 $\rho_N(d)$（孪生型，level-$2$）。Green--Tao 的
+$\lVert\Lambda-1\rVert_{U^3}=o(1)$ 控 $4$-AP，\emph{不}控 $U^2$ box 范数。转移失败：$m$ 是全
+$k$ 序统计量（$U^k$ 不连续、TV-Lipschitz $+\infty$），且转移后的稠密集陈述``$m\le2n/5$''为
+\emph{假}（交错稠密集达 $m=n/2$）。最小输入 $=$ 帧内二元相关本人。
+
+\item \textbf{delta（Hooley $\Delta$ 法）。} 以 divisor-sum 语言（$\Lambda=\mu*\log$、精确 CRT
+可解条件）自含重证 box$\to$binary 归约。平行四边形关系 $0+(2a+2b)=2a+2b$ 是\emph{同义反复}
+（零非对角相消）；其内容是平衡 $\Sigma c=0$（把对象置于 $U^2$，比 $U^3$ 低一级）。精确节省 =
+降二素条件（plain $\log^2N$ / 反射 $\log^4N$），省下的对象\emph{正是}孪生二元相关 $=$ 墙。
+不对称：三元已知（Vinogradov）、二元开放。
+
+\item \textbf{perfectoid（p-adic）。} Ostrowski 障碍：墙是阿基米德序（$\operatorname{sign}$），
+p-adic 路只读低位。$\operatorname{sign}(d_i)\perp v_p(d_i)$ \emph{精确}（反射无不动点对合）；
+单位剩余 $\le2\sigma$ 噪声。\emph{修正}：模 $3$ 阶梯是自由链性质，\emph{非}真实链性质——真实链
+$N\not\equiv0\bmod3$ 时\emph{所有}内部 gap $\equiv0\bmod6$（零交错）；$N\equiv0\bmod3$ 时混
+$44/28/28$ 带 $\sim30\%$ 部分交错。阶梯是唯一序敏感局部事实，且恰是 level-$2$ 载体。
+
+\item \textbf{uncertainty（Bourgain--Dyatlov FUP）。} FUP 空转：每个走廊尺度（$\delta\gg
+\log^2N/N$）孔隙 $=0$ / 厚度 $=1$；输出退化为 Parseval（level-$1$、$r(N)\le\pi(N)\sim N/\log N$，
+差一个 log）；方向反（只给上界，墙需下界）；镜面分解只经矩达 $r(N)$（$L^2$=level-$1$、
+$L^{4+}$=圆法=level-$2$，中间无）。四重障碍，线关闭。
+
+\item \textbf{lift（常数抬升）。} 三种嵌入全部精确失败：（A）常数是单位非不可约
+（$\deg0\ne n$），mod-$q$ 湮灭素性；（B）base-$q$ 数字多项式非环同态（进位毁加法），不可约性
+不保持、尺度失配；（C）稀疏插值无函子映射，且不可约性强制稀疏恰抹除序统计量。无反向转移界：
+常数是域尺度阈值（$q\to\infty$ 极限抹除 $\Z$ 结构），转移界即 GCH 本人。F$_q$ 定理唯一 $\Z$ 侧
+内容 = 证据性（常数 $1/5,2/5,4/15,8/15$ 转移、组合层共享）。
+
+\item \textbf{tda（持续同调）。} 忠实重编码：$m=\#\{$有限 $0$ 维 sublevel 持续条$\}$（含 ties
+时 $M=m+W$）；$E_N=\tfrac43(n-3)-2C-D_0^{\mathrm{tie}}$。墙是\emph{基数}界 $n/5\le\#条\le2n/5$。
+稳定性不能转移：基数非 bottleneck 连续（平 $m=0$ vs sup-范数 $2$ 的抖动 $m=15$）；$G(N)$ 与
+$G(N+2)$ 在不同定义域；step 是抽取非扰动。TDA 给精确拓扑字典与负结论，但无新路线。
+
+\item \textbf{weaku（级联）。} 级联 $m'\le m/5$ 为假；锐一步界 $m'\le\lfloor(m-2)/2\rfloor$
+（大 $2.5\times$）。变交错 $[2,10,4,10]^j+[2]$ 映 U 坏$\to$U 坏（$m'/n'\to1/2$）。穷举搜索：
+扫 $141{,}772$ 个 U 坏字、$308$ 个反射可容，其中 $157$（$\approx51\%$）像非 L 坏；最干净见证
+$[2,10,2,10,8,10,2,10,8,10,2,10,2]$（$n=14$、$m=6$、跨度 $84$、$N=210$ 处模
+$\{3,5,7,11\}$ 可容，像 $m'/n'=1/3$）。U 墙不归约到 L 墙。
+
+\item \textbf{pintz（短区间 Goldbach）。} 类别错误。正确 $\theta$：Pintz 2018 $\theta=0.72$
+（例外集、无条件），\emph{非} $0.879$（Lu 2010，已被超越）；Mikawa 偶哥猜 gap $\ll N^{7/72}$；
+Pintz--Alth\"ofer 2026 $7/12$ 条件；RH $\implies$ 偶哥猜 gap $\ll\log^2N$（与实测 $5.1\log^2N$
+吻合）。但所有这些界的是\emph{偶哥猜数序列}（$(p,q)\mapsto p+q$ 的像），\emph{非}固定 $N$ 纤维
+$G(N)$：$\max\operatorname{gap}(G(N))$ \emph{无}无条件上界（$=$ 哥猜本人）。走廊界路线不存在。
+
+\item \textbf{rhbridge（RH$\implies$桌桥）。} GRH \emph{不}闭合桌命题，两个独立原因：
+(i) GRH 给\emph{几乎全部} $N$ 的二元哥猜渐近（例外集 $\ll x^{1/2+\varepsilon}$），非全部 $N$；
+(ii) 即便最强形式也是 level-$1$ 的 $2$ 点计数，而桌命题需 level-$2$ gap 联合律（$8$ 点二元相关）
+——$2$ 点 $\ne$ $8$ 点，且 $r(N\pm h)$ 是另一个数的计数、无到固定 $N$ gap 序的转移。
+（仍在审的）Alp\"oge--Claude RH/GRH 证明即便被接受也无助：$k$-元组（$k\ge4$）在 GRH 下仍开。
+
+\end{itemize}
+
+\subsection{净额}\label{sec:twentyone-net}
+
+队列净额是\emph{七项硬交付}——SAT 跨度界 $\operatorname{span}\ge2n+2\lfloor2n/5\rfloor$（锐、
+z3-\texttt{unsat\_core}）；Lasserre level-$0/1$ Putinar 证书（常数权 $\{1,2\}$）；精确
+$\varepsilon^*$ 曲线与阈值修正（真 $6$ 非 $16$）；Bethe 序参量 $m(m_{\max})=-1/3+1/(3m_{\max}^2)$；
+ATP 机证 L1--L6 加锐桥证伪 $R\le n(a-1)/a$（强制段长 $=4$）；覆盖系统定理
+cover-free$\iff$可容；以及 kiln 算子形式化带轮轨迹 $-1\to-1/2\to-5/12\to-47/120\to-269/720\to
+-1/3$——加两项软正发现（OT 可交换性测量；revmath $\Pi_1$ 分类）、一项内核机检解析支撑
+（mvlean 的 $\mathfrak S(N)\ge2C_2\ge13/10$）、以及十一项结构性死。\emph{最后表述（kiln
+陈述）}：墙是确定性筛相对 iid 零点的初段偏差，由 mod-$3/6$ 两点 gap 同余承载；等价地它即
+level-$2$ gap 独立假设 GCH/$H2.3$/S-FLUC，现已从二十一个独立方向确认。
+
+\section{计算证据}\label{sec:numerics}
+
+以下计算全部精确（整数 / \texttt{Fraction}）。普查与扫描由独立程序运行并交叉核对。
+
+\subsection{失败普查：恰好 $3271$ 个失败 $N$，全 $\le1{,}661{,}018$}\label{sec:census}
+
+\begin{theorem}[失败普查]\label{thm:census}
+穷举每个偶 $N\in[32,10^7]$（定版清洁 C 普查 \texttt{census3}，交叉核对两套独立程序；
+$4{,}000{,}000$ 穷举证书；$t5scan$ 对 $[32,50000]$ 逐字节回归）：\emph{恰好} $3271$ 个偶
+$N$ 至少一轮失败，全部 $\le1{,}661{,}018$；一致的最小 $N_0=1{,}661{,}020$；且
+$[1{,}661{,}020,10^7]$ 内 $0$ 失败，探针至 $10^8$ 干净。\E
+\end{theorem}
+
+按首个失败轮 $t=0/1/2/3/4$：$118/255/1094/1785/19$；按类型：下 $3175$、上 $96$、step 空
+$0$。最后失败：$t=0\to5188$、$t=1\to8656$、$t=2\to31624$、$t=3\to300196$、
+$t=4\to1{,}661{,}018$（链 $13182\to4385\to1384\to429\to135\to55$）。全局最差比值：$1/18$
+（$N=488$，$t=0$）与 $10/22=0.4545$（$N=2398$，$t=1$）。$31624$ 的 $t=2$ 失败是 tie 假象（gap
+尾 $\dots,546,594,594,552$；随机 tie-break 给 $M=9$ 通过）\Num。
+
+\subsection{$T=5$ 窗口（$N\in[2^{24},2^{29})$）}\label{sec:T5}
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+扫描 & 范围 & 例数 & 失败\\
+\midrule
+穷举 $c_0..c_7$ & $[2^{24},2^{24}+2^{23})$ 全偶 & $4{,}194{,}304$ & \textbf{0}\\
+twop & $N=2p$，$p\in[2^{23},2^{24})$ & $513{,}708$ & \textbf{0}\\
+stride 64/65 & 全八度 & $131{,}072+129{,}056$ & \textbf{0}\\
+lcg 80k & $[2^{24},2^{29})$ 均匀 & $80{,}000$ & \textbf{0}\\
+powers & $N=2^k,2^k\pm2$，$k=24..29$ & $18$ & \textbf{0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+共约 $5.05$M 例，$0$ 失败 \E。深度 $t=4$：$\min(5m-n)=440$（$16911184$，$n=945,m=277$）；
+$\min(2n-5m)=246$（$18313418$，$n=1003,m=352$）；$\min\ \mathrm{up}/n=0.4371$；$\min\
+\mathrm{lo}/n=0.2453$；$\max\ m/n=0.3510$，全在低端 $[2^{24},2^{25})$ \Num。
+
+\subsection{$T=6$ 窗口（$N\in[2^{29},2^{30})$ 前端）}\label{sec:T6}
+
+穷举 $[2^{29},2^{29}+2^{18})$ 全偶 $262{,}144$ + twop $6{,}786$ + twops256 $52{,}977$ + stride
+$256/257$（$32{,}768+32{,}641$）+ lcg $20{,}000$ + lcg $6{,}000$ + powers $6$
+$\approx413{,}300$ 例，$0$ 失败 \E。$t=5$：$\min(5m-n)=3594$（$537189386$，$n=6681,m=2055$）；
+$\min(2n-5m)=2260$（$537377468$，$n=6605,m=2190$）；$\min\ \mathrm{up}/n=0.5379$；$\min\
+\mathrm{lo}/n=0.3396$；$\max\ m/n=0.3322$。深度 $5$ 比深度 $4$ \emph{更安全}（归一化
+$0.538/0.340$ vs $0.437/0.245$）；逐代下余量 $t=1..5$：$0.398,0.369,0.304,0.245,0.340$ \Num。
+
+\subsection{$10^7$ 窗口与抽样至 $2.1\times10^9$}\label{sec:1e7}
+
+精确窗口 $[10^7,10^7+2^{20})$（$524{,}288$ 个连续偶 $N$）加 $12{,}177$ 个抽样 $N$ 至
+$2^{31}\approx2.1\times10^9$：$H2.3$ \textbf{$0$ 违例}；$\sup|E_N/n|=0.0254$；余量随 $N$ 变宽
+（上 $18.3\times$、下 $162\times$）；$D/(\ln N\ln\ln N)^2$ 的 $\sup=1.772$（故 $H2.4$ 界
+$D\le C\log^2N$ 以 $C\approx16$ 存活，余量 $4.5\times$，无加速漂移）\E。
+
+\subsection{$2^{31}$ 模板搜索}\label{sec:template}
+
+$20$ 个危险反射模板（来自 U/L 障碍理论）对每个偶 $N\le2^{31}-2$ \emph{穷举}：$0$ 个大 $N$ 实现
+/失败；每次命中都 $\le2498$（在已知普查区内）。$N_0=1{,}661{,}020$ 存续 \E。
+
+\subsection{余量与锚点}\label{sec:margins}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+量 & 值\\
+\midrule
+$E_N/n$ & $-0.063$（$10^5$），$-0.002$（$10^6$），$-0.013$（$2^{20}$），$+0.003$（$10^7$）\\
+$E_N/n$ 范围（507 样本） & $[-0.0511,+0.0278]$ vs 窗口 $[-0.2667,0.5333]$\\
+余量 & $5.2\times$（上）/ $19\times$（下）\\
+$4\,\SDD$ vs $-0.348n$ & $-0.2348n$，余量 $1.48\times$\\
+$4\,\SDD_{\mathrm{model}}$ & $-0.2250n$\\
+$\eps_U$ & $0.1231$（$\to0.094$ 一致）\\
+转向律余量 & $10.5\times$--$21\times$\\
+$2^{20}$ 锚点 & $n=8478,\ m/n=0.3292,\ C/n=0.6531,\ S/n=-0.3457,\ b/n=0.1366,\ E/n=0.059,\ \mathrm{ties}/n=0.0201$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+$b/n=0.1366$ 匹配可交换模型 $2/15=0.1333$（对照 $b\le n/15$ 闭合假设，后者在数据上为假：真实
+$b$ 质量来自形状变化的窗口，$q$-regime 定价不可见）\Num。Eulerian 模型精确预测
+$\mathbb E[m]=(n-3)/3$、$\operatorname{Var}[m]=2n/45$，匹配 $2^{20}$ 处 $m/n=0.3292$。
+
+\section{讨论与开放问题}\label{sec:discussion}
+
+\subsection{唯一墙的重述}\label{sec:wall-restated}
+
+第 \ref{sec:reduction} 节的归约链完整且已内核机检。其终点，最小缺失定理，是余切权实 level-$3$ 界
+\begin{equation}\label{eq:finalwall}
+4\,\SDD\;\ge\;-0.348\,n
+\quad\Longleftrightarrow\quad
+E_N\ge-\bigl(\tfrac4{15}n+O(W)\bigr)
+\quad\Longleftrightarrow\quad
+H(C)\quad\Longleftrightarrow\quad
+\delta\text{-窗口},
+\end{equation}
+是十一条独立攻击线（hedge、atg、template/knapsack/cover、route1、padic、contract、lsr、level3、
+positive、rephase、offgrid）的\emph{唯一公共开放输入}。其精确常数 $\eps_U=0.1231$（上墙闭合
+常数；下墙只需 $\eps\le0.677$，非绑定）。没有更弱者能闭合它（定理 \ref{thm:lsr}、
+\ref{thm:fourier}、\ref{thm:tv}、\ref{thm:signblind}、\ref{thm:atg}、\ref{thm:spec}）；没有
+更强者是必需的。
+
+\subsection{有限状态归约及其判定}\label{sec:fs-wall}
+
+automaton 层（第 \ref{sec:automaton} 节）把 \eqref{eq:finalwall} 重铸为：宽松类的 max-plus 谱
+半径在真密度下为 $0$，因为每个负平均环交错主导，而可容周期字必有 $\prim(Q)\mid\Delta$（周期和 CRT
+障碍），迫使跨度率 $\ge\prim(Q)/\ell$、且 $\ell=o(\prim(Q))$（如 $Q=n$）时密度 $0$。计数引理（定理
+\ref{thm:counting}）直接闭合\emph{有界 gap}类：对所有 $q\le n$ 覆盖可容 $\implies$
+$\operatorname{mean}(w)\ge0$，经 Mertens 增长 $P/\varphi(P)\sim e^\gamma\log Q$ 与阈值
+$Q_0\approx\exp(0.5615\,G_{\max})$。但精确跨度率定律 $S_{\mathrm{free}}(Q)=2P/\varphi(P)$（定理
+\ref{thm:srate}，全素数阶乘集上 $S_{\mathrm{neg}}=S_{\mathrm{free}}$，命题 \ref{prop:sneg}）只以
+\emph{对数}增长，故 $S(n)=\Theta(\log n)\ll\mu(n)=\Theta(\log^2n)$：宽松类在真密度下\textbf{开放}
+（定理 \ref{thm:open}），CRT 障碍\emph{不是} $E_N=o(n)$ 机制。automaton 路线的净贡献 = 有界 gap
+定理 + 精确 $S_{\mathrm{free}}$ 定律 + 等价 $E_N=o(n)\iff$ 真 $G(N)$ 不含低跨度率可容负平均字
+$\iff$ 实现障碍 $=$ level-$2$ 输入（注记 \ref{rem:net}）。该层的精确常数是最小平均 $-2/3$、素数阶乘
+跨度 $20/122/152/1262$（常交错；与一般交替 $q$-regime 表 $46/122/164/1262$ 是\emph{不同}对象，
+在 $n=10,14$ 一致、在 $n=8,12$ 不同）、及 $S_{\mathrm{free}}$ 值 $3$、$35/8$、$8.311357$、$9.625136$。
+
+\subsection{下界墙条件性闭合}\label{sec:lower-close}
+
+对下界墙（$5m\ge n$），E 侧被归约为一个跨度界。尖锐陈述（跨 knapsack/lean 系列内核机检）为
+\begin{equation}\label{eq:lwall}
+E\;\le\;\sqrt{4\,\operatorname{span}}-16+C_0\qquad(C_0\ge 7\ \text{两峰},\ C_0=1\ \text{极值}),
+\end{equation}
+$-16$ 尖锐（由单峰族 $k=7^t$ 达到：$E=\sqrt{2\operatorname{span}}-10$）。剩余感知的修正：朴素的
+尖锐靶 $E\le\sqrt{2\operatorname{span}}-10$ \emph{为假}（剩余两峰 tie-free V：极值给 $E=2380$
+对比 $\sqrt{2\operatorname{span}}=1694$）；正确常数是 $\sqrt2$，即 $E/\sqrt{2\operatorname{span}}
+\to\sqrt2$（极值两峰 V 族；内核机检 \texttt{ResidualSharp.lean}：$(2\ell+L)^2\le
+4\operatorname{span}$）。以 L1（run-span）+ L2（separator，$R\le\log_2\operatorname{span}$），
+最后一道桥（\texttt{MVBridge.lean}，内核机检、$0$ sorry）与新 L1+L2 装配
+（\texttt{HLwallSqrt2.lean}）组合给出最终链。
+
+\textbf{HLwallSqrt2 装配（新）。} L 墙依赖图为 \texttt{PeakReductions} / \texttt{LowerWall} /
+\texttt{LogStrip} / \texttt{ResidualSharp} $\to$ \texttt{LowerWallSqrt2} $\to$
+\texttt{MVBridge} $\to$ \texttt{l12lean} 装配。文件 \texttt{HLwallSqrt2.lean} 在内核中证出：
+（i）\texttt{singlePeak\_E\_le\_sqrt4\_sub16}（新、初等）——单峰情形的 $\sqrt{4\,\operatorname{
+span}}$ 形式，$(\ell_0-3)+(\ell_1-3)\le\sqrt{4\,\operatorname{span}}-16+C_0$（$C_0\ge6$）；
+（ii）\texttt{HLwallSqrt2\_assembly}——在 $m\le2$ 门 \texttt{AtMostTwoTallPeaks}（两峰 $\lor$
+单峰）与平 run 界 \texttt{FlatBound}（平情形）下，每条 gap 列表满足 $\mathrm{HLwallSqrt2}$
+（$E\le\sqrt{4\,\operatorname{span}}-16+C_0$）且 $C_0\ge7$；以及（iii）最终链
+\texttt{lowerWall\_5m\_ge\_n}——对所有偶 $N\ge\mathrm{mvN}_0$（MV 例外集外）有
+$r(N)\le 5\,m(\mathrm{goldbachChain}\,N)$。故 $\mathrm{HLwallSqrt2}$ 不再是黑箱组合假设，而是
+由两个结构门装配出的定理。\texttt{lowerWall\_5m\_ge\_n} 的\emph{干净}公理清单为
+\[
+[\mathrm{propext},\ \mathrm{Classical.choice},\ \mathrm{mv\_rep\_lower},\
+\mathrm{AtMostTwoTallPeaks},\ \mathrm{FlatBound},\ \mathrm{Quot.sound}],
+\]
+即\emph{恰好三个命名输入}：唯一解析输入 $\mathrm{mv\_rep\_lower}$（Montgomery--Vaughan
+almost-all 下界 $r(N)\ge c\,N/\log^2N$，$c=1/4$，例外集外）加两个结构门
+\texttt{AtMostTwoTallPeaks}（$m\le2$ 门，由 \texttt{vcert.tieTwo\_cover\_mod3} + L2 多块同余死亡
+\texttt{L2Cong} 放电）与 \texttt{FlatBound}（平 run 界，吸收进加性常数 $7$；
+\texttt{L2Sep.flatLemma\_dvd}）。注意 \texttt{InR2} 只钉住锐常数 $-16$，装配\emph{不需要}它
+（安全 $C_0=7$）。
+
+\textbf{MV 初等半边完全内核化、零反射公理（新）。}解析输入的初等半边现在完全内核机检且\emph{无}
+反射公理：孪生素数积界 $C_2\ge13/20$（\texttt{C2\_ge\_13\_20}）与奇异级数界
+$\mathfrak S(N)\ge13/10$（\texttt{singSeries\_ge\_13\_10}，偶 $N\ge4$）在显式 $24$ 素数表
+$[3..97]$ 上由 \texttt{norm\_num} 证出（替代 stage-$1$ 的 \texttt{native\_decide} 表），公理恰为
+$[\mathrm{propext},\ \mathrm{Classical.choice},\ \mathrm{Quot.sound}]$。三条深输入被陈述为精确引用的
+公理——Siegel--Walfisz 节省、Dirichlet 多项式均值 / 大筛、零密度——打包进单个
+\texttt{circle\_method\_main\_term}，由其导出 \texttt{mv\_circleMethod\_lower}
+（$r(N)\ge\tfrac14\,N/\log^2N$，例外集外）——即圆法主项加初等 stage-$1/2$ 各件。故
+$\mathrm{mv\_rep\_lower}$ \emph{原则上可被}三条深输入 + 这条内核初等桥替代（深输入本身仍开放：
+mathlib $4.36.0$ 中皆无）。
+比较 $c\,N/\log^2N\ge5\sqrt{4N}+5C_0+30$ 对所有 $N\ge10^{14}$ 成立（安全；尖锐半线预算交叉
+$\approx10^7$）。故 \eqref{eq:lwall} 对非例外偶 $N\ge N_0\approx10^{14}$ 闭合 $5m\ge n$
+（$\sqrt2$ 修正把早先的有序计数阈值 $2.8\times10^6$ 移到安全半线 $10^{14}$），余量
+$n/5-6-C_0-\sqrt{4N}\to\infty$ \K\ +\ \Op。去掉
+$\log_2\operatorname{span}$ 因子（达到尖锐的 $E\le\sqrt{4\operatorname{span}}-16$）开放。
+
+\subsection{收官：Beurling 分类}\label{sec:capstone}
+
+Beurling 分类（第 \ref{sec:beurling} 节）是战役的最后定论。在 parity--Beurling + PNT 类上，墙
+\emph{等价于} level-$2$ gap 独立：充分性经精确 Eulerian 律（定理 \ref{thm:beurA}，Chebyshev 余量
+$n/3$），必要性经 planted CRT 系统（定理 \ref{thm:beurB}，$E_N/n=-0.5$）。分类\emph{不对称}：下墙由
+L1+L2 单独护住，只有反交替上墙承重 level-$2$（注记 \ref{rem:asym}）。反射跨度率
+$S_{\mathrm{refl}}\approx2.403\log^2Q$ 是独立启发值，超 Selberg 常数 $1/(4\Pi_2)$ 达
+$2e^{2\gamma}=6.34\times$，且反射是与序无关的集合约束，故不闭合类（注记 \ref{rem:srefl}）。墙就是
+level-$2$ 假设本身；双向分类成立，战役收口。
+
+\subsection{开放问题}\label{sec:open}
+
+\begin{openproblem}[GCH / S-FLUC]\label{op:gch}
+证明 $4\,\SDD\ge-0.348n$（等价 $E_N\ge-(4n/15+O(W))$，等价命名 gap 相关假设 GCH）对所有大偶
+$N$。它严格强于短尺度 GRH、严格弱于被证伪的 sup-Fourier $H(\eps)$。
+\end{openproblem}
+
+\begin{openproblem}[上墙与 Dickson 模式]\label{op:dickson}
+排除反射 $24$-素数 $(2,10)$-交错模式（``Dickson 级''）：最小可容违例 $n=12$、gaps
+$[2,10,2,10,2,4,2,10,2,10,2]$、span $56$、$S=-9<-3n/5-W=-8.2$、$5m-2n=+1$，对每个
+$N\ge62$ 可容；纯交错给 span $164,1262,1472,1702,1912$、亏缺
+$5m-2n\in[1,k_{\max}(N)-4]$，$k_{\max}(N)\approx\ln N$。
+\end{openproblem}
+
+\begin{openproblem}[逐轮传播]\label{op:prop}
+在全局输入（$D(N)\le C\log^2N$ 或交错轮界）下证冻结命题对所有 $t<k/5$ 成立。仅第 0 轮的输入不能
+传播（定理 \ref{thm:propagation}）；$F_q$ 镜像有同一缺口。
+\end{openproblem}
+
+\begin{openproblem}[去掉 $\log_2$ 因子]\label{op:log}
+锐化 primorial 分离子定价（$\sum q_r\ell_r\le\operatorname{span}$，correction $0$；$P(2R)$ 精化）
+以达 $E\le\sqrt{4\operatorname{span}}-16$，以及剩余感知的 H1（带 $19$ 元剩余集 $R_2$ 的 V-death）。
+\end{openproblem}
+
+\begin{openproblem}[实现障碍]\label{op:torwalk}
+定理 \ref{thm:open} 与注记 \ref{rem:net}：证明真 $G(N)$ 不实现低跨度率可容负平均字（等价
+$E_N=o(n)$）；这是 level-$2$（$k$-元组相关）输入 GCH/$H2.3$。
+\end{openproblem}
+
+\subsection{小结}\label{sec:summary}
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{组合层：} 完整、内核机检（Lean 4.36.0，公理
+$\subseteq$\{propext, Classical.choice, Quot.sound\}，$0$ sorry）。
+\item \textbf{下界墙：} 条件性闭合且在\emph{恰好三个命名输入}（MV 定理 $\mathrm{mv\_rep\_lower}$
++ 两个结构门 $\mathrm{AtMostTwoTallPeaks}$、$\mathrm{FlatBound}$，各有内核引用
+\texttt{vcert}/\texttt{L2Cong}/\texttt{L2Sep}）下\emph{形式化完成}：
+$\texttt{lowerWall\_5m\_ge\_n}$ 是公理集
+$[\mathrm{propext},\mathrm{Classical.choice},\mathrm{mv\_rep\_lower},\mathrm{AtMostTwoTallPeaks},
+\mathrm{FlatBound},\mathrm{Quot.sound}]$ 的 Lean 定理，给出非例外 $N\ge10^{14}$ 的 $5m\ge n$
+（$E\le\sqrt{4\operatorname{span}}-16$）；$\mathrm{mv\_rep\_lower}$ 原则上可被三条深输入
+（Siegel--Walfisz、Dirichlet 均值/大筛、零密度）+ 内核初等桥替代（MV 初等半边完全内核化、零反射公理：
+$[3..97]$ 上由 \texttt{norm\_num} 得 $C_2\ge13/20$、$\mathfrak S(N)\ge13/10$）。
+\item \textbf{上界墙：} 开放，精确亏缺在 Dickson 级（span $56$ 处 $5m-2n=+1$）。
+\item \textbf{Beurling 分类（收官）：} parity--Beurling + PNT 类上墙 $\iff$ level-$2$ gap 独立
+（Thm A 充分，Chebyshev 余量 $n/3$；Thm B 必要，planted CRT 系统 $E_N/n=-0.5$）；下墙由 L1+L2 单独
+护住、只有上墙承重 level-$2$；srefl 的 $2.403\log^2Q$ 是启发值非界（超 Selberg 常数 $6.34\times$）。
+\item \textbf{唯一开放输入（符号侧）：} $4\,\SDD\ge-0.348n$（GCH），$\eps_U=0.1231$，归约为有限
+状态周期和 CRT 障碍 + 计数引理（有界 gap 闭合）+ 精确跨度率定律 $S_{\mathrm{free}}=2P/\varphi(P)$；
+宽松类在真密度下开放（$S(n)\ll\mu(n)$），墙等于实现障碍 $=$ level-$2$ 输入。
+\item \textbf{幅值侧：} $D=\omega(\log^2N)$（等价 $X=o(n)$），数据稳健、非 Rankin 可及，证明
+开放。
+\item \textbf{传播：} 两世界皆开放；逐轮条款必要。
+\item \textbf{数值：} $3271$ 失败 $\le1{,}661{,}018$；深度 $5$--$6$ 约 $5.5$M 例 $0$ 失败；$10^7$ 处与至
+$2.1\times10^9$ 抽样 $0$ 违例；至 $2^{31}-2$ 大 $N$ 模板 $0$ 实现。
+\item \textbf{二十一线收敛（队列结算，第 \ref{sec:twentyone} 节）：}七项硬交付（SAT 跨度界
+$\operatorname{span}\ge2n+2\lfloor2n/5\rfloor$；Lasserre Putinar 证书权 $\{1,2\}$；精确
+$\varepsilon^*$ 曲线阈值 $6$；Bethe $m(m_{\max})=-1/3+1/(3m_{\max}^2)$；ATP L1--L6 加
+$R\le n(a-1)/a$ 强制段长 $4$；覆盖系统 cover-free$\iff$可容；kiln 轮轨迹 $-1\to-1/2\to-5/12\to
+-47/120\to-269/720\to-1/3$）、两项软发现（OT $m/n=0.33044\pm0.00040$、$7.3\sigma$；revmath
+$\Pi_1$）、一项内核机检解析支撑（mvlean $\mathfrak S(N)\ge2C_2\ge13/10$）、以及十一项结构性死。
+最后表述为 kiln 陈述：墙是确定性筛相对 iid 零点的初段偏差，由 mod-$3/6$ 两点 gap 同余承载。
+\end{itemize}
+
+\input{../mint/catalogue_cn.tex}
+
+\begin{thebibliography}{99}
+
+\bibitem{SS}
+W.~Sawin, M.~Shusterman, \emph{On the Chowla and twin primes conjectures over
+$\F_q[T]$}, \href{https://arxiv.org/abs/1808.04001}{arXiv:1808.04001} (2018)；Ann.\ of\
+Math.\ \textbf{196} (2022), no.~2, 457--506。
+
+\bibitem{GWX}
+H.~Gou, V.~Y.~Wang, M.~W.~Xu, \emph{Landau's problems through ratios of $L$-functions},
+\href{https://arxiv.org/abs/2611.18825}{arXiv:2611.18825} (2026)。
+
+\bibitem{BP}
+A.~O.~Bender, P.~Pollack, \emph{On quantitative analogues of the Goldbach and twin prime
+conjectures over $\F_q[t]$}, \href{https://arxiv.org/abs/0912.1702}{arXiv:0912.1702}
+(2009)。
+
+\bibitem{EH}
+G.~W.~Effinger, D.~R.~Hayes, \emph{Additive number theory of polynomials over a finite
+field}, Oxford Mathematical Monographs, Oxford University Press (1991)。
+
+\bibitem{HL}
+G.~H.~Hardy, J.~E.~Littlewood, \emph{Some problems of `Partitio numerorum'; III: On the
+expression of a number as a sum of primes}, Acta Math.\ \textbf{44} (1923), 1--70。
+
+\bibitem{HB}
+D.~R.~Heath-Brown, \emph{The ternary Goldbach problem}, Rev.\ Mat.\ Iberoamericana
+\textbf{1} (1985), 45--59。
+
+\bibitem{TT}
+T.~Tao, J.~Ter\"av\"ainen, \emph{Quantitative bounds for Gowers uniformity of the
+M\"obius and von Mangoldt functions}, \href{https://arxiv.org/abs/2107.02158}{arXiv:2107.02158}
+(2021)。
+
+\bibitem{MM}
+K.~Matom\"aki, J.~Merikoski, \emph{Siegel zeros, twin primes, Goldbach's problem, and
+primes in short intervals}, \href{https://arxiv.org/abs/2112.11412}{arXiv:2112.11412}
+(2021)。
+
+\bibitem{CVH}
+A.~Chirre, K.~Val{\aa}s~Hagen, \emph{Goldbach's problem with primes in short intervals},
+\href{https://arxiv.org/abs/2512.23534}{arXiv:2512.23534} (2025)。
+
+\bibitem{Hal}
+K.~Halupczok, \emph{On the ternary Goldbach problem with primes in arithmetic
+progressions having a common modulus}, \href{https://arxiv.org/abs/1212.4406}{arXiv:1212.4406}
+(2012)。
+
+\bibitem{GT}
+B.~Green, T.~Tao, \emph{Linear equations in primes}, Ann.\ of Math.\ \textbf{171} (2010),
+1753--1850。
+
+\bibitem{GTZ}
+B.~Green, T.~Tao, T.~Ziegler, \emph{An inverse theorem for the Gowers $U^{s+1}[N]$-norm},
+Ann.\ of Math.\ \textbf{176} (2012), 1231--1372。
+
+\bibitem{MV}
+H.~L.~Montgomery, R.~C.~Vaughan, \emph{The exceptional set in Goldbach's problem}, Acta
+Arith.\ \textbf{27} (1975), 353--370。
+
+\bibitem{CEvdC}
+N.~G.~Chudakov, \emph{On the Goldbach problem}, Dokl.\ Akad.\ Nauk SSSR \textbf{17}
+(1937)；T.~Estermann, \emph{On Goldbach's problem: proof that almost all even positive
+integers are sums of two primes}, Proc.\ London Math.\ Soc.\ \textbf{44} (1938)；
+J.~G.~van der Corput。
+
+\bibitem{H2.3-Z}
+The H2.3 project, \emph{L-goldbach-hpe18v-peaks}: final synthesis notes (combinatorial
+layer, Thm 4/5, propagation witness), internal technical report (2026)。
+
+\bibitem{companion}
+The H2.3 function-field project, \emph{Local maxima of gaps between Goldbach
+representations over $\F_q[t]$}, assembled draft (2026)。
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,243 @@
+{
+  "title": "Small gaps between Goldbach primes",
+  "year": 2026,
+  "count": 6,
+  "rows": [
+    {
+      "display_name": "Goldbach Intersection Geometry and Prime-Pair Correlations: Exact Identities, Crossed Bridges, Modular Selection, Singular Series, and Computational Evidence",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.23463890",
+      "id": "https://openalex.org/W7222953061",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.23463890",
+        "doi": "https://doi.org/10.5281/zenodo.23463890",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.23463890",
+        "pdf_url": "https://zenodo.org/records/23463891/files/goldbach_intersections.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Note (version 7): A Shift Conjecture for the Second Goldbach Layer — Formal Statement, Modular Structure, Hardest Classes, Model Tests, and the Link to Small Prime Gaps",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.25012471",
+      "id": "https://openalex.org/W7249602566",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.25012471",
+        "doi": "https://doi.org/10.5281/zenodo.25012471",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.25012471",
+        "pdf_url": "https://zenodo.org/records/25012693/files/note_shift_machine_v2_en.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "article-journal"
+      },
+      "type": "article"
+    },
+    {
+      "display_name": "On the level of distribution of Goldbach primes and its applications",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.48550/arxiv.2606.29559",
+      "id": "https://openalex.org/W7166676762",
+      "primary_location": {
+        "id": "pmh:oai:arXiv.org:2606.29559",
+        "doi": "https://doi.org/10.48550/arxiv.2606.29559",
+        "is_oa": true,
+        "landing_page_url": "https://arxiv.org/abs/2606.29559",
+        "pdf_url": "https://arxiv.org/pdf/2606.29559",
+        "source": {
+          "id": "https://openalex.org/S4306400194",
+          "display_name": "arXiv",
+          "issn_l": "2331-8422",
+          "issn": [
+            "2331-8422"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4402554005",
+          "host_organization_name": "arXiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4402554005"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "text"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Goldbach Representations with a Summand in a Bounded Prime Cluster",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.23101289",
+      "id": "https://openalex.org/W7216391611",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.23101289",
+        "doi": "https://doi.org/10.5281/zenodo.23101289",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.23101289",
+        "pdf_url": "https://zenodo.org/records/23101290/files/Quiroga_Goldbach_Bounded_Cluster.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "Sexy-Prime Bridges Across Goldbach Transitions: Exact Convolutions, Modular Extinction, Local Sieve Dynamics, and Conditional Covering Criteria",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.23463822",
+      "id": "https://openalex.org/W7222938137",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.23463822",
+        "doi": "https://doi.org/10.5281/zenodo.23463822",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.23463822",
+        "pdf_url": "https://zenodo.org/records/23463823/files/sexy_prime_rescue.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "type": "preprint"
+    },
+    {
+      "display_name": "The constant in Theorem 1.3 of Akeno's \"Small gaps between Goldbach primes\" can be taken to be 196",
+      "publication_year": 2026,
+      "doi": "https://doi.org/10.5281/zenodo.24513549",
+      "id": "https://openalex.org/W7239406691",
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.24513549",
+        "doi": "https://doi.org/10.5281/zenodo.24513549",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.24513549",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "article-journal"
+      },
+      "type": "article"
+    }
+  ]
+}

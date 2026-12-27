@@ -1,0 +1,2 @@
+'KnapsackSymV.InR2_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KnapsackSymV.InR2_full_coversV' depends on axioms: [propext, Classical.choice, Quot.sound]
